@@ -13,8 +13,20 @@ import {
 } from "@/components/wrapped";
 import type { WrappedStats } from "@/lib/wrapped/types";
 
+export type SlideStats = Pick<
+  WrappedStats,
+  | "dateRange"
+  | "mostRepeated"
+  | "topBreakfastItems"
+  | "topDinnerItems"
+  | "sweetTreats"
+  | "snackHighlights"
+> & {
+  categories: Pick<WrappedStats["categories"], "paneer" | "chicken" | "dal">;
+  dayPatterns: Pick<WrappedStats["dayPatterns"][number], "dayName" | "signature">[];
+};
 interface WrappedClientProps {
-  stats: WrappedStats;
+  stats: SlideStats;
 }
 
 export function WrappedClient({ stats }: WrappedClientProps) {

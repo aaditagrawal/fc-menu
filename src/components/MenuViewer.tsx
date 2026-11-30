@@ -27,7 +27,7 @@ import {
   filterMeal,
 } from "@/lib/filters";
 import { QUERY_PERSIST_STORAGE_KEY } from "@/lib/queryPersistence";
-import { useMountEffect } from "@/hooks/useMountEffect";
+import { useHydrated } from "@/hooks/useHydrated";
 import { toast } from "sonner";
 import { StaleWeekNotice } from "@/components/StaleWeekNotice";
 import { ErrorState } from "@/components/ErrorState";
@@ -214,24 +214,43 @@ async function clearPersistedMenuCaches() {
   } catch {}
 }
 
+const currentMinute = () => Math.floor(Date.now() / 60000);
+const serverMinute = () => 0;
+function subscribeMinute(update: () => void) {
+  const timer = window.setInterval(update, 60000);
+  return () => window.clearInterval(timer);
+}
+
 export function MenuViewer({
   initialWeekId,
   initialWeek,
+  children,
 }: {
+  children?: React.ReactNode;
   initialWeekId?: WeekId | null;
   initialWeek?: WeekMenu | null;
 }) {
   const { data: weeksInfo, isLoading: isWeeksLoading, error: weeksError } = useWeeksInfo();
   const [foodCourt, setFoodCourt] = React.useState<string>(initialWeek?.foodCourt ?? "");
-  const [dietaryFilter, setDietaryFilter] = React.useState<DietaryFilterType>("all");
+  const hydrated = useHydrated();
+  const [selectedFilter, setDietaryFilter] = React.useState<DietaryFilterType>();
+  const storedFilter = React.useMemo(
+    () => (hydrated ? getFilterState().dietary : "all"),
+    [hydrated],
+  );
+  const dietaryFilter = selectedFilter ?? storedFilter;
   const [userDateKey, setUserDateKey] = React.useState<string | null>(null);
   const [userDateWeekId, setUserDateWeekId] = React.useState<WeekId | null>(null);
-  const [now, setNow] = React.useState(() => getISTNow());
+  const minute = React.useSyncExternalStore(subscribeMinute, currentMinute, serverMinute);
+  const now = React.useMemo(() => getISTNow(new Date(minute * 60000)), [minute]);
   const [isRefreshing, setIsRefreshing] = React.useState(false);
   const [refreshNonce, setRefreshNonce] = React.useState(0);
   // Baked build-time data must never render during SSR/hydration: day and meal
   // highlighting depend on the user's clock, not the build's.
-  const [isHydrated, setIsHydrated] = React.useState(false);
+  const preferredCourt = React.useMemo(
+    () => (hydrated ? getPreferredFoodCourtFromCookie() : ""),
+    [hydrated],
+  );
 
   const carouselRef = React.useRef<MealCarouselHandle>(null);
   const router = useRouter();
@@ -242,7 +261,8 @@ export function MenuViewer({
     const courts = new Set(weeks.map((w) => w.foodCourt));
     return Array.from(courts).sort();
   }, [weeks]);
-  const resolvedFoodCourt = foodCourt || initialWeek?.foodCourt || availableFoodCourts[0] || "";
+  const resolvedFoodCourt =
+    foodCourt || initialWeek?.foodCourt || preferredCourt || availableFoodCourts[0] || "";
   const selectedWeekId = React.useMemo(() => {
     if (initialWeekId) return initialWeekId;
     if (!weeks || !resolvedFoodCourt) return null;
@@ -266,29 +286,11 @@ export function MenuViewer({
   // someone who asked for Jain. Fall back to it vegetarian-only.
   const effectiveDietaryFilter: DietaryFilterType = jainWeekIsEmpty ? "veg-only" : dietaryFilter;
   const bakedWeek =
-    isHydrated && effectiveMenuType === "normal" && hasMenuDays(initialWeek) ? initialWeek : null;
+    hydrated && effectiveMenuType === "normal" && hasMenuDays(initialWeek) ? initialWeek : null;
   // hasMenuDays also screens out empty weeks restored from a persisted cache
   // written before those payloads were rejected.
   const week = (hasMenuDays(activeWeekQuery.data) ? activeWeekQuery.data : null) ?? bakedWeek;
   const queryClient = useQueryClient();
-
-  // Mount: read persisted state + start clock
-  useMountEffect(() => {
-    setIsHydrated(true);
-    const saved = getFilterState();
-    const preferredFoodCourt = getPreferredFoodCourtFromCookie();
-
-    setDietaryFilter(saved.dietary);
-    if (preferredFoodCourt && !initialWeek?.foodCourt) {
-      setFoodCourt((current) => current || preferredFoodCourt);
-    }
-
-    const interval = setInterval(() => {
-      setNow(getISTNow());
-    }, 60 * 1000);
-
-    return () => clearInterval(interval);
-  });
 
   // Derive whether user's day selection applies to the current week
   const isUserSelectedDay = userDateKey !== null && userDateWeekId === selectedWeekId;
@@ -316,7 +318,6 @@ export function MenuViewer({
     setIsRefreshing(true);
     setUserDateKey(null);
     setUserDateWeekId(null);
-    setNow(getISTNow());
     setRefreshNonce((current) => current + 1);
 
     try {
@@ -536,6 +537,8 @@ export function MenuViewer({
           </Button>
         </div>
       </div>
+
+      {children}
 
       {/* Kept apart from the routine actions above: this one wipes everything.
           Old `mt-2` collapsed into the 1rem space-y margin, now the parent gap. */}

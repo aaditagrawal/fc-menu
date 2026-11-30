@@ -2,8 +2,7 @@ import { type MealKey, type WeekMenu, type CurrentMealPointer } from "./types";
 
 const IST_OFFSET_MINUTES = 5 * 60 + 30; // +05:30
 
-export function getISTNow(): Date {
-  const now = new Date();
+export function getISTNow(now = new Date()): Date {
   const utcMs = now.getTime() + now.getTimezoneOffset() * 60_000;
   return new Date(utcMs + IST_OFFSET_MINUTES * 60_000);
 }

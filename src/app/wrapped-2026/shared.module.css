@@ -1,0 +1,244 @@
+/* Shared language for every 2026 variation: last year's monochrome base with
+   the rose accent and yellow secondary, Geist for numbers, Geist Mono labels. */
+.root {
+  --w-paper: var(--background);
+  --w-ink: var(--foreground);
+  --w-rose: oklch(0.65 0.25 350);
+  --w-yellow: oklch(0.85 0.2 90);
+  --w-mute: var(--muted-foreground);
+  --w-line: var(--border);
+  --w-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  background: var(--w-paper);
+  color: var(--w-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:global(.dark) .root {
+  --w-rose: oklch(0.7 0.22 350);
+}
+
+.brand {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  left: 1.25rem;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.7;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+
+.brand:hover {
+  opacity: 1;
+}
+
+.brandDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--w-rose);
+}
+
+.rail {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transform: translateY(-50%);
+}
+
+.railDot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--w-ink) 22%, transparent);
+  cursor: pointer;
+  transition:
+    height 260ms var(--w-ease),
+    background-color 150ms ease;
+}
+
+.railDot[data-on="true"] {
+  height: 24px;
+  background: var(--w-rose);
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--w-mute);
+}
+
+.number {
+  font-size: clamp(4rem, 15vw, 9rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  font-size: clamp(1.0625rem, 2.6vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.sub {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--w-mute);
+}
+
+.rose {
+  color: var(--w-rose);
+}
+
+.yellow {
+  color: var(--w-yellow);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid color-mix(in oklab, currentColor 25%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    transform 150ms var(--w-ease);
+}
+
+.button:hover {
+  background: color-mix(in oklab, currentColor 10%, transparent);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.buttonSolid {
+  border-color: var(--w-rose);
+  background: var(--w-rose);
+  color: #fff;
+}
+
+.buttonSolid:hover {
+  background: color-mix(in oklab, var(--w-rose) 88%, black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Odometer: each digit is a wheel of faces behind a window. An invisible copy of the final digit
+   keeps the layout and baseline exact; only the wheel's transform ever changes. */
+.count {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.wheel {
+  position: relative;
+  display: inline-block;
+  clip-path: inset(-0.06em -0.12em -0.1em);
+}
+
+.wheelGhost {
+  visibility: hidden;
+}
+
+.wheelFaces {
+  --step: calc(1lh + 0.8em);
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  transform: translateY(calc(var(--n) * var(--step) * var(--roll, 1) * -1));
+}
+
+.wheelFaces > span {
+  display: block;
+  height: 1lh;
+}
+
+.countTimed .wheelFaces {
+  animation: wheel 1150ms cubic-bezier(0.22, 0.9, 0.3, 1.04) both;
+  animation-delay: calc(var(--place) * 70ms);
+}
+
+@keyframes wheel {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(var(--n) * var(--step) * -1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count .wheelFaces {
+    animation: none;
+    transform: translateY(calc(var(--n) * var(--step) * -1));
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-native][data-current="true"] .wheelFaces {
+    animation: wheel 680ms cubic-bezier(.22,.82,.26,1) both;
+    animation-delay: calc(var(--place) * 35ms);
+  }
+}

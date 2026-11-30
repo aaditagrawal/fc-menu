@@ -1,26 +1,9 @@
-import * as stylex from "@stylexjs/stylex";
-
-import { MenuViewer } from "@/components/MenuViewer";
-import { getEffectiveWeekMenu } from "@/data/weeks";
-import { sxc } from "@/lib/utils";
-
-const styles = stylex.create({
-  page: {
-    paddingInline: {
-      default: "1rem",
-      "@media (min-width: 640px)": "1.5rem",
-      "@media (min-width: 768px)": "2rem",
-    },
-    paddingBlock: "2rem",
-  },
-  inner: {
-    marginInline: "auto",
-    maxWidth: "56rem",
-    display: "flex",
-    flexDirection: "column",
-    rowGap: "1.5rem",
-  },
-});
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { MenuPage } from "@/components/MenuPage";
+import cover from "./wrapped-2026/mix/three/cover.webp";
+import css from "./menu-preview/preview.module.css";
 
 export const metadata = {
   title: {
@@ -33,14 +16,14 @@ export const metadata = {
   },
 };
 
-export default async function Home() {
-  const initialWeek = await getEffectiveWeekMenu();
-
+export default function Home() {
   return (
-    <div {...sxc("scroll-optimized", styles.page)}>
-      <div {...stylex.props(styles.inner)}>
-        <MenuViewer initialWeekId={null} initialWeek={initialWeek} />
-      </div>
-    </div>
+    <MenuPage>
+      <Link href="/wrapped-2026" prefetch={false} className={css.card}>
+        <Image src={cover} alt="" width={64} height={64} className={css.thali} />
+        <span>Wrapped 2026</span>
+        <ArrowRight size={22} aria-hidden="true" className={css.arrow} />
+      </Link>
+    </MenuPage>
   );
 }

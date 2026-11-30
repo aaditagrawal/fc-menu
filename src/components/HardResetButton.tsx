@@ -49,14 +49,14 @@ export function HardResetButton({
   const armedAtRef = React.useRef(0);
   const disarmTimeoutRef = React.useRef<number | null>(null);
 
-  React.useEffect(
-    () => () => {
+  const attachButton = React.useCallback((button: HTMLButtonElement | null) => {
+    if (!button) return;
+    return () => {
       if (disarmTimeoutRef.current !== null) {
         window.clearTimeout(disarmTimeoutRef.current);
       }
-    },
-    [],
-  );
+    };
+  }, []);
 
   const handleClick = React.useCallback(() => {
     if (stage === "resetting") {
@@ -87,6 +87,7 @@ export function HardResetButton({
 
   return (
     <Button
+      ref={attachButton}
       onClick={handleClick}
       disabled={stage === "resetting"}
       variant={stage === "confirm" ? "destructive" : "ghost"}

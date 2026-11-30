@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import * as stylex from "@stylexjs/stylex";
 import { sxc } from "@/lib/utils";
 
@@ -24,46 +24,35 @@ export function WrappedContainer({ children, slideCount }: WrappedContainerProps
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const handleScroll = () => {
-      const scrollTop = container.scrollTop;
-      const slideHeight = container.clientHeight;
-      const newActiveSlide = Math.round(scrollTop / slideHeight);
-      setActiveSlide(newActiveSlide);
-    };
-
-    container.addEventListener("scroll", handleScroll, { passive: true });
-    return () => container.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const container = containerRef.current;
+  const attachScroller = useCallback(
+    (container: HTMLDivElement | null) => {
+      containerRef.current = container;
       if (!container) return;
+      const handleKeyDown = (e: KeyboardEvent) => {
+        const activeSlide = Math.round(container.scrollTop / Math.max(1, container.clientHeight));
 
-      if (e.key === "ArrowDown" || e.key === " ") {
-        e.preventDefault();
-        const nextSlide = Math.min(activeSlide + 1, slideCount - 1);
-        container.scrollTo({
-          top: nextSlide * container.clientHeight,
-          behavior: "smooth",
-        });
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        const prevSlide = Math.max(activeSlide - 1, 0);
-        container.scrollTo({
-          top: prevSlide * container.clientHeight,
-          behavior: "smooth",
-        });
-      }
-    };
+        if (e.key === "ArrowDown" || e.key === " ") {
+          e.preventDefault();
+          const nextSlide = Math.min(activeSlide + 1, slideCount - 1);
+          container.scrollTo({
+            top: nextSlide * container.clientHeight,
+            behavior: "smooth",
+          });
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          const prevSlide = Math.max(activeSlide - 1, 0);
+          container.scrollTo({
+            top: prevSlide * container.clientHeight,
+            behavior: "smooth",
+          });
+        }
+      };
 
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeSlide, slideCount]);
+      window.addEventListener("keydown", handleKeyDown);
+      return () => window.removeEventListener("keydown", handleKeyDown);
+    },
+    [slideCount],
+  );
 
   const scrollToSlide = (index: number) => {
     const container = containerRef.current;
@@ -76,7 +65,17 @@ export function WrappedContainer({ children, slideCount }: WrappedContainerProps
 
   return (
     <>
-      <div ref={containerRef} className="wrapped-container">
+      <div
+        ref={attachScroller}
+        onScroll={(event) =>
+          setActiveSlide(
+            Math.round(
+              event.currentTarget.scrollTop / Math.max(1, event.currentTarget.clientHeight),
+            ),
+          )
+        }
+        className="wrapped-container"
+      >
         {children}
       </div>
 

@@ -27,14 +27,18 @@ export default function ErrorBoundary({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  React.useEffect(() => {
-    // Static export has no server-side reporting; the console is the only
-    // place this crash can be attributed.
-    console.error(error.digest ? `Route error (digest: ${error.digest})` : "Route error", error);
-  }, [error]);
+  const reportError = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      if (!node) return;
+      // Static export has no server-side reporting; the console is the only
+      // place this crash can be attributed.
+      console.error(error.digest ? `Route error (digest: ${error.digest})` : "Route error", error);
+    },
+    [error],
+  );
 
   return (
-    <div {...stylex.props(styles.page)}>
+    <div ref={reportError} {...stylex.props(styles.page)}>
       <div {...stylex.props(styles.inner)}>
         <ErrorState message="Something went wrong" onRetry={reset} />
       </div>

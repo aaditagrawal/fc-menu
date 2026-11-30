@@ -4,7 +4,7 @@ import * as stylex from "@stylexjs/stylex";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { Toaster } from "@/components/ui/sonner";
 import { OfflineBanner } from "@/components/OfflineBanner";
-import { useMountEffect } from "@/hooks/useMountEffect";
+import { registerMenuWorker } from "@/components/ServiceWorker";
 import { RESET_PARAM } from "@/lib/hardReset";
 
 /**
@@ -21,26 +21,20 @@ const styles = stylex.create({
   },
 });
 
-function useStripResetParam() {
-  useMountEffect(() => {
-    const url = new URL(window.location.href);
-    if (!url.searchParams.has(RESET_PARAM)) return;
+function prepareDocument(node: HTMLDivElement | null) {
+  if (!node) return;
+  registerMenuWorker();
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has(RESET_PARAM)) return;
 
-    url.searchParams.delete(RESET_PARAM);
-    window.history.replaceState(
-      window.history.state,
-      "",
-      `${url.pathname}${url.search}${url.hash}`,
-    );
-  });
+  url.searchParams.delete(RESET_PARAM);
+  window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
 }
 
 export function AppChrome() {
-  useStripResetParam();
-
   return (
     <>
-      <div {...stylex.props(styles.themeSwitcher)}>
+      <div ref={prepareDocument} {...stylex.props(styles.themeSwitcher)}>
         <ThemeSwitcher />
       </div>
       <Toaster />

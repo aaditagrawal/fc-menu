@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import * as stylex from "@stylexjs/stylex";
 import { AppChrome } from "@/components/AppChrome";
-import { ServiceWorker } from "@/components/ServiceWorker";
 import { QueryProvider } from "@/providers/QueryProvider";
 import { easing } from "@/lib/tokens.stylex";
 import { sxc } from "@/lib/utils";
@@ -195,7 +194,6 @@ export default function RootLayout({
               </div>
             </footer>
             <AppChrome />
-            <ServiceWorker />
           </ThemeProvider>
         </QueryProvider>
       </body>

@@ -11,6 +11,7 @@
     "oxc"
   ],
   "jsPlugins": [
+    { "name": "react-lifecycle", "specifier": "./tools/oxlint/react-lifecycle.ts" },
     {
       "name": "anti-slop",
       "specifier": "./tools/oxlint/anti-slop/index.ts"
@@ -22,6 +23,12 @@
     "suspicious": "warn"
   },
   "rules": {
+    "react-lifecycle/no-effect-import": "error",
+    "eslint/no-restricted-properties": ["error",
+      { "property": "useEffect", "message": "Use event handlers, external stores, or DOM callback refs with cleanup." },
+      { "property": "useLayoutEffect", "message": "Use a DOM callback ref with cleanup." },
+      { "property": "useInsertionEffect", "message": "Keep styling declarative." }
+    ],
     "react-hooks/rules-of-hooks": "error",
     "react-hooks/exhaustive-deps": "warn",
     "react/jsx-key": "error",

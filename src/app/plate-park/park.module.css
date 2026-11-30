@@ -1,0 +1,129 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  isolation: isolate;
+  overflow: hidden;
+  background: #a7cdd7;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  --edge-x: max(18px, env(safe-area-inset-left));
+  --bottom: max(22px, env(safe-area-inset-bottom));
+}
+.canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.canvas:active {
+  cursor: grabbing;
+}
+.root button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #fff3dc7a;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 1px 0 #fff8e63b,
+    0 2px 5px #211c3230;
+  background: #354b51ae;
+  color: #fff0d7;
+  cursor: pointer;
+  touch-action: none;
+  transition:
+    transform 100ms,
+    background-color 100ms;
+}
+.root button:active {
+  transform: translateY(2px) scale(0.96);
+  background: #425f65;
+}
+.root button:focus-visible {
+  outline: 3px solid #373ff3;
+  outline-offset: -5px;
+}
+.root button svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2.5;
+}
+.tools {
+  z-index: 1;
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  display: grid;
+  gap: 7px;
+}
+button.jump {
+  display: none;
+  position: absolute;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: var(--bottom);
+  width: 65px;
+  height: 65px;
+  background: #354b51ae;
+  border: 2px solid #fff0c59c;
+}
+@media (any-pointer: coarse) {
+  button.jump {
+    display: grid;
+  }
+}
+.jump svg {
+  fill: currentColor;
+}
+.center,
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: #29203b59;
+}
+.center button {
+  width: 65px;
+  height: 62px;
+}
+.loading {
+  background: transparent;
+  color: white;
+}
+.loading svg {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading svg {
+    animation: none;
+  }
+}
+
+/* Keep site navigation and connection banners out of the playfield and tab order. */
+main:has(.root) ~ :is(footer, div, section) {
+  display: none;
+}
+body:has(.root) :global(nextjs-portal) {
+  display: none;
+}
+
+.credit {
+  position: absolute;
+  top: calc(50% + 48px);
+  padding: 4px 12px;
+  border-radius: 1rem;
+  color: #fff6e8;
+  background: #25393ee6;
+  font: 500 .8rem/1.5 system-ui, sans-serif;
+}

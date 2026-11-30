@@ -1,6 +1,5 @@
-import { WrappedClient } from "./WrappedClient";
+import { WrappedClient, type SlideStats } from "./WrappedClient";
 import wrappedStats from "./stats.json";
-import type { FunFact, WrappedStats } from "@/lib/wrapped/types";
 
 export const metadata = {
   title: "FC2 Menu Wrapped",
@@ -10,26 +9,27 @@ export const metadata = {
   },
 };
 
-const FUN_FACT_TYPES = ["longest", "shortest", "weird", "repeated", "creative"] as const;
-
-/**
- * `stats.json` is generated, and a JSON import widens every string literal in
- * it, so the fact kind arrives as a plain string. Match it back against the
- * kinds the UI knows; anything unrecognised reads as a "weird" fact, which is
- * the catch-all bucket the generator already uses.
- */
-function toFunFactType(value: string): FunFact["type"] {
-  return FUN_FACT_TYPES.find((candidate) => candidate === value) ?? "weird";
-}
-
-const stats: WrappedStats = {
-  ...wrappedStats,
-  funFacts: wrappedStats.funFacts.map((fact) => ({
-    type: toFunFactType(fact.type),
-    title: fact.title,
-    value: fact.value,
-    count: fact.count,
-  })),
+const {
+  dateRange,
+  mostRepeated,
+  categories,
+  topBreakfastItems,
+  topDinnerItems,
+  sweetTreats,
+  snackHighlights,
+  dayPatterns,
+} = wrappedStats;
+const stats: SlideStats = {
+  dateRange,
+  mostRepeated,
+  categories: { paneer: categories.paneer, chicken: categories.chicken, dal: categories.dal },
+  topBreakfastItems: topBreakfastItems.slice(0, 5),
+  topDinnerItems: topDinnerItems.slice(0, 5),
+  sweetTreats: sweetTreats.slice(0, 12),
+  snackHighlights: snackHighlights.slice(0, 12),
+  dayPatterns: dayPatterns
+    .slice(0, 6)
+    .map(({ dayName, signature }) => ({ dayName, signature: signature.slice(0, 2) })),
 };
 
 export default function WrappedPage() {
