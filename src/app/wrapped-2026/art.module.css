@@ -1,0 +1,175 @@
+/* Flat mess-hall glyphs. Colours come from the --w-* tokens of whichever
+   surface they sit on, so one drawing works on paper, ink, rose and yellow. */
+.glyph {
+  display: block;
+  overflow: visible;
+}
+
+.glyph * {
+  vector-effect: non-scaling-stroke;
+}
+
+.line {
+  fill: none;
+  stroke: var(--w-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.paper {
+  fill: var(--w-paper);
+  stroke: var(--w-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.rose {
+  fill: var(--w-rose);
+  stroke: var(--w-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.yellow {
+  fill: var(--w-yellow);
+  stroke: var(--w-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.ink {
+  fill: var(--w-ink);
+}
+
+.faint {
+  fill: none;
+  stroke: var(--w-ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.28;
+}
+
+.shade {
+  stroke: var(--w-ink);
+  stroke-width: 1.5;
+}
+
+.jalebiBack {
+  fill: none;
+  stroke: var(--w-ink);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.jalebiFront {
+  fill: none;
+  stroke: var(--w-yellow);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+}
+
+/* Entrances: each piece carries --i for its place in the cascade. */
+.drop {
+  animation: drop 620ms var(--w-ease, ease-out) both;
+}
+
+.pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1400ms cubic-bezier(0.65, 0, 0.35, 1) 200ms forwards;
+}
+
+.steam {
+  stroke-dasharray: 0.5 0.5;
+  animation: steam 2.4s linear infinite;
+}
+
+.spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 48s linear infinite;
+}
+
+.bob {
+  animation: bob 5s ease-in-out infinite;
+}
+
+.twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes steam {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0.9;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0.25;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.5);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

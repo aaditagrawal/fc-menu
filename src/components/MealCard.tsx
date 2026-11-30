@@ -206,7 +206,6 @@ function MealCardBase({
           ? Cookie
           : Moon;
   const filteredItems = React.useMemo(() => filterMenuItems(meal.items), [meal.items]);
-  const tiltRef = React.useRef<HTMLDivElement>(null);
 
   const gradient = React.useMemo(() => {
     if (!highlight) return undefined;
@@ -222,32 +221,34 @@ function MealCardBase({
 
   // Tilt writes straight to the element inside rAF — routing it through React
   // state re-renders the whole card tree on every orientation tick.
-  React.useEffect(() => {
-    const el = tiltRef.current;
-    if (!tiltEnabled || !el) return;
-    if (!window.matchMedia("(pointer: coarse)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const attachTilt = React.useCallback(
+    (el: HTMLDivElement | null) => {
+      if (!tiltEnabled || !el) return;
+      if (!window.matchMedia("(pointer: coarse)").matches) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let raf: number | null = null;
-    function handler(e: DeviceOrientationEvent) {
-      if (raf !== null) return;
-      const x = Math.max(-1, Math.min(1, (e.beta ?? 0) / 45));
-      const y = Math.max(-1, Math.min(1, (e.gamma ?? 0) / 45));
-      raf = requestAnimationFrame(() => {
-        raf = null;
-        if (tiltRef.current) {
-          tiltRef.current.style.transform = `translate3d(0, ${x * -2}px, 0) rotateX(${x * 1.8}deg) rotateY(${y * 1.8}deg)`;
-        }
-      });
-    }
+      let raf: number | null = null;
+      function handler(e: DeviceOrientationEvent) {
+        if (raf !== null) return;
+        const x = Math.max(-1, Math.min(1, (e.beta ?? 0) / 45));
+        const y = Math.max(-1, Math.min(1, (e.gamma ?? 0) / 45));
+        raf = requestAnimationFrame(() => {
+          raf = null;
+          if (el) {
+            el.style.transform = `translate3d(0, ${x * -2}px, 0) rotateX(${x * 1.8}deg) rotateY(${y * 1.8}deg)`;
+          }
+        });
+      }
 
-    window.addEventListener("deviceorientation", handler, { passive: true });
-    return () => {
-      window.removeEventListener("deviceorientation", handler);
-      if (raf !== null) cancelAnimationFrame(raf);
-      el.style.transform = "";
-    };
-  }, [tiltEnabled, hasGradient]);
+      window.addEventListener("deviceorientation", handler, { passive: true });
+      return () => {
+        window.removeEventListener("deviceorientation", handler);
+        if (raf !== null) cancelAnimationFrame(raf);
+        el.style.transform = "";
+      };
+    },
+    [tiltEnabled],
+  );
 
   const content = (
     <>
@@ -282,7 +283,7 @@ function MealCardBase({
 
   return (
     <div
-      ref={tiltRef}
+      ref={attachTilt}
       {...sxc("smooth-transition elevated-card", styles.gradientShell, styles.gradientBg(gradient))}
     >
       <div {...stylex.props(styles.gradientInner)}>

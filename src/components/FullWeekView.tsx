@@ -16,7 +16,7 @@ import {
   setFilterState,
   filterWeekMenu,
 } from "@/lib/filters";
-import { useMountEffect } from "@/hooks/useMountEffect";
+import { useHydrated } from "@/hooks/useHydrated";
 import { ErrorState } from "@/components/ErrorState";
 import { JainFallbackNotice } from "@/components/JainFallbackNotice";
 import { hasMenuDays, isEmptyWeekResult } from "@/lib/menuWeek";
@@ -95,12 +95,13 @@ const styles = stylex.create({
 });
 
 export function FullWeekView({ weekId }: { weekId: WeekId }) {
-  const [dietaryFilter, setDietaryFilter] = React.useState<DietaryFilterType>("all");
-
-  useMountEffect(() => {
-    const saved = getFilterState();
-    setDietaryFilter(saved.dietary);
-  });
+  const hydrated = useHydrated();
+  const [selectedFilter, setDietaryFilter] = React.useState<DietaryFilterType>();
+  const storedFilter = React.useMemo(
+    () => (hydrated ? getFilterState().dietary : "all"),
+    [hydrated],
+  );
+  const dietaryFilter = selectedFilter ?? storedFilter;
 
   const handleFilterChange = React.useCallback((filter: DietaryFilterType) => {
     setDietaryFilter(filter);

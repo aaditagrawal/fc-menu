@@ -88,7 +88,7 @@ const styles = stylex.create({
 });
 
 interface DayPatternsSlideProps {
-  patterns: DayPattern[];
+  patterns: Pick<DayPattern, "dayName" | "signature">[];
 }
 
 // A Map rather than an object: `dayName` arrives as a plain string from the

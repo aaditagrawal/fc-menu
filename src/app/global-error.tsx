@@ -38,18 +38,22 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  React.useEffect(() => {
-    // Static export has no server-side reporting; the console is the only
-    // place this crash can be attributed.
-    console.error(error.digest ? `Root error (digest: ${error.digest})` : "Root error", error);
-  }, [error]);
+  const reportError = React.useCallback(
+    (node: HTMLBodyElement | null) => {
+      if (!node) return;
+      // Static export has no server-side reporting; the console is the only
+      // place this crash can be attributed.
+      console.error(error.digest ? `Root error (digest: ${error.digest})` : "Root error", error);
+    },
+    [error],
+  );
 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={THEME_INIT} />
       </head>
-      <body {...sxc(`${geistSans.variable} ${geistMono.variable}`, styles.body)}>
+      <body ref={reportError} {...sxc(`${geistSans.variable} ${geistMono.variable}`, styles.body)}>
         <ErrorState message="Something went wrong" onRetry={reset} />
       </body>
     </html>

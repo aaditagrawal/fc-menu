@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { useEffect } from "react";
 import * as stylex from "@stylexjs/stylex";
 import { easing } from "@/lib/tokens.stylex";
 
@@ -90,26 +89,6 @@ const styles = stylex.create({
   },
 });
 
-function useClickOutside(
-  ref: React.RefObject<HTMLElement | null>,
-  open: boolean,
-  onClose: () => void,
-) {
-  useEffect(() => {
-    if (!open) return;
-    function onDocClick(e: MouseEvent) {
-      // A target that is not a Node cannot be inside the menu, so it closes too
-      // — same outcome the old `contains` call produced for those events.
-      const target = e.target;
-      if (ref.current && (!(target instanceof Node) || !ref.current.contains(target))) {
-        onClose();
-      }
-    }
-    document.addEventListener("click", onDocClick);
-    return () => document.removeEventListener("click", onDocClick);
-  }, [open, ref, onClose]);
-}
-
 export function InlineSelect<T extends string | number>({
   label,
   value,
@@ -124,15 +103,22 @@ export function InlineSelect<T extends string | number>({
   style?: stylex.StyleXStyles;
 }) {
   const [open, setOpen] = React.useState(false);
-  const ref = React.useRef<HTMLDivElement | null>(null);
-
-  const closeMenu = React.useCallback(() => setOpen(false), []);
-  useClickOutside(ref, open, closeMenu);
+  const watchOutside = React.useCallback(
+    (menu: HTMLDivElement | null) => {
+      if (!menu || !open) return;
+      const dismiss = (event: MouseEvent) => {
+        if (!(event.target instanceof Node) || !menu.contains(event.target)) setOpen(false);
+      };
+      document.addEventListener("click", dismiss);
+      return () => document.removeEventListener("click", dismiss);
+    },
+    [open],
+  );
 
   const selected = options.find((o) => o.value === value);
 
   return (
-    <div ref={ref} {...stylex.props(styles.wrap, style)}>
+    <div ref={watchOutside} {...stylex.props(styles.wrap, style)}>
       <button
         type="button"
         {...stylex.props(styles.trigger)}

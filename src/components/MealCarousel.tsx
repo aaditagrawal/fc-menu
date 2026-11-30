@@ -5,7 +5,6 @@ import * as stylex from "@stylexjs/stylex";
 import type { Meal, MealKey } from "@/lib/types";
 import { MealCard } from "@/components/MealCard";
 import { sxc } from "@/lib/utils";
-import { useMountEffect } from "@/hooks/useMountEffect";
 
 const styles = stylex.create({
   root: {
@@ -119,24 +118,24 @@ export const MealCarousel = React.forwardRef<
     container.scrollTo({ left: scrollX, behavior: "instant" });
   }, [highlightIndex]);
 
-  const latestScroll = React.useRef(scrollToHighlight);
-  React.useLayoutEffect(() => {
-    latestScroll.current = scrollToHighlight;
-    scrollToHighlight();
-  }, [scrollToHighlight]);
-
-  useMountEffect(() => {
-    let resizeTimeout: ReturnType<typeof setTimeout>;
-    const handleResize = () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => latestScroll.current(), 100);
-    };
-    window.addEventListener("resize", handleResize, { passive: true });
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      clearTimeout(resizeTimeout);
-    };
-  });
+  const attachCarousel = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      containerRef.current = node;
+      if (!node) return;
+      scrollToHighlight();
+      let resizeTimeout: ReturnType<typeof setTimeout>;
+      const handleResize = () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(scrollToHighlight, 100);
+      };
+      window.addEventListener("resize", handleResize, { passive: true });
+      return () => {
+        window.removeEventListener("resize", handleResize);
+        clearTimeout(resizeTimeout);
+      };
+    },
+    [scrollToHighlight],
+  );
 
   // iOS-style rubber band when navigating past either end: the rail nudges
   // outward and springs back with one damped overshoot. WAAPI on the scroller
@@ -185,28 +184,21 @@ export const MealCarousel = React.forwardRef<
 
   React.useImperativeHandle(ref, () => ({ goPrev, goNext }), [goPrev, goNext]);
 
-  useMountEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        goPrev();
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        goNext();
-      }
+  function handleKeyDown(e: React.KeyboardEvent) {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      goPrev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      goNext();
     }
-
-    container.addEventListener("keydown", handleKeyDown);
-    return () => container.removeEventListener("keydown", handleKeyDown);
-  });
+  }
 
   return (
     <div {...stylex.props(styles.root)}>
       <div
-        ref={containerRef}
+        ref={attachCarousel}
+        onKeyDown={handleKeyDown}
         tabIndex={0}
         {...sxc("scrollbar-hide", styles.scroller)}
         style={{

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface StatNumberProps {
@@ -13,55 +13,48 @@ interface StatNumberProps {
 
 export function StatNumber({ value, suffix, prefix, className, duration = 1500 }: StatNumberProps) {
   const [displayValue, setDisplayValue] = useState(0);
-  const [hasAnimated, setHasAnimated] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const attachCounter = useCallback(
+    (node: HTMLDivElement | null) => {
+      if (!node) return;
+      let frame = 0;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer.disconnect();
+          const startTime = performance.now();
+          const startValue = 0;
+          const endValue = value;
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !hasAnimated) {
-            setHasAnimated(true);
-            animateValue();
-          }
-        });
-      },
-      { threshold: 0.5 },
-    );
+          const animate = (currentTime: number) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
+            // Easing function: easeOutExpo
+            const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+            const currentValue = Math.floor(startValue + (endValue - startValue) * easeProgress);
 
-    return () => observer.disconnect();
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasAnimated]);
+            setDisplayValue(currentValue);
 
-  const animateValue = () => {
-    const startTime = performance.now();
-    const startValue = 0;
-    const endValue = value;
+            if (progress < 1) {
+              frame = requestAnimationFrame(animate);
+            }
+          };
 
-    const animate = (currentTime: number) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-
-      // Easing function: easeOutExpo
-      const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      const currentValue = Math.floor(startValue + (endValue - startValue) * easeProgress);
-
-      setDisplayValue(currentValue);
-
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      }
-    };
-
-    requestAnimationFrame(animate);
-  };
+          frame = requestAnimationFrame(animate);
+        },
+        { threshold: 0.5 },
+      );
+      observer.observe(node);
+      return () => {
+        observer.disconnect();
+        cancelAnimationFrame(frame);
+      };
+    },
+    [value, duration],
+  );
 
   return (
-    <div ref={ref} className={cn("stat-number font-mono", className)}>
+    <div ref={attachCounter} className={cn("stat-number font-mono", className)}>
       {prefix}
       {displayValue.toLocaleString()}
       {suffix}

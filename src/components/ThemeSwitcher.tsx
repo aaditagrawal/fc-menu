@@ -6,7 +6,7 @@ import { Moon, Sun, Monitor } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
-import { useMountEffect } from "@/hooks/useMountEffect";
+import { useHydrated } from "@/hooks/useHydrated";
 
 const styles = stylex.create({
   icon: {
@@ -34,11 +34,7 @@ const styles = stylex.create({
 
 export function ThemeSwitcher() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-
-  useMountEffect(() => {
-    setMounted(true);
-  });
+  const mounted = useHydrated();
 
   if (!mounted) {
     return (
