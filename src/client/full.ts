@@ -30,7 +30,7 @@ function initFull(root: HTMLElement) {
     root.dataset.fixed === undefined
       ? normalizeWeekIdToStartDate(new URLSearchParams(location.search).get("id"))
       : (root.dataset.start ?? "");
-  let normalSnapshot: string[] | null = null;
+  let normalSnapshot: { templates: string[]; subtitle: string } | null = null;
   let jainRequest = 0;
 
   function setWeek(m: Loader, week: WeekMenu) {
@@ -45,8 +45,9 @@ function initFull(root: HTMLElement) {
   function restoreNormal() {
     if (!normalSnapshot) return;
     templates.forEach((template, index) => {
-      template.innerHTML = normalSnapshot?.[index] ?? "";
+      template.innerHTML = normalSnapshot?.templates[index] ?? "";
     });
+    if (subtitle) subtitle.textContent = normalSnapshot.subtitle;
     normalSnapshot = null;
     mountLayout(root, true);
   }
@@ -86,7 +87,10 @@ function initFull(root: HTMLElement) {
     }
     if (request !== jainRequest || currentFilter() !== "jain") return;
     if (m && week) {
-      normalSnapshot ??= templates.map((template) => template.innerHTML);
+      normalSnapshot ??= {
+        templates: templates.map((template) => template.innerHTML),
+        subtitle: subtitle?.textContent ?? "",
+      };
       setWeek(m, week);
     } else {
       restoreNormal();

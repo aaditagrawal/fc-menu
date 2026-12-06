@@ -15,7 +15,12 @@ import Base from "../layouts/Base.astro";
     // full week view loads any week on the client, so send visitors there.
     (function () {
       var m = location.pathname.match(/^\/week\/(\d{4}-\d{2}-\d{2}(?:_to_\d{4}-\d{2}-\d{2})?)(\/full)?\/?$/);
-      if (m) location.replace("/week/full?id=" + m[1]);
+      if (!m) return;
+      var next = new URL("/week/full", location.origin);
+      next.search = location.search;
+      next.searchParams.set("id", m[1]);
+      next.hash = location.hash;
+      location.replace(next.pathname + next.search + next.hash);
     })();
   </script>
 </Base>

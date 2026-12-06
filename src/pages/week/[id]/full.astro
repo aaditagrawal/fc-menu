@@ -17,7 +17,7 @@ const baked = await getBakedWeek(id);
   <div class="page">
     <div class="inner inner-wide">
       <WeekBanner lead="You're on a week page." />
-      <FullWeek baked={baked} fixed />
+      <FullWeek baked={baked} requestedId={id} fixed />
     </div>
   </div>
 </Base>

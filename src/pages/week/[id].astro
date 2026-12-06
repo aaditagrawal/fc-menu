@@ -17,7 +17,7 @@ const baked = await getBakedWeek(id);
   <div class="page">
     <div class="inner">
       <WeekBanner lead="You're on a week page." />
-      <MenuView baked={baked} />
+      <MenuView baked={baked} requestedId={id} />
     </div>
   </div>
 </Base>

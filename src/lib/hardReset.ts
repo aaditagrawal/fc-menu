@@ -1,3 +1,4 @@
+import { fetchWithTimeout } from "./fetchWithTimeout";
 import { RESET_PARAM } from "./resetParam";
 
 /**
@@ -121,14 +122,25 @@ export async function hardResetAndReload() {
     throw new Error("Refusing to reset app data while offline");
   }
 
+  // `navigator.onLine` can still be true on a captive portal or dead link.
+  // Probe the origin directly (sw.js bypasses non-navigate `_reset` requests)
+  // before wiping any offline shell or caches.
+  const reloadUrl = new URL(window.location.href);
+  reloadUrl.searchParams.set(RESET_PARAM, Date.now().toString(36));
+  const probe = await fetchWithTimeout(reloadUrl.toString(), {
+    cache: "no-store",
+    credentials: "same-origin",
+  });
+  if (!probe.ok) {
+    throw new Error(`Origin unreachable during reset (${probe.status})`);
+  }
+
   await hardResetSiteData();
 
   // The cache-busting param guarantees the navigation isn't answered from the
   // HTTP cache; the chrome script strips it once the fresh page is up. replace() keeps
   // the broken page out of history so Back doesn't land on it again.
-  const url = new URL(window.location.href);
-  url.searchParams.set(RESET_PARAM, Date.now().toString(36));
-  window.location.replace(url.toString());
+  window.location.replace(reloadUrl.toString());
 }
 
 export { RESET_PARAM };

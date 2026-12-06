@@ -4,6 +4,16 @@
  * week, a Jain week, another food court) — a normal visit never loads it.
  */
 export { dayOptionsHtml, dayPanels, errorState, weekIdOf } from "../lib/render";
-export { fetchLiveHistory, fetchWeekMenu, loadStaticWeek } from "../lib/menuData";
+export {
+  fetchLiveHistory,
+  fetchLiveWeekMenu,
+  fetchWeekMenu,
+  fetchWeekMenuWithSource,
+  loadStaticWeek,
+} from "../lib/menuData";
 export { EmptyWeekError } from "../lib/menuWeek";
-export { invalidateStaticManifestCache } from "../lib/staticMenuBundle";
+export {
+  fetchStaticManifest,
+  getWeeksForType,
+  invalidateStaticManifestCache,
+} from "../lib/staticMenuBundle";

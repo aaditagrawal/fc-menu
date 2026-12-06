@@ -3,6 +3,7 @@ import type { BakedWeek } from "../data/weeks";
 import { icon, mealIconSprite } from "../lib/icons";
 import { inlineScript } from "../lib/inlineScript";
 import { weekIdOf } from "../lib/render";
+import { normalizeWeekIdToStartDate } from "../lib/weekId";
 import { fullCompact, fullDesktop, fullDetailed } from "../lib/renderFull";
 import DietaryFilter from "./DietaryFilter.astro";
 import JainNote from "./JainNote.astro";
@@ -10,12 +11,14 @@ import "../styles/full.css";
 
 interface Props {
   baked: BakedWeek | null;
+  requestedId?: string;
   /** Week pages render their own week and ignore `?id=`. */
   fixed?: boolean;
 }
 
-const { baked, fixed = false } = Astro.props;
+const { baked, requestedId, fixed = false } = Astro.props;
 const week = baked?.week ?? null;
+const startDate = week ? weekIdOf(week).split("_to_")[0] : normalizeWeekIdToStartDate(requestedId);
 const boot = await inlineScript("fullBoot.ts");
 ---
 
@@ -24,7 +27,7 @@ const boot = await inlineScript("fullBoot.ts");
   id="fw"
   class="fw"
   data-state={week ? "ok" : "load"}
-  data-start={week ? weekIdOf(week).split("_to_")[0] : ""}
+  data-start={startDate}
   data-fixed={fixed ? "" : undefined}
   data-mode="detailed"
 >

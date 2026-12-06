@@ -3,6 +3,7 @@ import {
   formatDateKey,
   getISTNow,
   getMondayDateKeyContainingIST,
+  getNextBoundaryDelayMs,
   pickHighlightMealForDay,
 } from "../lib/date";
 import { MEAL_KEYS, type DayMenu, type MealKey, type WeekMenu } from "../lib/types";
@@ -112,6 +113,11 @@ export function centerFocal(app: HTMLElement): void {
   panel.scrollLeft = card.offsetLeft - (panel.clientWidth - card.offsetWidth) / 2;
 }
 
+export function nextBoundaryDelayMs(app: HTMLElement, now: Date): number {
+  const panels = dayPanelsOf(app);
+  return getNextBoundaryDelayMs(panels.length > 0 ? readWeek(panels) : null, now);
+}
+
 /**
  * What the inline boot script hands to the deferred menu module, so the
  * date/highlight logic ships once (inline) instead of twice.
@@ -121,6 +127,7 @@ export interface MenuViewApi {
   centerFocal: typeof centerFocal;
   getISTNow: typeof getISTNow;
   formatDateKey: typeof formatDateKey;
+  nextBoundaryDelayMs: typeof nextBoundaryDelayMs;
 }
 
 declare global {
@@ -130,5 +137,11 @@ declare global {
 }
 
 export function exposeMenuView(): void {
-  window.fcMenuView = { applyView, centerFocal, getISTNow, formatDateKey };
+  window.fcMenuView = {
+    applyView,
+    centerFocal,
+    getISTNow,
+    formatDateKey,
+    nextBoundaryDelayMs,
+  };
 }

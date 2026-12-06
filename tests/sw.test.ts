@@ -53,9 +53,14 @@ function createWorker(options: WorkerOptions = {}) {
         },
       }),
     },
-    fetch: (request: WorkerRequest) => {
-      fetched.push(request.url);
-      return options.fetch ? options.fetch(request) : Promise.resolve(new Response("fresh"));
+    fetch: (request: WorkerRequest | string) => {
+      const url = typeof request === "string" ? request : request.url;
+      fetched.push(url);
+      const req: WorkerRequest =
+        typeof request === "string"
+          ? { url, method: "GET", mode: "cors", destination: "" }
+          : request;
+      return options.fetch ? options.fetch(req) : Promise.resolve(new Response("fresh"));
     },
   });
 
@@ -277,12 +282,98 @@ test("failed HTTP responses do not replace cached assets", async () => {
   assert.equal(await worker.entries.get(`${origin}/icon-192.png`)?.text(), "cached");
 });
 
-test("unrelated same-origin API calls and non-GET requests are not intercepted", () => {
+test("unrelated same-origin API calls, analytics origin, reset probes, and non-GET requests are not intercepted", () => {
   const worker = createWorker();
   assert.equal(worker.request("/api/health").response, undefined);
+  assert.equal(worker.request("https://stat.sys256.com/script.js").response, undefined);
+  assert.equal(worker.request("https://stat.sys256.com/api/event/ping").response, undefined);
+  assert.equal(worker.request("/?_reset=abc", { mode: "cors" }).response, undefined);
   assert.equal(
     worker.request("/data/menu-bundle/manifest.json", { method: "POST" }).response,
     undefined,
   );
   assert.deepEqual(worker.fetched, []);
+});
+
+test("deploy A -> B background revalidation stages transitive _astro assets before swapping HTML", async () => {
+  const htmlA = '<!doctype html><script type="module" src="/_astro/menu.A.js"></script>';
+  const htmlB = '<!doctype html><script type="module" src="/_astro/menu.B.js"></script>';
+  const menuB = 'import{x}from"./shared.B.js";console.log(x);';
+  const sharedB = "export const x=1;";
+
+  // Case 1: transitive asset fails -> build A stays cached
+  const broken = createWorker({
+    fetch: async (req) => {
+      if (req.url === `${origin}/`) return new Response(htmlB);
+      if (req.url === `${origin}/_astro/menu.B.js`) return new Response(menuB);
+      if (req.url === `${origin}/_astro/shared.B.js`) {
+        return new Response("missing", { status: 404 });
+      }
+      return new Response("unexpected", { status: 500 });
+    },
+  });
+  broken.seed("/", htmlA);
+  broken.seed("/_astro/menu.A.js", "console.log('A')");
+  const firstNav = broken.request("/", { mode: "navigate" });
+  assert.equal(await (await firstNav.response)?.text(), htmlA);
+  await firstNav.finish();
+  assert.equal(await broken.entries.get(`${origin}/`)?.text(), htmlA);
+
+  // Case 2: all transitive assets succeed -> build B swaps in and works completely offline
+  let offline = false;
+  const complete = createWorker({
+    fetch: async (req) => {
+      if (offline) throw new TypeError("offline");
+      if (req.url === `${origin}/`) return new Response(htmlB);
+      if (req.url === `${origin}/_astro/menu.B.js`) return new Response(menuB);
+      if (req.url === `${origin}/_astro/shared.B.js`) return new Response(sharedB);
+      return new Response("unexpected", { status: 500 });
+    },
+  });
+  complete.seed("/", htmlA);
+  const warmNav = complete.request("/", { mode: "navigate" });
+  assert.equal(await (await warmNav.response)?.text(), htmlA);
+  await warmNav.finish();
+  assert.equal(await complete.entries.get(`${origin}/`)?.clone().text(), htmlB);
+
+  offline = true;
+  const offlineNav = complete.request("/", { mode: "navigate" });
+  assert.equal(await (await offlineNav.response)?.text(), htmlB);
+  const offlineMenu = complete.request("/_astro/menu.B.js", { destination: "script" });
+  assert.equal(await (await offlineMenu.response)?.text(), menuB);
+  const offlineShared = complete.request("/_astro/shared.B.js", { destination: "script" });
+  assert.equal(await (await offlineShared.response)?.text(), sharedB);
+});
+
+test("forced index refresh updates canonical cache in place and fails cleanly offline without wiping data", async () => {
+  let online = true;
+  const worker = createWorker({
+    fetch: async () => {
+      if (!online) throw new TypeError("offline");
+      return new Response('{"version":"v2"}');
+    },
+  });
+  worker.seed("/data/menu-bundle/current.json", '{"version":"v1"}');
+  worker.seed("/data/menu-bundle/jain/2026-09-21-abc.json", '{"week":"cached-jain"}');
+
+  const okRefresh = worker.request("/data/menu-bundle/current.json?_refresh=1");
+  assert.equal(await (await okRefresh.response)?.text(), '{"version":"v2"}');
+  await okRefresh.finish();
+  assert.equal(
+    await worker.entries.get(`${origin}/data/menu-bundle/current.json`)?.clone().text(),
+    '{"version":"v2"}',
+  );
+
+  online = false;
+  const failedRefresh = worker.request("/data/menu-bundle/current.json?_refresh=2");
+  await assert.rejects(() => failedRefresh.response!);
+  // Previously cached index and Jain week remain intact offline.
+  assert.equal(
+    await worker.entries.get(`${origin}/data/menu-bundle/current.json`)?.clone().text(),
+    '{"version":"v2"}',
+  );
+  assert.equal(
+    await worker.entries.get(`${origin}/data/menu-bundle/jain/2026-09-21-abc.json`)?.text(),
+    '{"week":"cached-jain"}',
+  );
 });

@@ -1,17 +1,20 @@
 import { type MealKey, type WeekMenu, type CurrentMealPointer } from "./types";
 
-const IST_OFFSET_MINUTES = 5 * 60 + 30; // +05:30
+const IST_OFFSET_MS = (5 * 60 + 30) * 60_000; // +05:30 (Asia/Kolkata has no DST)
 
-export function getISTNow(): Date {
-  const now = new Date();
-  const utcMs = now.getTime() + now.getTimezoneOffset() * 60_000;
-  return new Date(utcMs + IST_OFFSET_MINUTES * 60_000);
+/**
+ * Shift an instant into IST wall-clock fields stored in the Date's UTC getters.
+ * Using UTC fields avoids host-timezone DST bugs (e.g. America/New_York spring
+ * forward shifting IST wall time by an hour).
+ */
+export function getISTNow(base: Date = new Date()): Date {
+  return new Date(base.getTime() + IST_OFFSET_MS);
 }
 
 export function formatDateKey(date: Date): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
+  const y = date.getUTCFullYear();
+  const m = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(date.getUTCDate()).padStart(2, "0");
   return `${y}-${m}-${d}`;
 }
 
@@ -21,7 +24,7 @@ export function parseTimeToMinutes(timeHHmm: string): number {
 }
 
 export function getTimeOfDayMinutes(date: Date): number {
-  return date.getHours() * 60 + date.getMinutes();
+  return date.getUTCHours() * 60 + date.getUTCMinutes();
 }
 
 export function sortDateKeysAsc(keys: string[]): string[] {
@@ -126,14 +129,37 @@ export function pickHighlightMealForDay(
 }
 
 export function isTodayMonday(nowIST: Date = getISTNow()): boolean {
-  return nowIST.getDay() === 1;
+  return nowIST.getUTCDay() === 1;
 }
 
 /** Calendar week starts Monday (IST wall date from `nowIST`, consistent with menu date keys). */
 export function getMondayDateKeyContainingIST(nowIST: Date): string {
-  const dow = nowIST.getDay();
+  const dow = nowIST.getUTCDay();
   const delta = dow === 0 ? -6 : 1 - dow;
-  const monday = new Date(nowIST);
-  monday.setDate(monday.getDate() + delta);
+  const monday = new Date(nowIST.getTime());
+  monday.setUTCDate(monday.getUTCDate() + delta);
   return formatDateKey(monday);
+}
+
+/**
+ * Milliseconds until the next IST meal transition (meal start, meal end + 1m,
+ * or IST midnight) so timers wake right on boundaries instead of drifting.
+ */
+export function getNextBoundaryDelayMs(week: WeekMenu | null, nowIST: Date = getISTNow()): number {
+  const nowMin = getTimeOfDayMinutes(nowIST);
+  const nowSecMs = nowIST.getUTCSeconds() * 1000 + nowIST.getUTCMilliseconds();
+  let nextBoundaryMin = 24 * 60; // IST midnight
+
+  const todayData = week?.menu[formatDateKey(nowIST)];
+  if (todayData) {
+    for (const meal of Object.values(todayData.meals)) {
+      if (!meal) continue;
+      const start = parseTimeToMinutes(meal.startTime);
+      const afterEnd = parseTimeToMinutes(meal.endTime) + 1;
+      if (start > nowMin && start < nextBoundaryMin) nextBoundaryMin = start;
+      if (afterEnd > nowMin && afterEnd < nextBoundaryMin) nextBoundaryMin = afterEnd;
+    }
+  }
+
+  return Math.max(1000, (nextBoundaryMin - nowMin) * 60_000 - nowSecMs + 250);
 }

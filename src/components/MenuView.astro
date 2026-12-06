@@ -4,16 +4,18 @@ import { findCurrentOrUpcomingMeal, getISTNow, pickHighlightMealForDay, sortDate
 import { icon, mealIconSprite } from "../lib/icons";
 import { inlineScript } from "../lib/inlineScript";
 import { dayOptions, dayPanels, inlineSelect, resetButton, weekIdOf, type DaySelection } from "../lib/render";
+import { normalizeWeekIdToStartDate } from "../lib/weekId";
 import DietaryFilter from "./DietaryFilter.astro";
 import JainNote from "./JainNote.astro";
 
 interface Props {
   baked: BakedWeek | null;
+  requestedId?: string;
   home?: boolean;
   courts?: string[];
 }
 
-const { baked, home = false, courts = [] } = Astro.props;
+const { baked, requestedId, home = false, courts = [] } = Astro.props;
 const week = baked?.week ?? null;
 
 // A build-time default selection; the inline boot script re-selects against
@@ -34,7 +36,8 @@ if (week) {
 
 const boot = await inlineScript("boot.ts");
 const court = week?.foodCourt ?? courts[0] ?? "Food Court 2";
-const id = week ? weekIdOf(week) : "";
+const id = week ? weekIdOf(week) : (requestedId ?? "");
+const startDate = week ? id.split("_to_")[0] : normalizeWeekIdToStartDate(requestedId);
 const courtOptions = courts.map((value) => ({ value, label: value }));
 ---
 
@@ -43,7 +46,7 @@ const courtOptions = courts.map((value) => ({ value, label: value }));
   id="app"
   class:list={["menu", { empty: !week }]}
   data-home={home ? "" : undefined}
-  data-start={id.split("_to_")[0]}
+  data-start={startDate}
   data-path={baked?.path ?? ""}
   data-court={court}
 >

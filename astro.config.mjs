@@ -18,6 +18,13 @@ const leanDynamicImports = {
   },
 };
 
+const resolvedMenuApiUrl = (
+  process.env.PUBLIC_MENU_API_URL ||
+  process.env.NEXT_PUBLIC_MENU_API_URL ||
+  process.env.MENU_API_URL ||
+  "https://tikm.coolstuff.work"
+).replace(/\/$/, "");
+
 // Pure static output: `dist/` is plain HTML/CSS/JS that Vercel (framework
 // preset "Astro") and Cloudflare Workers assets serve as-is.
 export default defineConfig({
@@ -33,6 +40,9 @@ export default defineConfig({
   compressHTML: true,
   devToolbar: { enabled: false },
   vite: {
+    define: {
+      "import.meta.env.PUBLIC_MENU_API_URL": JSON.stringify(resolvedMenuApiUrl),
+    },
     plugins: [leanDynamicImports],
     build: {
       // Keep client JS as real, cacheable module files.

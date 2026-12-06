@@ -8,7 +8,12 @@ import path from "node:path";
 
 export type WeekId = string;
 
-const API_BASE = process.env.MENU_API_URL ?? "https://tikm.coolstuff.work";
+const API_BASE = (
+  process.env.PUBLIC_MENU_API_URL ||
+  process.env.NEXT_PUBLIC_MENU_API_URL ||
+  process.env.MENU_API_URL ||
+  "https://tikm.coolstuff.work"
+).replace(/\/$/, "");
 const STATIC_MANIFEST_PATH = path.join(
   process.cwd(),
   "public",

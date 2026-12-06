@@ -14,7 +14,7 @@ import { fetchWithTimeout } from "./fetchWithTimeout";
 import { filterMenuItems } from "./exceptions";
 
 export const API_BASE = (
-  import.meta.env.PUBLIC_MENU_API_URL ?? "https://tikm.coolstuff.work"
+  import.meta.env.PUBLIC_MENU_API_URL || "https://tikm.coolstuff.work"
 ).replace(/\/$/, "");
 
 export type { MenuType };
@@ -60,14 +60,20 @@ async function findStaticEntry(
   menuType: MenuType,
 ): Promise<CurrentWeekEntry | null> {
   // The tiny current index covers every recent week; only historical weeks
-  // need the full manifest.
+  // need the full manifest. If `current.json` is reachable and covers this
+  // week's startDate (via its normal index), its Jain list is authoritative
+  // for that week so a removed Jain entry isn't resurrected from an older
+  // cached manifest.
+  let indexCoversStart = false;
   try {
     const index = await fetchCurrentIndex();
     const entry = getWeeksForType(index, menuType).find((week) => week.startDate === startDate);
     if (entry) return entry;
+    indexCoversStart = index.normal.weeks.some((week) => week.startDate === startDate);
   } catch {
     // Fall through to the manifest.
   }
+  if (indexCoversStart) return null;
   try {
     const manifest = await fetchStaticManifest();
     return getWeeksForType(manifest, menuType).find((week) => week.startDate === startDate) ?? null;
@@ -83,19 +89,12 @@ export async function loadStaticWeek(entry: CurrentWeekEntry): Promise<WeekMenu 
   return week !== null && hasMenuDays(week) ? week : null;
 }
 
-export async function fetchWeekMenu(weekId: string | null, menuType: MenuType): Promise<WeekMenu> {
+export async function fetchLiveWeekMenu(
+  weekId: string | null,
+  menuType: MenuType,
+): Promise<WeekMenu> {
   const endpoint = menuType === "jain" ? "jain-menu" : "menu";
   const startDate = normalizeWeekIdToStartDate(weekId);
-
-  const entry = await findStaticEntry(startDate, menuType);
-  if (entry) {
-    try {
-      const staticWeek = await loadStaticWeek(entry);
-      if (staticWeek) return staticWeek;
-    } catch {
-      // Fall through to the live API.
-    }
-  }
 
   const res = await fetchWithTimeout(`${API_BASE}/api/${endpoint}?weekStart=${startDate}&v=2`);
   // 404 is the API saying this week has no menu of this type — an absence, not
@@ -110,4 +109,50 @@ export async function fetchWeekMenu(weekId: string | null, menuType: MenuType): 
   // Older API builds report that same absence as a 200 with an empty menu.
   if (!hasMenuDays(week)) throw new EmptyWeekError(weekId);
   return stripExceptions(week);
+}
+
+export interface FetchWeekOptions {
+  /** Skip the static bundle and fetch straight from the live API. */
+  preferLive?: boolean;
+  /** Pre-resolved static entry (or explicit `null` when known absent from the static index). */
+  staticEntry?: CurrentWeekEntry | null;
+}
+
+export interface WeekMenuResult {
+  week: WeekMenu;
+  /** Static bundle path when loaded from the bundle, or `"live"` when loaded from the API. */
+  sourcePath: string;
+}
+
+export async function fetchWeekMenuWithSource(
+  weekId: string | null,
+  menuType: MenuType,
+  options?: FetchWeekOptions,
+): Promise<WeekMenuResult> {
+  const startDate = normalizeWeekIdToStartDate(weekId);
+
+  if (!options?.preferLive) {
+    const entry =
+      options && "staticEntry" in options
+        ? (options.staticEntry ?? null)
+        : await findStaticEntry(startDate, menuType);
+    if (entry) {
+      try {
+        const staticWeek = await loadStaticWeek(entry);
+        if (staticWeek) return { week: staticWeek, sourcePath: entry.path };
+      } catch {
+        // Fall through to the live API.
+      }
+    }
+  }
+
+  return { week: await fetchLiveWeekMenu(weekId, menuType), sourcePath: "live" };
+}
+
+export async function fetchWeekMenu(
+  weekId: string | null,
+  menuType: MenuType,
+  options?: FetchWeekOptions,
+): Promise<WeekMenu> {
+  return (await fetchWeekMenuWithSource(weekId, menuType, options)).week;
 }

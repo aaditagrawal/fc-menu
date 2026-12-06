@@ -5,8 +5,9 @@ import { pathToFileURL } from "node:url";
 import { MENU_ITEM_EXCEPTIONS } from "../src/lib/exceptions.ts";
 
 const API_BASE = (
-  process.env.MENU_API_URL ||
   process.env.PUBLIC_MENU_API_URL ||
+  process.env.NEXT_PUBLIC_MENU_API_URL ||
+  process.env.MENU_API_URL ||
   "https://tikm.coolstuff.work"
 ).replace(/\/$/, "");
 const OUT_DIR = path.join(process.cwd(), "public", "data", "menu-bundle");

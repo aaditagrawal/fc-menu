@@ -48,16 +48,22 @@ export function invalidateStaticManifestCache() {
   pendingWeeks.clear();
 }
 
-export async function fetchStaticManifest(): Promise<StaticMenuManifest> {
+export async function fetchStaticManifest(options?: {
+  force?: boolean;
+}): Promise<StaticMenuManifest> {
   const now = Date.now();
-  if (!manifestPromise || now - manifestFetchedAt > MANIFEST_SHARE_TTL_MS) {
+  if (options?.force || !manifestPromise || now - manifestFetchedAt > MANIFEST_SHARE_TTL_MS) {
     manifestFetchedAt = now;
-    const promise: Promise<StaticMenuManifest> = fetchWithTimeout(STATIC_MENU_MANIFEST_PATH).then(
-      (res) => {
-        if (!res.ok) throw new Error("Failed to fetch static menu manifest");
-        return res.json();
-      },
-    );
+    const url = options?.force
+      ? `${STATIC_MENU_MANIFEST_PATH}?_refresh=${now.toString(36)}`
+      : STATIC_MENU_MANIFEST_PATH;
+    const promise: Promise<StaticMenuManifest> = fetchWithTimeout(
+      url,
+      options?.force ? { cache: "no-store" } : undefined,
+    ).then((res) => {
+      if (!res.ok) throw new Error("Failed to fetch static menu manifest");
+      return res.json();
+    });
     manifestPromise = promise;
     promise.catch(() => {
       if (manifestPromise === promise) {

@@ -74,9 +74,16 @@ export function selectEffectiveWeek<T extends { startDate: string; endDate: stri
 /**
  * Always a fresh look: the file is served `max-age=0, must-revalidate` and the
  * service worker answers it network-first, so an unchanged index costs a 304.
+ * When `force` is true, appends `_refresh` so the service worker bypasses its
+ * offline fallback and proves live reachability while still updating its cache.
  */
-export async function fetchCurrentIndex(): Promise<StaticMenuCurrentIndex> {
-  const res = await fetchWithTimeout(STATIC_MENU_CURRENT_PATH);
+export async function fetchCurrentIndex(options?: {
+  force?: boolean;
+}): Promise<StaticMenuCurrentIndex> {
+  const url = options?.force
+    ? `${STATIC_MENU_CURRENT_PATH}?_refresh=${Date.now().toString(36)}`
+    : STATIC_MENU_CURRENT_PATH;
+  const res = await fetchWithTimeout(url, options?.force ? { cache: "no-store" } : undefined);
   if (!res.ok) throw new Error("Failed to fetch static menu index");
   return res.json();
 }
