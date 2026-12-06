@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import { getAllWeeks } from "../data/weeks";
+import { icon } from "../lib/icons";
+
+const weeks = await getAllWeeks();
+const calendar = icon("calendar", "wi");
+const grid = icon("grid", "wi");
+---
+
+<Base title="Past & Upcoming Weeks" path="/weeks">
+  <div class="page">
+    <div class="inner weeks">
+      <h1>Past &amp; Upcoming Weeks</h1>
+      <ul>
+        {
+          weeks.map((id) => (
+            <li>
+              <a class="wl" href={`/week/${id}`}>
+                {id}
+              </a>
+              <div class="wa">
+                <a class="btn btn-o btn-sm" href={`/week/${id}`} title="View daily menu">
+                  <Fragment set:html={calendar} />
+                  Daily
+                </a>
+                <a class="btn btn-o btn-sm" href={`/week/full?id=${id}`} title="View full week menu">
+                  <Fragment set:html={grid} />
+                  Full
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .weeks {
+    max-width: 48rem;
+  }
+  h1 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 600;
+  }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem;
+    border-width: 1px;
+    border-radius: var(--radius);
+  }
+  .wl {
+    text-decoration: underline;
+    font-weight: 500;
+  }
+  .wa {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .wa :global(.wi) {
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-right: 0.25rem;
+  }
+</style>

@@ -1,6 +1,6 @@
-import { isJsonObject, isJsonString, type JsonValue } from "@/lib/json";
-import { MEAL_KEYS } from "@/lib/types";
-import type { DayMenu, Meal, MenuItem, WeekMenu } from "@/lib/types";
+import { isJsonObject, isJsonString, type JsonValue } from "./json";
+import { MEAL_KEYS } from "./types";
+import type { DayMenu, Meal, MenuItem, WeekMenu } from "./types";
 
 /**
  * A week with no days is never something to render.
@@ -96,14 +96,4 @@ export class EmptyWeekError extends Error {
     super(`Menu week has no days: ${weekId ?? "unknown"}`);
     this.name = "EmptyWeekError";
   }
-}
-
-/**
- * True when a week query resolved to nothing usable — either it just threw
- * EmptyWeekError, or a stale empty week was restored from the persisted cache
- * that a previous version of the app wrote.
- */
-export function isEmptyWeekResult(query: { data?: WeekMenu | null; error?: unknown }): boolean {
-  if (query.error instanceof EmptyWeekError) return true;
-  return query.data != null && !hasMenuDays(query.data);
 }

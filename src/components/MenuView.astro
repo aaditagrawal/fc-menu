@@ -1,0 +1,138 @@
+---
+import type { BakedWeek } from "../data/weeks";
+import { findCurrentOrUpcomingMeal, getISTNow, pickHighlightMealForDay, sortDateKeysAsc } from "../lib/date";
+import { icon, mealIconSprite } from "../lib/icons";
+import { inlineScript } from "../lib/inlineScript";
+import { dayOptions, dayPanels, inlineSelect, resetButton, weekIdOf, type DaySelection } from "../lib/render";
+import DietaryFilter from "./DietaryFilter.astro";
+import JainNote from "./JainNote.astro";
+
+interface Props {
+  baked: BakedWeek | null;
+  home?: boolean;
+  courts?: string[];
+}
+
+const { baked, home = false, courts = [] } = Astro.props;
+const week = baked?.week ?? null;
+
+// A build-time default selection; the inline boot script re-selects against
+// the visitor's IST clock before first paint.
+let selection: DaySelection | null = null;
+if (week) {
+  const now = getISTNow();
+  const dateKey =
+    findCurrentOrUpcomingMeal(week, now)?.dateKey ?? sortDateKeysAsc(Object.keys(week.menu))[0] ?? "";
+  const picked = pickHighlightMealForDay(week, dateKey, now);
+  selection = {
+    dateKey,
+    highlight: picked?.mealKey ?? null,
+    live: Boolean(picked?.isPrimaryUpcoming && picked.isLive),
+    upcoming: Boolean(picked?.isPrimaryUpcoming && !picked.isLive),
+  };
+}
+
+const boot = await inlineScript("boot.ts");
+const court = week?.foodCourt ?? courts[0] ?? "Food Court 2";
+const id = week ? weekIdOf(week) : "";
+const courtOptions = courts.map((value) => ({ value, label: value }));
+---
+
+<Fragment set:html={mealIconSprite()} />
+<div
+  id="app"
+  class:list={["menu", { empty: !week }]}
+  data-home={home ? "" : undefined}
+  data-start={id.split("_to_")[0]}
+  data-path={baked?.path ?? ""}
+  data-court={court}
+>
+  <JainNote />
+  {
+    home && (
+      <div
+        id="stale"
+        class="stale"
+        role="region"
+        aria-live="polite"
+        aria-labelledby="stale-h"
+        aria-describedby="stale-d"
+        hidden
+      >
+        <Fragment set:html={icon("calendarClock", "note-i")} />
+        <div class="stale-t">
+          <h2 id="stale-h">This week's menu isn't posted yet</h2>
+          <p id="stale-d">
+            You're seeing <b id="stale-label">{week?.week}</b>, the newest week that was uploaded.
+            When this week's roster is published, it will show up here; use Refresh Data below if
+            it has just gone live.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="btn btn-g btn-i"
+          data-act="dismiss-stale"
+          aria-label="Dismiss notice"
+        >
+          <Fragment set:html={icon("close", "")} />
+        </button>
+      </div>
+    )
+  }
+  <header class="mhead">
+    <div>
+      <h1 class="mtitle" id="menu-title">{court}: Menu</h1>
+      <div class="selrow">
+        {
+          courtOptions.length > 1 && (
+            <Fragment set:html={inlineSelect("court-select", "Mess", courtOptions, court)} />
+          )
+        }
+        <Fragment
+          set:html={inlineSelect(
+            "day-select",
+            "Day",
+            week ? dayOptions(week) : [],
+            selection?.dateKey ?? "",
+          )}
+        />
+      </div>
+    </div>
+    <DietaryFilter />
+  </header>
+  <div class="load jspin" aria-label="Loading menu"><Fragment set:html={icon("loader", "spin")} /></div>
+  <div id="menu-error" hidden></div>
+  <div class="carw jwait">
+    <div id="days"><Fragment set:html={week ? dayPanels(week, selection) : ""} /></div>
+    <div class="scrim scrim-l" aria-hidden="true"></div>
+    <div class="scrim scrim-r" aria-hidden="true"></div>
+  </div>
+  <script is:inline set:html={boot} />
+  <div class="acts">
+    <div class="agrp">
+      <a id="full-link" class="btn btn-o" href={`/week/full?id=${id}`} title="View full week menu"
+        ><Fragment set:html={icon("grid", "bi")} />View Full Week Menu</a
+      >
+      <button
+        type="button"
+        id="refresh"
+        class="btn btn-o"
+        data-act="refresh"
+        title="Reload menu data">Refresh Data</button
+      >
+      <span id="refresh-status" class="rstat" role="status" aria-live="polite"></span>
+    </div>
+    <div class="dnav">
+      <button type="button" class="btn btn-g" data-act="prev" aria-label="Previous meal"
+        ><Fragment set:html={icon("left", "")} /></button
+      >
+      <button type="button" class="btn btn-g" data-act="next" aria-label="Next meal"
+        ><Fragment set:html={icon("right", "")} /></button
+      >
+    </div>
+  </div>
+  <div><Fragment set:html={resetButton(" btn-sm muted")} /></div>
+</div>
+<script>
+  import "../client/menu";
+</script>

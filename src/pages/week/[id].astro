@@ -1,0 +1,23 @@
+---
+import MenuView from "../../components/MenuView.astro";
+import WeekBanner from "../../components/WeekBanner.astro";
+import Base from "../../layouts/Base.astro";
+import { getAllWeeks, getBakedWeek } from "../../data/weeks";
+
+export async function getStaticPaths() {
+  const weeks = await getAllWeeks();
+  return weeks.map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params;
+const baked = await getBakedWeek(id);
+---
+
+<Base title={baked?.week.week ?? id} path={`/week/${id}`}>
+  <div class="page">
+    <div class="inner">
+      <WeekBanner lead="You're on a week page." />
+      <MenuView baked={baked} />
+    </div>
+  </div>
+</Base>

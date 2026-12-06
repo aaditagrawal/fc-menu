@@ -1,8 +1,8 @@
-import type { WeekMenu, WeekMeta } from "@/lib/types";
-import type { JsonValue } from "@/lib/json";
-import { parseWeekMenu } from "@/lib/menuWeek";
-import { sortDateKeysAsc } from "@/lib/date";
-import { selectEffectiveWeek } from "@/lib/staticMenuBundle";
+import type { WeekMenu, WeekMeta } from "../../lib/types";
+import type { JsonValue } from "../../lib/json";
+import { parseWeekMenu } from "../../lib/menuWeek";
+import { sortDateKeysAsc } from "../../lib/date";
+import { selectEffectiveWeek } from "../../lib/staticMenuBundle";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
@@ -40,11 +40,9 @@ async function fetchMenuFromAPI(params?: {
   if (params?.weekStart) url.searchParams.set("weekStart", params.weekStart);
   if (params?.date) url.searchParams.set("date", params.date);
 
-  // Cache for 10 minutes on the server to reduce edge requests
-  const res = await fetch(url.toString(), {
-    next: { revalidate: 600 }, // Cache for 10 minutes on the server
-    cache: "force-cache", // Prefer cached responses
-  });
+  // Build-time only: every page is pre-rendered, so this runs once per build
+  // when the static bundle is missing.
+  const res = await fetch(url.toString());
 
   if (!res.ok) {
     throw new Error(`Menu API error: ${res.status}`);
@@ -97,8 +95,9 @@ export async function getWeekMenu(id: WeekId): Promise<WeekMenu> {
 
 /**
  * Resolve the week that is effective at build time from the static bundle.
- * Returned data is only a first-paint seed: the client always re-derives the
- * effective week from a fresh manifest with the user's clock and replaces it.
+ * It is baked into the home page for an instant first paint; the client then
+ * checks `current.json` against the user's IST clock and swaps in a newer week
+ * when the bake is behind.
  */
 export async function getEffectiveWeekMenu(): Promise<WeekMenu | null> {
   const manifest = await readStaticManifest();
@@ -170,4 +169,46 @@ async function readStaticManifest(): Promise<StaticMenuManifest | null> {
   } catch {
     return null;
   }
+}
+
+/** A week baked into a page, with the bundle path the client compares against. */
+export interface BakedWeek {
+  id: WeekId;
+  path: string;
+  week: WeekMenu;
+}
+
+async function bake(entry: StaticWeekEntry | null | undefined): Promise<BakedWeek | null> {
+  if (!entry) return null;
+  try {
+    return {
+      id: computeWeekIdFromEntry(entry),
+      path: entry.path,
+      week: await readStaticWeek(entry),
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** The week that is current at build time (IST), for the home page's first paint. */
+export async function getEffectiveBakedWeek(): Promise<BakedWeek | null> {
+  const manifest = await readStaticManifest();
+  return manifest ? bake(selectEffectiveWeek(manifest.normal.weeks)) : null;
+}
+
+/** A specific bundled week, for the pre-rendered week pages. */
+export async function getBakedWeek(id: WeekId): Promise<BakedWeek | null> {
+  const start = id.split("_to_")[0] ?? id;
+  const manifest = await readStaticManifest();
+  return bake(manifest?.normal.weeks.find((week) => week.startDate === start));
+}
+
+/** Every food court the bundle knows about, sorted for the court selector. */
+export async function getFoodCourts(): Promise<string[]> {
+  const manifest = await readStaticManifest();
+  if (!manifest) return [];
+  return [...new Set(manifest.normal.weeks.map((week) => week.foodCourt))]
+    .filter(Boolean)
+    .toSorted();
 }

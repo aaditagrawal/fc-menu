@@ -9,13 +9,14 @@ Be kind and respectful. Assume positive intent. Keep discussions constructive an
 
 ## Quick Start (Dev)
 
-Prereqs: Node 18+ and Bun.
+Prereqs: Bun.
 
 ```bash
 bun install
+bun run build:menu-data
 bun run dev
 ```
-Open http://localhost:3000.
+Open http://localhost:4321.
 
 Build, lint & typecheck:
 ```bash
@@ -27,22 +28,20 @@ bun run typecheck
 ### Type checking
 
 Run `bun run typecheck` to check the project with [tsrs](https://github.com/oxc-project/tsrs).
-The build runs this command after Next generates `.next/types`, so route types
-are included. Keep this check in the build script.
-
-The standard `typescript` package remains installed because Next manages its
-own framework checks and configuration. It is not an alias for tsrs. Explicit
-project checks use the local `tsrs --noEmit` executable.
+The build runs this command after `astro build`. Keep this check in the build script.
+Logic lives in `.ts` files under `src/lib` and `src/client` so it is covered; `.astro`
+components stay thin.
 
 ---
 
 ## Project Conventions
 
-Tech stack: Next.js (App Router), TypeScript, Tailwind v4, lucide-react.
+Tech stack: Astro (static output), TypeScript, plain CSS.
 
 - **TypeScript**: strict mode; avoid `any`. Prefer explicit types on exported APIs.
-- **React**: client components only when interaction is needed. Keep hooks dependency arrays correct.
-- **Styling**: Tailwind classes; keep UI minimalist and consistent.
+- **Markup**: menu HTML comes from the renderers in `src/lib/render.ts` and `src/lib/renderFull.ts`, used both at build time and in the browser, so the two never drift.
+- **Client JS**: keep it small and vanilla. Code needed only for uncommon paths (another week, Jain menus) belongs in the on-demand `menuLoad` / `fullLoad` chunks.
+- **Styling**: tokens and shared components in `src/styles/global.css`; page-only styles next to the page. Keep UI minimalist and consistent.
 - **API Integration**: Data is fetched from external Food Court API. Handle loading states and errors gracefully.
 - **UX**: prioritize "upcoming meal first" logic and responsiveness.
 

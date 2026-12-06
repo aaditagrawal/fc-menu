@@ -1,0 +1,16 @@
+---
+import MenuView from "../components/MenuView.astro";
+import Base from "../layouts/Base.astro";
+import { getEffectiveBakedWeek, getFoodCourts } from "../data/weeks";
+
+const [baked, courts] = await Promise.all([getEffectiveBakedWeek(), getFoodCourts()]);
+---
+
+<Base path="/">
+  <link slot="head" rel="preload" href="/data/menu-bundle/current.json" as="fetch" crossorigin />
+  <div class="page">
+    <div class="inner">
+      <MenuView baked={baked} courts={courts} home />
+    </div>
+  </div>
+</Base>

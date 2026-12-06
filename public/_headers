@@ -3,7 +3,7 @@
 # rules are mirrored in vercel.json. Keep the two in sync.
 
 # Hashed build artifacts: safe to cache forever.
-/_next/static/*
+/_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
 # Week menu files are content-hashed; a revised menu gets a new URL through
@@ -14,9 +14,12 @@
 /data/menu-bundle/jain/*
   Cache-Control: public, max-age=31536000, immutable
 
-# The manifest is the single freshness gate for menu data: always revalidate
-# (unchanged manifests are served as cheap 304s).
+# The manifest and the tiny current-week index are the freshness gates for
+# menu data: always revalidate (unchanged files are served as cheap 304s).
 /data/menu-bundle/manifest.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/data/menu-bundle/current.json
   Cache-Control: public, max-age=0, must-revalidate
 
 # The service worker must never be cached, or updates would lag a full cycle.

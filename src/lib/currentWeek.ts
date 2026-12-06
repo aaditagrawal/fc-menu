@@ -1,0 +1,82 @@
+import { formatDateKey, getISTNow } from "./date";
+import { fetchWithTimeout } from "./fetchWithTimeout";
+
+/*
+ * The part of the static bundle the daily page needs on every visit: the
+ * `current.json` freshness gate and choosing the week for today. Kept apart
+ * from the manifest/week loaders so a normal visit ships only this.
+ */
+
+export type MenuType = "normal" | "jain";
+
+export interface StaticWeekEntry {
+  type: MenuType;
+  week: string;
+  foodCourt: string;
+  startDate: string;
+  endDate: string;
+  numDays: number;
+  weekMonday: string;
+  lastModified: string | null;
+  path: string;
+}
+
+export const STATIC_MENU_CURRENT_PATH = "/data/menu-bundle/current.json";
+
+/** One week in `current.json`: just enough to pick and fetch the current week. */
+export type CurrentWeekEntry = Pick<
+  StaticWeekEntry,
+  "week" | "foodCourt" | "startDate" | "endDate" | "path"
+>;
+
+/**
+ * `current.json` — the few-hundred-byte freshness gate written next to the
+ * manifest. It lists only the weeks that can still be current, so the client
+ * can confirm the baked week (or find a newer one) without the full manifest.
+ */
+export interface StaticMenuCurrentIndex {
+  generatedAt: string;
+  version: string;
+  normal: { weeks: CurrentWeekEntry[] };
+  jain: { weeks: CurrentWeekEntry[] };
+}
+
+/**
+ * The bundle is baked at deploy time, so it can only be as fresh as the last
+ * build. When no baked week covers today, the bundle is behind the live API
+ * (a menu was uploaded after the build) — callers use this to fall back to the
+ * API instead of waiting for a redeploy.
+ */
+export function weeksCoverToday(
+  weeks: Array<{ startDate: string; endDate: string }>,
+  todayIST = formatDateKey(getISTNow()),
+) {
+  return weeks.some((week) => week.startDate <= todayIST && todayIST <= week.endDate);
+}
+
+export function selectEffectiveWeek<T extends { startDate: string; endDate: string }>(
+  weeks: T[],
+  todayIST = formatDateKey(getISTNow()),
+): T | null {
+  let mostRecentPast: T | null = null;
+  let earliestFuture: T | null = null;
+  for (const week of weeks) {
+    if (week.startDate <= todayIST) {
+      if (todayIST <= week.endDate) return week;
+      if (!mostRecentPast || week.startDate > mostRecentPast.startDate) mostRecentPast = week;
+    } else if (!earliestFuture || week.startDate < earliestFuture.startDate) {
+      earliestFuture = week;
+    }
+  }
+  return mostRecentPast ?? earliestFuture;
+}
+
+/**
+ * Always a fresh look: the file is served `max-age=0, must-revalidate` and the
+ * service worker answers it network-first, so an unchanged index costs a 304.
+ */
+export async function fetchCurrentIndex(): Promise<StaticMenuCurrentIndex> {
+  const res = await fetchWithTimeout(STATIC_MENU_CURRENT_PATH);
+  if (!res.ok) throw new Error("Failed to fetch static menu index");
+  return res.json();
+}

@@ -1,0 +1,40 @@
+---
+interface Props {
+  lead: string;
+}
+const { lead } = Astro.props;
+---
+
+<div class="wb">
+  <div><b>{lead}</b><span>Want today's view instead?</span></div>
+  <a class="btn btn-o" href="/" title="Go to current menu">Current Menu</a>
+</div>
+
+<style>
+  .wb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: color-mix(in oklab, var(--muted) 30%, transparent);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--muted-foreground);
+    box-shadow: var(--shadow-sm);
+  }
+  b {
+    font-weight: 600;
+    color: var(--foreground);
+    margin-right: 0.25rem;
+  }
+  .btn {
+    height: 1.75rem;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+</style>

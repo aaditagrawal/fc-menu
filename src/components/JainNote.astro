@@ -1,0 +1,14 @@
+---
+import { icon } from "../lib/icons";
+---
+
+<section id="jain-note" class="note" aria-live="polite" aria-label="Jain menu availability" hidden>
+  <Fragment set:html={icon("salad", "note-i")} />
+  <p>
+    <b class="r-absent">No Jain menu for this week yet.</b><b class="r-error"
+      >Couldn't load the Jain menu.</b
+    >
+    Showing the regular menu with non-veg items hidden — it is not a Jain menu, so check before you eat.
+    <button type="button" class="lnk" data-act="jain-off">Turn off the Jain filter</button>.
+  </p>
+</section>
