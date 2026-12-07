@@ -4,14 +4,16 @@
     "react",
     "react-perf",
     "jsx-a11y",
-    "nextjs",
     "import",
     "typescript",
     "unicorn",
     "oxc"
   ],
   "jsPlugins": [
-    { "name": "react-lifecycle", "specifier": "./tools/oxlint/react-lifecycle.ts" },
+    {
+      "name": "react-lifecycle",
+      "specifier": "./tools/oxlint/react-lifecycle.ts"
+    },
     {
       "name": "anti-slop",
       "specifier": "./tools/oxlint/anti-slop/index.ts"
@@ -24,10 +26,20 @@
   },
   "rules": {
     "react-lifecycle/no-effect-import": "error",
-    "eslint/no-restricted-properties": ["error",
-      { "property": "useEffect", "message": "Use event handlers, external stores, or DOM callback refs with cleanup." },
-      { "property": "useLayoutEffect", "message": "Use a DOM callback ref with cleanup." },
-      { "property": "useInsertionEffect", "message": "Keep styling declarative." }
+    "eslint/no-restricted-properties": [
+      "error",
+      {
+        "property": "useEffect",
+        "message": "Use event handlers, external stores, or DOM callback refs with cleanup."
+      },
+      {
+        "property": "useLayoutEffect",
+        "message": "Use a DOM callback ref with cleanup."
+      },
+      {
+        "property": "useInsertionEffect",
+        "message": "Keep styling declarative."
+      }
     ],
     "react-hooks/rules-of-hooks": "error",
     "react-hooks/exhaustive-deps": "warn",
@@ -54,7 +66,6 @@
     "jsx-a11y/no-autofocus": "warn",
     "jsx-a11y/anchor-has-content": "warn",
     "jsx-a11y/media-has-caption": "warn",
-    "nextjs/no-img-element": "warn",
     "import/no-unassigned-import": "off",
     "eslint/no-underscore-dangle": "off",
     "unicorn/no-array-sort": "warn",
@@ -82,7 +93,9 @@
   },
   "overrides": [
     {
-      "files": ["**/components/ui/**/*.{ts,tsx,js,jsx}"],
+      "files": [
+        "**/components/ui/**/*.{ts,tsx,js,jsx}"
+      ],
       "rules": {
         "react-perf/jsx-no-new-object-as-prop": "off",
         "react-perf/jsx-no-new-array-as-prop": "off",
@@ -98,16 +111,12 @@
     "es2024": true
   },
   "ignorePatterns": [
-    ".next/**",
-    "out/**",
     "node_modules/**",
     "public/**",
     "dist/**",
     "coverage/**",
     ".vercel/**",
     ".wrangler/**",
-    "archive/**",
-    "**/component-example.tsx",
     "**/*.test.ts",
     "**/*.test.tsx",
     "**/*.spec.ts",
@@ -123,6 +132,7 @@
     ".pi/**",
     ".roo/**",
     ".windsurf/**",
-    "tools/oxlint/anti-slop/**"
+    "tools/oxlint/anti-slop/**",
+    ".astro/**"
   ]
 }

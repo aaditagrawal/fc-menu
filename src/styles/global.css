@@ -1,0 +1,948 @@
+/* Design tokens. Light first; `.dark` (set on <html> before first paint by
+   the head script) swaps them. Same OKLCH palette as the previous app. */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.968 0.007 247.896);
+  --secondary: var(--muted);
+  --accent: var(--muted);
+  --accent-foreground: var(--primary);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.929 0.013 255.508);
+  --input: var(--border);
+  --ring: oklch(0.704 0.04 256.788);
+  --badge-red-bg: oklch(93.6% 0.032 17.717);
+  --badge-red-border: oklch(88.5% 0.062 18.334);
+  --badge-red-text: oklch(39.6% 0.141 25.723);
+  --badge-green-bg: oklch(96.2% 0.044 156.743);
+  --badge-green-border: oklch(92.5% 0.084 155.995);
+  --badge-green-text: oklch(39.3% 0.095 152.535);
+  --badge-blue-bg: oklch(93.2% 0.032 255.585);
+  --badge-blue-border: oklch(88.2% 0.059 254.128);
+  --badge-blue-text: oklch(37.9% 0.146 265.522);
+  --amber: oklch(76.9% 0.188 70.08);
+  --warn-accent: oklch(55.5% 0.163 48.998);
+  --meal-type-icon: var(--primary);
+  --spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --font-sans: Geist, "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+}
+.dark {
+  --background: oklch(0.15 0 0);
+  --foreground: oklch(0.9 0 0);
+  --card: oklch(0.19 0 0);
+  --primary: oklch(0.27 0 0);
+  --primary-foreground: var(--foreground);
+  --muted: oklch(0.22 0 0);
+  --accent-foreground: var(--foreground);
+  --muted-foreground: oklch(0.62 0 0);
+  --destructive: oklch(0.7 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--primary);
+  --badge-red-bg: color-mix(in oklab, oklch(39.6% 0.141 25.723) 30%, transparent);
+  --badge-red-border: color-mix(in oklab, oklch(44.4% 0.177 26.899) 50%, transparent);
+  --badge-red-text: oklch(93.6% 0.032 17.717);
+  --badge-green-bg: color-mix(in oklab, oklch(39.3% 0.095 152.535) 30%, transparent);
+  --badge-green-border: color-mix(in oklab, oklch(44.8% 0.119 151.328) 50%, transparent);
+  --badge-green-text: oklch(96.2% 0.044 156.743);
+  --badge-blue-bg: color-mix(in oklab, oklch(37.9% 0.146 265.522) 30%, transparent);
+  --badge-blue-border: color-mix(in oklab, oklch(42.4% 0.199 265.638) 50%, transparent);
+  --badge-blue-text: oklch(93.2% 0.032 255.585);
+  --warn-accent: oklch(82.8% 0.189 84.429);
+  --meal-type-icon: var(--foreground);
+}
+
+/* Base: the parts of the old preflight this app actually relies on. */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  border: 0 solid var(--border);
+  margin: 0;
+  padding: 0;
+  outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  line-height: 1.5;
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+ul {
+  list-style: none;
+}
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  text-align: inherit;
+}
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none !important;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+main {
+  flex: 1;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+.fw5 {
+  font-weight: 500;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Page frame */
+.page {
+  padding: 2rem 1rem;
+}
+.inner {
+  margin-inline: auto;
+  max-width: 56rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+@media (min-width: 640px) {
+  .page {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 768px) {
+  .page {
+    padding-inline: 2rem;
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  transition-property: background-color, color, border-color, box-shadow, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--spring);
+}
+.btn:active {
+  scale: 0.98;
+}
+.btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 0 0 4px var(--ring);
+}
+.btn:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+.btn-o {
+  border: 1px solid var(--input);
+  background: var(--background);
+}
+.btn-o:hover,
+.btn-g:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.btn-sm {
+  height: 2.25rem;
+  padding: 0 0.75rem;
+}
+.btn-i {
+  width: 2.5rem;
+  padding: 0;
+}
+.bi {
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.5rem;
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.reset {
+  min-width: 9rem;
+}
+.reset.armed {
+  background: var(--destructive);
+  color: #fff;
+}
+.muted {
+  color: var(--muted-foreground);
+}
+
+/* Spinner and error states */
+.load {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 0;
+  color: var(--muted-foreground);
+}
+.load .spin {
+  width: 2rem;
+  height: 2rem;
+}
+.err {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 0;
+  gap: 1rem;
+}
+.err-m {
+  color: oklch(63.7% 0.237 25.331);
+  font-size: 0.875rem;
+}
+.err-h {
+  max-width: 20rem;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+}
+.err-a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Dietary filter: pills + Swiggy-style Jain switch. The active state comes
+   straight from <html data-filter>, so it is right before any script runs. */
+.df {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.df-p {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.125rem;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--muted) 60%, transparent);
+}
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.75rem;
+  padding: 0 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  transition-property: background-color, color, box-shadow, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--spring);
+}
+.pill:hover {
+  color: var(--foreground);
+}
+.pill:active {
+  scale: 0.96;
+}
+.pill:focus-visible,
+.jain:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+[data-filter="all"] .pill[data-f="all"],
+[data-filter="veg-only"] .pill[data-f="veg-only"],
+[data-filter="non-veg-only"] .pill[data-f="non-veg-only"] {
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: var(--shadow-sm);
+}
+.jain {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  --knob-x: 1;
+}
+.jain:active {
+  --knob-x: 1.25;
+}
+.track {
+  position: relative;
+  width: 2rem;
+  height: 18px;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+  transition: background-color 150ms var(--ease);
+}
+.knob {
+  position: absolute;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  translate: 2px;
+  transform-origin: left;
+  scale: var(--knob-x) 1;
+  transition-property: translate, scale;
+  transition-duration: 200ms;
+  transition-timing-function: var(--spring);
+}
+[data-filter="jain"] .jain {
+  color: var(--warn-accent);
+}
+[data-filter="jain"] .track {
+  background: var(--amber);
+}
+[data-filter="jain"] .knob {
+  translate: 16px;
+  transform-origin: right;
+}
+
+/* What the filter hides: `xv` under veg-only (and the Jain fallback, `.jf`),
+   `xn` under non-veg-only. `ph` placeholders appear when their meal is hidden. */
+[data-filter="veg-only"] .xv,
+.jf .xv,
+[data-filter="non-veg-only"] .xn {
+  display: none !important;
+}
+.ph {
+  display: none;
+}
+[data-filter="veg-only"] .ph.pv,
+.jf .ph.pv,
+[data-filter="non-veg-only"] .ph.pn {
+  display: flex;
+}
+/* Jain menus load on demand; until resolved (`.jl`), show a spinner. */
+[data-filter="jain"]:not(.jl) .jwait {
+  display: none;
+}
+[data-filter="jain"]:not(.jl) .load.jspin {
+  display: flex;
+}
+
+/* Notices */
+.note,
+.stale {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in oklab, var(--amber) 35%, transparent);
+  border-radius: calc(var(--radius) + 4px);
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+}
+.note {
+  background: color-mix(in oklab, var(--amber) 10%, transparent);
+}
+.note-i {
+  margin-top: 0.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--warn-accent);
+}
+.note .lnk {
+  font-weight: 500;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.note .lnk:hover {
+  color: var(--warn-accent);
+}
+.note[data-reason="error"] .r-absent,
+.note:not([data-reason="error"]) .r-error {
+  display: none;
+}
+.stale {
+  padding-block: 1rem;
+  background:
+    radial-gradient(ellipse 80% 80% at 0% -20%, rgb(245 158 11 / 0.18), transparent),
+    linear-gradient(
+      to bottom right in oklab,
+      color-mix(in oklab, var(--amber) 12%, transparent),
+      var(--background) 50%,
+      color-mix(in oklab, oklch(70.5% 0.213 47.604) 10%, transparent)
+    );
+  box-shadow: var(--shadow-sm);
+}
+.stale-t {
+  flex: 1;
+  min-width: 0;
+}
+.stale h2 {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  line-height: 1.375;
+  color: var(--foreground);
+}
+.note b,
+.stale b {
+  font-weight: 500;
+  color: var(--foreground);
+}
+.stale .btn-i {
+  width: 2rem;
+  height: 2rem;
+  color: var(--muted-foreground);
+}
+.stale .btn-i:hover {
+  color: var(--foreground);
+}
+.stale .btn-i svg {
+  width: 1rem;
+  height: 1rem;
+}
+@media (min-width: 640px) {
+  .note,
+  .stale {
+    padding-inline: 1.25rem;
+  }
+}
+
+/* Daily menu */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.mhead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.mtitle {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 0.375rem;
+}
+.selrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+@media (min-width: 640px) {
+  .mtitle {
+    font-size: 32px;
+  }
+}
+.isel {
+  position: relative;
+  display: inline-block;
+}
+.isel-btn {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  color: color-mix(in oklab, var(--foreground) 90%, transparent);
+}
+.isel-btn:hover {
+  color: var(--foreground);
+}
+.isel-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.isel-val {
+  font-weight: 500;
+}
+.isel-menu {
+  position: absolute;
+  z-index: 50;
+  top: 100%;
+  left: 0;
+  margin-top: 0.5rem;
+  min-width: 220px;
+  padding: 0.25rem;
+  border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--popover);
+  box-shadow:
+    0 4px 14px -4px oklch(0 0 0 / 0.12),
+    0 2px 6px -2px oklch(0 0 0 / 0.06);
+  transform-origin: top;
+  animation: menu-in 150ms var(--spring);
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem) scale(0.98);
+  }
+}
+.isel-opt {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+.isel-opt:hover,
+.isel-opt:focus-visible {
+  outline: none;
+  background: color-mix(in oklab, var(--muted) 70%, transparent);
+}
+.isel-opt[aria-selected="true"] {
+  background: var(--muted);
+  font-weight: 500;
+}
+
+/* Carousel: native scroll-snap; card focus follows scroll position on the
+   compositor via a scroll-driven animation where supported. */
+.carw {
+  position: relative;
+}
+.car {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 1rem 0.75rem;
+  border-radius: 1rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+}
+.car::-webkit-scrollbar {
+  display: none;
+}
+.car:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 0 0 4px color-mix(in oklab, var(--ring) 40%, transparent);
+}
+.ci {
+  flex-shrink: 0;
+  width: 85%;
+  padding-inline: 0.25rem;
+  scroll-snap-align: center;
+  opacity: 0.6;
+  scale: 0.97;
+}
+.ci.hl {
+  opacity: 1;
+  scale: 1;
+}
+.scrim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5rem;
+  pointer-events: none;
+}
+.scrim-l {
+  left: 0;
+  background: linear-gradient(to right in oklab, var(--background), transparent);
+}
+.scrim-r {
+  right: 0;
+  background: linear-gradient(to left in oklab, var(--background), transparent);
+}
+@media (min-width: 640px) {
+  .car {
+    padding-inline: 0;
+  }
+  .ci {
+    width: 60%;
+  }
+  .scrim {
+    width: 3rem;
+  }
+}
+@media (min-width: 768px) {
+  .ci {
+    width: 50%;
+  }
+}
+@media (min-width: 1024px) {
+  .ci {
+    width: 38%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view(inline)) {
+    .ci {
+      animation: carousel-focus linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+@keyframes carousel-focus {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Meal card */
+.mc {
+  position: relative;
+  padding: 1.5rem;
+  border: 1px solid color-mix(in oklab, var(--border) 40%, transparent);
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  transition:
+    opacity 0.12s var(--spring),
+    box-shadow 0.12s var(--spring);
+}
+.hl .mc {
+  border-color: color-mix(in oklab, var(--border) 70%, transparent);
+  box-shadow:
+    0 1px 2px oklch(0 0 0 / 0.04),
+    0 8px 24px -8px oklch(0 0 0 / 0.1),
+    0 2px 6px -2px oklch(0 0 0 / 0.04);
+}
+.dark .hl .mc {
+  box-shadow:
+    0 1px 2px oklch(0 0 0 / 0.5),
+    0 10px 28px -10px oklch(0 0 0 / 0.55),
+    0 0 0 1px oklch(1 0 0 / 0.04);
+}
+/* Live (now serving) and upcoming meals get a gradient border. */
+.live .mc,
+.up .mc {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    var(--grad) border-box;
+}
+.live {
+  --grad: linear-gradient(135deg, hsl(50 95% 70% / 0.85), hsl(330 95% 70% / 0.85));
+}
+.up {
+  --grad: linear-gradient(135deg, #000, rgb(255 255 255 / 0.85));
+}
+.mc-h {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.mc-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 10%, transparent);
+}
+.live .mc-ic,
+.up .mc-ic {
+  box-shadow: 0 0 0 1px color-mix(in oklab, #fff 20%, transparent);
+}
+.mc-i {
+  width: 18px;
+  height: 18px;
+  color: var(--meal-type-icon);
+}
+.mc-t {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+.mc-t h3 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.mc-t p {
+  font-size: 13px;
+  line-height: 1;
+  color: var(--muted-foreground);
+}
+.mc-g {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+@media (min-width: 640px) {
+  .mc-g {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.it {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  overflow-wrap: break-word;
+}
+.b-r {
+  background: var(--badge-red-bg);
+  border-color: var(--badge-red-border);
+  color: var(--badge-red-text);
+}
+.b-g {
+  background: var(--badge-green-bg);
+  border-color: var(--badge-green-border);
+  color: var(--badge-green-text);
+}
+.b-b {
+  background: var(--badge-blue-bg);
+  border-color: var(--badge-blue-border);
+  color: var(--badge-blue-text);
+}
+
+/* Actions under the carousel */
+.acts {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.agrp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.rstat {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.rstat[data-kind="err"] {
+  color: oklch(63.7% 0.237 25.331);
+}
+.dnav {
+  display: none;
+  gap: 0.25rem;
+}
+.dnav .btn {
+  width: 2rem;
+  height: 2rem;
+}
+.dnav svg {
+  width: 1rem;
+  height: 1rem;
+}
+@media (min-width: 640px) {
+  .acts {
+    flex-direction: row;
+    align-items: center;
+  }
+  .dnav {
+    display: flex;
+  }
+}
+
+/* Footer */
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem;
+}
+.foot-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  outline-offset: 4px;
+  outline-color: var(--ring);
+}
+.foot-cta:hover {
+  background: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+.foot-pill {
+  max-width: 100%;
+  padding: 0.75rem 1.5rem;
+  border-width: 1px;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--secondary) 40%, transparent);
+  font-size: 0.75rem;
+  line-height: calc(1 / 0.75);
+  text-align: center;
+  color: var(--muted-foreground);
+}
+.foot-pill a {
+  transition: color 150ms var(--ease);
+}
+.foot-pill a:hover {
+  color: var(--foreground);
+}
+
+/* Theme switcher: the icon for the stored preference is chosen by CSS from
+   <html data-theme>, so it is correct before any script runs. */
+.theme {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 50;
+}
+.theme svg {
+  display: none;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+[data-theme="light"] .t-sun,
+[data-theme="dark"] .t-moon,
+[data-theme="system"] .t-sys {
+  display: block;
+}
+
+/* Offline banner */
+.offline {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--amber);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  animation: rise 300ms var(--spring);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+  }
+}
+.offline svg {
+  width: 1rem;
+  height: 1rem;
+}
+.offline[data-state="off"],
+.offline[data-state="on"] {
+  display: flex;
+}
+.offline[data-state="on"] {
+  background: oklch(72.3% 0.219 149.579);
+}
+.offline[data-state="on"] .o-off,
+.offline:not([data-state="on"]) .o-on {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ci,
+  .btn:active,
+  .pill:active {
+    scale: 1;
+  }
+  .jain:active {
+    --knob-x: 1;
+  }
+}
+.empty .load {
+  display: flex;
+}

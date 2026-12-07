@@ -1,0 +1,61 @@
+---
+import dmSansUrl from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
+import geistMonoUrl from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+
+const { title, description, path } = Astro.props;
+
+// Wrapped and Plate Park are the only pages using these faces, so they are
+// declared here rather than in the site-wide stylesheet.
+const LATIN =
+  "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
+const face = (family: string, url: string) =>
+  `@font-face{font-family:"${family}";font-style:normal;font-weight:100 900;font-display:swap;src:url(${url}) format("woff2");unicode-range:${LATIN}}`;
+const fontFaces = face("Geist Mono", geistMonoUrl) + face("DM Sans", dmSansUrl);
+---
+
+<Base absoluteTitle={title} description={description} path={path} bare>
+  <style slot="head" is:inline set:html={fontFaces}></style>
+  <slot />
+</Base>
+
+<style is:global>
+  :root {
+    --font-geist-sans: Geist, "Geist Fallback";
+    --font-geist-mono: "Geist Mono";
+    --font-mono:
+      var(--font-geist-mono), ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas,
+      "DejaVu Sans Mono", monospace;
+    --font-dm-sans: "DM Sans";
+  }
+  /* The slice of the old preflight these React pages were written against.
+     `:where` keeps it at zero specificity so component styles always win. */
+  :where(img, video, canvas) {
+    display: block;
+    vertical-align: middle;
+  }
+  :where(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+  :where(h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  :where(ol, menu) {
+    list-style: none;
+  }
+  :where(button, input, select, textarea) {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+  }
+</style>

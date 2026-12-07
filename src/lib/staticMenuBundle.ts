@@ -1,20 +1,17 @@
-import { formatDateKey, getISTNow } from "@/lib/date";
-import { fetchWithTimeout } from "@/lib/fetchWithTimeout";
-import type { JsonValue } from "@/lib/json";
+import { fetchWithTimeout } from "./fetchWithTimeout";
+import type { JsonValue } from "./json";
+import type { CurrentWeekEntry, MenuType, StaticWeekEntry } from "./currentWeek";
 
-export type MenuType = "normal" | "jain";
-
-export interface StaticWeekEntry {
-  type: MenuType;
-  week: string;
-  foodCourt: string;
-  startDate: string;
-  endDate: string;
-  numDays: number;
-  weekMonday: string;
-  lastModified: string | null;
-  path: string;
-}
+export {
+  fetchCurrentIndex,
+  selectEffectiveWeek,
+  STATIC_MENU_CURRENT_PATH,
+  weeksCoverToday,
+  type CurrentWeekEntry,
+  type MenuType,
+  type StaticMenuCurrentIndex,
+  type StaticWeekEntry,
+} from "./currentWeek";
 
 export interface StaticMenuManifest {
   generatedAt: string;
@@ -25,45 +22,14 @@ export interface StaticMenuManifest {
 }
 
 export const STATIC_MENU_MANIFEST_PATH = "/data/menu-bundle/manifest.json";
-
-export function getWeeksForType(manifest: StaticMenuManifest, type: MenuType) {
+export function getWeeksForType<T extends CurrentWeekEntry>(
+  manifest: { normal: { weeks: T[] }; jain: { weeks: T[] } },
+  type: MenuType,
+): T[] {
   return type === "jain" ? manifest.jain.weeks : manifest.normal.weeks;
 }
 
-export function normalizeWeekIdToStartDate(weekId: string | null | undefined) {
-  if (!weekId) return "";
-  return weekId.split("_to_")[0]?.split("_")[0] ?? "";
-}
-
-/**
- * The bundle is baked at deploy time, so it can only be as fresh as the last
- * build. When no baked week covers today, the bundle is behind the live API
- * (a menu was uploaded after the build) — callers use this to fall back to the
- * API instead of waiting for a redeploy.
- */
-export function weeksCoverToday(
-  weeks: Array<{ startDate: string; endDate: string }>,
-  todayIST = formatDateKey(getISTNow()),
-) {
-  return weeks.some((week) => week.startDate <= todayIST && todayIST <= week.endDate);
-}
-
-export function selectEffectiveWeek<T extends { startDate: string; endDate: string }>(
-  weeks: T[],
-  todayIST = formatDateKey(getISTNow()),
-): T | null {
-  let mostRecentPast: T | null = null;
-  let earliestFuture: T | null = null;
-  for (const week of weeks) {
-    if (week.startDate <= todayIST) {
-      if (todayIST <= week.endDate) return week;
-      if (!mostRecentPast || week.startDate > mostRecentPast.startDate) mostRecentPast = week;
-    } else if (!earliestFuture || week.startDate < earliestFuture.startDate) {
-      earliestFuture = week;
-    }
-  }
-  return mostRecentPast ?? earliestFuture;
-}
+export { normalizeWeekIdToStartDate } from "./weekId";
 
 // Several queries (weeks list, week menu, prefetches) need the manifest at the
 // same time; share one in-flight/recent fetch instead of downloading it per
@@ -82,16 +48,22 @@ export function invalidateStaticManifestCache() {
   pendingWeeks.clear();
 }
 
-export async function fetchStaticManifest(): Promise<StaticMenuManifest> {
+export async function fetchStaticManifest(options?: {
+  force?: boolean;
+}): Promise<StaticMenuManifest> {
   const now = Date.now();
-  if (!manifestPromise || now - manifestFetchedAt > MANIFEST_SHARE_TTL_MS) {
+  if (options?.force || !manifestPromise || now - manifestFetchedAt > MANIFEST_SHARE_TTL_MS) {
     manifestFetchedAt = now;
-    const promise: Promise<StaticMenuManifest> = fetchWithTimeout(STATIC_MENU_MANIFEST_PATH).then(
-      (res) => {
-        if (!res.ok) throw new Error("Failed to fetch static menu manifest");
-        return res.json();
-      },
-    );
+    const url = options?.force
+      ? `${STATIC_MENU_MANIFEST_PATH}?_refresh=${now.toString(36)}`
+      : STATIC_MENU_MANIFEST_PATH;
+    const promise: Promise<StaticMenuManifest> = fetchWithTimeout(
+      url,
+      options?.force ? { cache: "no-store" } : undefined,
+    ).then((res) => {
+      if (!res.ok) throw new Error("Failed to fetch static menu manifest");
+      return res.json();
+    });
     manifestPromise = promise;
     promise.catch(() => {
       if (manifestPromise === promise) {
@@ -103,7 +75,9 @@ export async function fetchStaticManifest(): Promise<StaticMenuManifest> {
 }
 
 /** Undecoded on purpose — the caller runs parseWeekMenu on the payload. */
-export function fetchStaticWeek(entry: StaticWeekEntry): Promise<JsonValue> {
+export function fetchStaticWeek(
+  entry: Pick<StaticWeekEntry, "path" | "startDate">,
+): Promise<JsonValue> {
   const pending = pendingWeeks.get(entry.path);
   if (pending) return pending;
 
@@ -118,7 +92,9 @@ export function fetchStaticWeek(entry: StaticWeekEntry): Promise<JsonValue> {
   return promise;
 }
 
-async function readStaticWeek(entry: StaticWeekEntry): Promise<JsonValue> {
+async function readStaticWeek(
+  entry: Pick<StaticWeekEntry, "path" | "startDate">,
+): Promise<JsonValue> {
   // Week files are content-hashed (a revised menu gets a new path via the
   // manifest), so the browser's HTTP cache can hold them indefinitely.
   const res = await fetchWithTimeout(entry.path);

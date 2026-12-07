@@ -2,7 +2,7 @@ import { afterEach, expect, test } from "bun:test";
 import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { buildMenuBundle } from "./build-menu-data.mjs";
+import { buildCurrentIndex, buildMenuBundle, stripMenuExceptions } from "./build-menu-data.mjs";
 import { fixtureApi, fixtureWeek, readFixtureBundle } from "./menu-data-fixture.mjs";
 
 const cleanups = [];
@@ -225,4 +225,73 @@ test("aborts stalled requests and treats optional Jain transport failures as bui
   });
   await expect(build({ requestTimeoutMs: 10 })).rejects.toThrow();
   expect(await Bun.file(path.join(outDir, "manifest.json")).exists()).toBe(false);
+});
+
+test("strips informational exception lines from every meal, keeping everything else", async () => {
+  const week = {
+    foodCourt: "Food Court 2",
+    week: "A week",
+    menu: {
+      "2026-09-21": {
+        day: "Monday",
+        meals: {
+          lunch: {
+            name: "Lunch",
+            startTime: "12:00",
+            endTime: "14:00",
+            items: [
+              { name: "Rice", tags: [] },
+              { name: "  please inform our manager ", tags: [] },
+              "Double filtered water is used for beverages",
+              { name: "Paneer", tags: ["veg-special"] },
+            ],
+          },
+        },
+      },
+    },
+  };
+  const { outDir, build } = await setup((url) => {
+    if (url.pathname === "/api/history") return { weeks: [summary("2026-09-21")] };
+    if (url.pathname === "/api/jain-history") return { weeks: [] };
+    return structuredClone(week);
+  });
+  const manifest = await build();
+  const raw = await readFile(
+    path.join(outDir, "normal", path.basename(manifest.normal.weeks[0].path)),
+    "utf8",
+  );
+  expect(JSON.parse(raw).menu["2026-09-21"].meals.lunch.items).toEqual([
+    { name: "Rice", tags: [] },
+    { name: "Paneer", tags: ["veg-special"] },
+  ]);
+  const untouched = fixtureWeek("2026-09-21");
+  expect(stripMenuExceptions(structuredClone(untouched))).toEqual(untouched);
+});
+
+test("writes a tiny current.json with only this week onwards, or the newest week", async () => {
+  const { outDir, build } = await setup((url) => {
+    if (url.pathname === "/api/history") {
+      return {
+        weeks: ["2026-09-07", "2026-09-14", "2026-09-21", "2026-09-28"].map((d) => summary(d)),
+      };
+    }
+    if (url.pathname === "/api/jain-history") return { weeks: [summary("2026-09-07")] };
+    return fixtureWeek(url.searchParams.get("weekStart"));
+  });
+  const manifest = await build();
+  const current = JSON.parse(await readFile(path.join(outDir, "current.json"), "utf8"));
+  expect(current.version).toBe(manifest.version);
+  expect(current.normal.weeks.map((week) => week.startDate)).toEqual(["2026-09-21", "2026-09-28"]);
+  expect(Object.keys(current.normal.weeks[0]).toSorted()).toEqual([
+    "endDate",
+    "foodCourt",
+    "path",
+    "startDate",
+    "week",
+  ]);
+  // A bundle with nothing current still names its newest week.
+  expect(current.jain.weeks.map((week) => week.startDate)).toEqual(["2026-09-07"]);
+  expect(buildCurrentIndex({ ...manifest, jain: { weeks: [] } }, "2026-09-21").jain.weeks).toEqual(
+    [],
+  );
 });

@@ -1,0 +1,23 @@
+---
+import FullWeek from "../../../components/FullWeek.astro";
+import WeekBanner from "../../../components/WeekBanner.astro";
+import Base from "../../../layouts/Base.astro";
+import { getAllWeeks, getBakedWeek } from "../../../data/weeks";
+
+export async function getStaticPaths() {
+  const weeks = await getAllWeeks();
+  return weeks.map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params;
+const baked = await getBakedWeek(id);
+---
+
+<Base title={`Full week · ${baked?.week.week ?? id}`} path={`/week/${id}/full`}>
+  <div class="page">
+    <div class="inner inner-wide">
+      <WeekBanner lead="You're on a week page." />
+      <FullWeek baked={baked} requestedId={id} fixed />
+    </div>
+  </div>
+</Base>

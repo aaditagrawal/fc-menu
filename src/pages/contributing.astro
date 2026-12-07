@@ -1,0 +1,152 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Contributing" path="/contributing">
+  <div class="page">
+    <article class="prose">
+      <h1>Contributing</h1>
+      <p class="lead">
+        Thanks for your interest in improving this menu viewer! The app now fetches data from an
+        external API, so the main way to contribute is through code improvements and UI
+        enhancements.
+      </p>
+
+      <nav>
+        <ul>
+          <li><a href="#api-integration">API Integration</a></li>
+          <li><a href="#code-contributions">Code Contributions</a></li>
+          <li><a href="#guidelines">Guidelines</a></li>
+          <li><a href="#submitting-changes">Submitting changes</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="api-integration">API Integration</h2>
+      <p>
+        This app now integrates with the <a
+          href="https://tikm.coolstuff.work/docs/reference"
+          target="_blank"
+          rel="noopener noreferrer">Food Court API</a
+        > to fetch menu data automatically. The API provides real-time menu data, eliminating the need
+        for manual JSON file management.
+      </p>
+      <p>
+        If you'd like to contribute data or improve the API itself, please visit the <a
+          href="https://tikm.coolstuff.work/docs/reference"
+          target="_blank"
+          rel="noopener noreferrer">API documentation</a
+        >.
+      </p>
+
+      <h2 id="code-contributions">Code Contributions</h2>
+      <p>
+        Since the app now uses an external API for data, code contributions focus on improving the
+        user experience, adding features, and enhancing the UI.
+      </p>
+      <p>Areas where you can contribute:</p>
+      <ul>
+        <li>
+          <strong>UI/UX Improvements</strong>: Enhance the user interface, add new features, improve
+          responsiveness
+        </li>
+        <li>
+          <strong>Performance Optimization</strong>: Optimize loading times, improve caching
+          strategies
+        </li>
+        <li>
+          <strong>Accessibility</strong>: Improve accessibility features and screen reader support
+        </li>
+        <li><strong>Testing</strong>: Add unit tests and integration tests</li>
+        <li><strong>Documentation</strong>: Improve documentation and help text</li>
+      </ul>
+
+      <h2 id="guidelines">Guidelines</h2>
+      <ul>
+        <li>Follow TypeScript best practices and maintain type safety</li>
+        <li>Ensure responsive design works across all device sizes</li>
+        <li>Maintain consistent code style and formatting</li>
+        <li>Test your changes across different browsers and devices</li>
+        <li>Consider performance implications of your changes</li>
+      </ul>
+
+      <h2 id="submitting-changes">Submitting changes</h2>
+      <p>
+        Open a pull request with your code improvements or UI enhancements. See the repository
+        README for local setup and contribution etiquette.
+      </p>
+      <p>Before submitting:</p>
+      <ul>
+        <li>Run <code>bun run lint</code> to ensure code quality</li>
+        <li>Test your changes in development mode</li>
+        <li>Ensure the build passes with <code>bun run build</code></li>
+        <li>Include screenshots for UI changes</li>
+      </ul>
+    </article>
+  </div>
+</Base>
+
+<style>
+  /* A small typographic scale in place of the vendored Tailwind typography. */
+  .prose {
+    margin-inline: auto;
+    max-width: 48rem;
+    min-height: 100vh;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: color-mix(in oklab, var(--foreground) 85%, transparent);
+  }
+  h1 {
+    margin-bottom: 0.9em;
+    font-size: 2.25rem;
+    line-height: 1.1;
+    font-weight: 800;
+    color: var(--foreground);
+  }
+  h2 {
+    margin: 2em 0 1em;
+    font-size: 1.5rem;
+    line-height: 1.33;
+    font-weight: 700;
+    color: var(--foreground);
+  }
+  p,
+  ul {
+    margin-block: 1.25em;
+  }
+  .lead {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+  ul {
+    list-style: disc;
+    padding-left: 1.625em;
+  }
+  li {
+    margin-block: 0.5em;
+    padding-left: 0.375em;
+  }
+  li::marker {
+    color: var(--muted-foreground);
+  }
+  a {
+    font-weight: 500;
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  strong {
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.875em;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  code::before,
+  code::after {
+    content: "`";
+  }
+</style>

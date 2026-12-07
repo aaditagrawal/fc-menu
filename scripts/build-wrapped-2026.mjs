@@ -4,7 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const BUNDLE_DIR = path.join(process.cwd(), "public", "data", "menu-bundle");
-const OUT_PATH = path.join(process.cwd(), "src", "data", "wrapped-2026.json");
+const OUT_PATH = path.join(process.cwd(), "src", "features", "wrapped-2026", "data.json");
 
 const DAY_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
@@ -1271,7 +1271,7 @@ export async function buildWrapped2026() {
   output.calendar = { start: calendarStart, days: calendarDays };
 
   await writeFile(
-    path.join(path.dirname(OUT_PATH), "wrapped-story-2026.json"),
+    path.join(path.dirname(OUT_PATH), "story-summary.json"),
     JSON.stringify(buildStory(output)) + "\n",
   );
   await writeFile(OUT_PATH, `${JSON.stringify(output)}\n`);

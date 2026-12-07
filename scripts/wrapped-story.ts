@@ -1,5 +1,5 @@
-import type { Story, Ritual } from "../src/app/wrapped-2026/story";
-import type { Wrapped2026Data } from "../src/app/wrapped-2026/types";
+import type { Story, Ritual } from "../src/features/wrapped-2026/story";
+import type { Wrapped2026Data } from "../src/features/wrapped-2026/types";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

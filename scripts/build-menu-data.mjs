@@ -2,10 +2,12 @@ import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { MENU_ITEM_EXCEPTIONS } from "../src/lib/exceptions.ts";
 
 const API_BASE = (
-  process.env.MENU_API_URL ||
+  process.env.PUBLIC_MENU_API_URL ||
   process.env.NEXT_PUBLIC_MENU_API_URL ||
+  process.env.MENU_API_URL ||
   "https://tikm.coolstuff.work"
 ).replace(/\/$/, "");
 const OUT_DIR = path.join(process.cwd(), "public", "data", "menu-bundle");
@@ -26,6 +28,59 @@ const REQUEST_TIMEOUT_MS = 30_000;
 
 function hashContent(value) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 12);
+}
+
+const EXCEPTION_NAMES = new Set(MENU_ITEM_EXCEPTIONS.map((name) => name.trim().toLowerCase()));
+
+/**
+ * Informational lines ("Please Inform Our Manager", allergy notes) arrive as
+ * menu items. Removing them here keeps them out of every page, client render
+ * and week file, so no reader has to filter them again. Mutates in place and
+ * keeps the payload otherwise byte-identical.
+ */
+export function stripMenuExceptions(menu) {
+  for (const day of Object.values(menu?.menu ?? {})) {
+    for (const meal of Object.values(day?.meals ?? {})) {
+      if (!Array.isArray(meal?.items)) continue;
+      const kept = meal.items.filter(
+        (item) =>
+          !EXCEPTION_NAMES.has(
+            String(item?.name ?? item)
+              .trim()
+              .toLowerCase(),
+          ),
+      );
+      if (kept.length !== meal.items.length) meal.items = kept;
+    }
+  }
+  return menu;
+}
+
+/**
+ * The tiny freshness gate the client polls on every visit. It carries only the
+ * weeks that can still be current (this IST week onwards), falling back to the
+ * newest week when the bundle is behind, so it stays a few hundred bytes no
+ * matter how much history the manifest accumulates.
+ */
+export function buildCurrentIndex(manifest, currentWeekStart) {
+  const pick = (entries) => {
+    const recent = entries.filter((entry) => entry.endDate >= currentWeekStart);
+    return (recent.length > 0 ? recent : entries.slice(-1)).map(
+      ({ week, foodCourt, startDate, endDate, path: file }) => ({
+        week,
+        foodCourt,
+        startDate,
+        endDate,
+        path: file,
+      }),
+    );
+  };
+  return {
+    generatedAt: manifest.generatedAt,
+    version: manifest.version,
+    normal: { weeks: pick(manifest.normal.weeks) },
+    jain: { weeks: pick(manifest.jain.weeks) },
+  };
 }
 
 function sleep(ms) {
@@ -119,6 +174,7 @@ export async function buildMenuBundle({
     url.searchParams.set("v", "2");
     const menu = await fetchJson(url.toString(), type === "jain");
     if (!menu || !menu.menu || Object.keys(menu.menu).length === 0) return null;
+    stripMenuExceptions(menu);
 
     const fileName = `${summary.startDate}-${hashContent(menu)}.json`;
     const relativePath = `/data/menu-bundle/${type}/${fileName}`;
@@ -215,6 +271,10 @@ export async function buildMenuBundle({
   };
 
   await writeFile(path.join(outDir, "manifest.json"), `${JSON.stringify(manifest)}\n`);
+  await writeFile(
+    path.join(outDir, "current.json"),
+    `${JSON.stringify(buildCurrentIndex(manifest, currentWeekStart))}\n`,
+  );
   console.log(`Built static menu bundle: ${normal.length} normal weeks, ${jain.length} Jain weeks`);
   return manifest;
 }

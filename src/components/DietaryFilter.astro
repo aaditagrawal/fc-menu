@@ -1,0 +1,18 @@
+---
+import { foodTypeIcon } from "../lib/icons";
+---
+
+<div class="df">
+  <div class="df-p">
+    <button type="button" class="pill" data-f="all" aria-pressed="true">All</button>
+    <button type="button" class="pill" data-f="veg-only" aria-pressed="false"
+      ><Fragment set:html={foodTypeIcon("veg")} />Veg</button
+    >
+    <button type="button" class="pill" data-f="non-veg-only" aria-pressed="false"
+      ><Fragment set:html={foodTypeIcon("non-veg")} />Non-Veg</button
+    >
+  </div>
+  <button type="button" class="jain" role="switch" aria-checked="false" data-f="jain">
+    <span>Jain</span><span class="track"><span class="knob"></span></span>
+  </button>
+</div>

@@ -1,0 +1,70 @@
+---
+import type { BakedWeek } from "../data/weeks";
+import { icon, mealIconSprite } from "../lib/icons";
+import { inlineScript } from "../lib/inlineScript";
+import { weekIdOf } from "../lib/render";
+import { normalizeWeekIdToStartDate } from "../lib/weekId";
+import { fullCompact, fullDesktop, fullDetailed } from "../lib/renderFull";
+import DietaryFilter from "./DietaryFilter.astro";
+import JainNote from "./JainNote.astro";
+import "../styles/full.css";
+
+interface Props {
+  baked: BakedWeek | null;
+  requestedId?: string;
+  /** Week pages render their own week and ignore `?id=`. */
+  fixed?: boolean;
+}
+
+const { baked, requestedId, fixed = false } = Astro.props;
+const week = baked?.week ?? null;
+const startDate = week ? weekIdOf(week).split("_to_")[0] : normalizeWeekIdToStartDate(requestedId);
+const boot = await inlineScript("fullBoot.ts");
+---
+
+<Fragment set:html={mealIconSprite()} />
+<div
+  id="fw"
+  class="fw"
+  data-state={week ? "ok" : "load"}
+  data-start={startDate}
+  data-fixed={fixed ? "" : undefined}
+  data-mode="detailed"
+>
+  <div class="fw-noid">
+    <p>No week specified</p>
+    <a class="btn btn-o" href="/">Go to Current Menu</a>
+  </div>
+  <div class="load fw-wait" aria-label="Loading week"><Fragment set:html={icon("loader", "spin")} /></div>
+  <div id="fw-error"></div>
+  <div class="fw-main">
+    <JainNote />
+    <div class="fw-head">
+      <div>
+        <h1 class="fw-title">Full Week Menu</h1>
+        <p class="fw-sub" id="fw-sub">{week ? `${week.week} • ${week.foodCourt}` : ""}</p>
+      </div>
+      <div class="fw-acts">
+        <DietaryFilter />
+        <a class="btn btn-o" href="/" title="Back to daily view"
+          ><Fragment set:html={icon("back", "bi")} />Daily View</a
+        >
+      </div>
+    </div>
+    <div class="load jspin" aria-label="Loading Jain menu"><Fragment set:html={icon("loader", "spin")} /></div>
+    <div class="fw-body jwait">
+      <div class="fw-mt" role="group" aria-label="Layout">
+        <button type="button" class="btn btn-sm" data-mode-set="detailed">Detailed</button>
+        <button type="button" class="btn btn-sm" data-mode-set="compact">Compact Grid</button>
+      </div>
+      <div class="fw-mount"></div>
+      <template data-l="detailed" set:html={week ? fullDetailed(week) : ""} />
+      <template data-l="compact" set:html={week ? fullCompact(week) : ""} />
+      <template data-l="desktop" set:html={week ? fullDesktop(week) : ""} />
+    </div>
+  </div>
+</div>
+<script is:inline set:html={boot} />
+<script>
+  import "../client/full";
+</script>

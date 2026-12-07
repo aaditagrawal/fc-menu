@@ -1,0 +1,68 @@
+---
+import { getImage } from "astro:assets";
+import MenuView from "../components/MenuView.astro";
+import Base from "../layouts/Base.astro";
+import { getEffectiveBakedWeek, getFoodCourts } from "../data/weeks";
+import coverSource from "../features/wrapped-2026/mix/three/cover.webp";
+
+const [baked, courts, cover] = await Promise.all([
+  getEffectiveBakedWeek(),
+  getFoodCourts(),
+  // Shown at 64 CSS px; 192 covers 3x screens.
+  getImage({ src: coverSource, width: 192, height: 192, format: "webp" }),
+]);
+---
+
+<Base path="/">
+  <link slot="head" rel="preload" href="/data/menu-bundle/current.json" as="fetch" crossorigin />
+  <div class="page">
+    <div class="inner">
+      <MenuView baked={baked} courts={courts} home>
+        <a href="/wrapped-2026" class="wrapped-card">
+          <img src={cover.src} alt="" width="64" height="64" loading="lazy" decoding="async" />
+          <span>Wrapped 2026</span>
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg
+          >
+        </a>
+      </MenuView>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .wrapped-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 1.25rem 0.6rem 0.875rem;
+    border-radius: 1rem;
+    background: #160c15;
+    color: #ff53ab;
+    font-size: clamp(1.4rem, 3vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    text-decoration: none;
+  }
+  .wrapped-card:focus-visible {
+    outline: 3px solid #ff53ab;
+    outline-offset: 3px;
+  }
+  .wrapped-card img {
+    display: block;
+    width: 4rem;
+    height: 4rem;
+    object-fit: cover;
+  }
+  .wrapped-card svg {
+    margin-inline-start: auto;
+  }
+</style>

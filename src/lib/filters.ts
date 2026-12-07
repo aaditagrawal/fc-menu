@@ -62,6 +62,11 @@ export function setFilterState(state: FilterState): void {
   }
 }
 
+/** True for one of the four dietary filter values (e.g. a DOM attribute). */
+export function isDietaryFilter(value: string | null | undefined): value is DietaryFilter {
+  return value === "all" || value === "veg-only" || value === "non-veg-only" || value === "jain";
+}
+
 /**
  * Check if a value is a valid dietary filter.
  */

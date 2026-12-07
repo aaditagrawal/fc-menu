@@ -76,8 +76,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-bun-
       - run: bun install --frozen-lockfile
-      - name: Generate Next.js types
-        run: bunx next typegen || true
       - run: bun run typecheck
 
   build:
@@ -99,12 +97,5 @@ jobs:
           key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
           restore-keys: |
             ${{ runner.os }}-bun-
-      - name: Cache Next.js
-        uses: actions/cache@v6.1.0
-        with:
-          path: .next/cache
-          key: ${{ runner.os }}-next-${{ hashFiles('bun.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-next-
       - run: bun install --frozen-lockfile
       - run: bun run build

@@ -8,7 +8,7 @@ import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-// sharp ships with Next.js, so it is present after `bun install`.
+// sharp is a devDependency (Astro uses it too), so it is present after `bun install`.
 import sharp from "sharp";
 
 const here = dirname(fileURLToPath(import.meta.url));

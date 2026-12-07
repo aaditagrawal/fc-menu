@@ -1,0 +1,19 @@
+---
+import FullWeek from "../../components/FullWeek.astro";
+import WeekBanner from "../../components/WeekBanner.astro";
+import Base from "../../layouts/Base.astro";
+import { getEffectiveBakedWeek } from "../../data/weeks";
+
+// The current week is baked in (the home page links here with its id), so the
+// common case paints instantly; any other `?id=` loads on the client.
+const baked = await getEffectiveBakedWeek();
+---
+
+<Base title="Full week" path="/week/full">
+  <div class="page">
+    <div class="inner inner-wide">
+      <WeekBanner lead="Full week view." />
+      <FullWeek baked={baked} />
+    </div>
+  </div>
+</Base>

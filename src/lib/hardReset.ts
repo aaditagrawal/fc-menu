@@ -1,4 +1,5 @@
-"use client";
+import { fetchWithTimeout } from "./fetchWithTimeout";
+import { RESET_PARAM } from "./resetParam";
 
 /**
  * One-tap equivalent of "clear site data" in the browser's settings.
@@ -9,13 +10,10 @@
  * only reload that reliably gets them unstuck.
  */
 
-// next-themes' default storage key. Everything else is disposable, but wiping
-// this would flash a dark-mode user to light on the reload — a worse experience
-// than the error we're recovering from.
+// The theme preference. Everything else is disposable, but wiping this would
+// flash a dark-mode user to light on the reload — a worse experience than the
+// error we're recovering from.
 const PRESERVED_LOCAL_STORAGE_KEYS = ["theme"];
-
-/** One-shot marker so the reload can't be answered from the HTTP cache. */
-export const RESET_PARAM = "fresh";
 
 function expireCookies() {
   const { pathname } = window.location;
@@ -124,12 +122,25 @@ export async function hardResetAndReload() {
     throw new Error("Refusing to reset app data while offline");
   }
 
+  // `navigator.onLine` can still be true on a captive portal or dead link.
+  // Probe the origin directly (sw.js bypasses non-navigate `_reset` requests)
+  // before wiping any offline shell or caches.
+  const reloadUrl = new URL(window.location.href);
+  reloadUrl.searchParams.set(RESET_PARAM, Date.now().toString(36));
+  const probe = await fetchWithTimeout(reloadUrl.toString(), {
+    cache: "no-store",
+    credentials: "same-origin",
+  });
+  if (!probe.ok) {
+    throw new Error(`Origin unreachable during reset (${probe.status})`);
+  }
+
   await hardResetSiteData();
 
   // The cache-busting param guarantees the navigation isn't answered from the
-  // HTTP cache; AppChrome strips it once the fresh page is up. replace() keeps
+  // HTTP cache; the chrome script strips it once the fresh page is up. replace() keeps
   // the broken page out of history so Back doesn't land on it again.
-  const url = new URL(window.location.href);
-  url.searchParams.set(RESET_PARAM, Date.now().toString(36));
-  window.location.replace(url.toString());
+  window.location.replace(reloadUrl.toString());
 }
+
+export { RESET_PARAM };

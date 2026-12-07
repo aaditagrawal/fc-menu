@@ -1,0 +1,116 @@
+---
+import geistUrl from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import { HEAD_SCRIPT } from "../lib/inlineScript";
+import { icon } from "../lib/icons";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+  /** Exact document title, without the site suffix. */
+  absoluteTitle?: string;
+  /** Full-screen experiences (Wrapped, Plate Park) draw their own chrome. */
+  bare?: boolean;
+}
+
+const SITE = "https://tikmit.com";
+const DEFAULT_TITLE = "Food Court Menus - The Indian Kitchen";
+const DEFAULT_DESCRIPTION =
+  "A fast, friendly viewer for weekly menus with time-aware highlighting (IST).";
+
+const { title, description = DEFAULT_DESCRIPTION, path, absoluteTitle, bare = false } = Astro.props;
+const fullTitle = absoluteTitle ?? (title ? `${title} - The Indian Kitchen` : DEFAULT_TITLE);
+const ogTitle = DEFAULT_TITLE;
+
+// Only the Latin subset of the variable font is ever requested; the fallback
+// face is metric-matched so the swap doesn't shift the layout.
+const fontFaces = `@font-face{font-family:Geist;font-style:normal;font-weight:100 900;font-display:swap;src:url(${geistUrl}) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Geist Fallback";src:local("Arial");ascent-override:95.94%;descent-override:28.16%;line-gap-override:0%;size-adjust:104.76%}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <script is:inline set:html={HEAD_SCRIPT} />
+    <link rel="preload" href={geistUrl} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFaces}></style>
+    {path && <link rel="canonical" href={new URL(path, SITE).href} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FC Menu" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(path ?? "/", SITE).href} />
+    <meta property="og:site_name" content="Food Court Menus" />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${SITE}/og-image.png`} />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Food Court Menus by The Indian Kitchen" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${SITE}/og-image.png`} />
+    <link rel="preconnect" href="https://stat.sys256.com" />
+    <script is:inline defer src="https://stat.sys256.com/script.js"></script>
+    <slot name="head" />
+  </head>
+  <body>
+    <main><slot /></main>
+    {
+      !bare && (
+        <>
+    <footer class="foot">
+      <a
+        class="foot-cta"
+        href="https://theindiankitchenmanipal.com/mit-food-court-2/"
+        target="_blank"
+        rel="noopener noreferrer">À la carte custom order menu</a
+      >
+      <p class="foot-pill">
+        Made by <a href="https://aadit.cc" target="_blank" rel="noopener noreferrer">Aadit</a>
+        • <a
+          href="https://tikm.coolstuff.work/docs/reference"
+          target="_blank"
+          rel="noopener noreferrer">API Docs</a
+        >
+        • <a href="https://github.com/aaditagrawal/fc-menu" target="_blank" rel="noopener noreferrer"
+          >Open Source</a
+        >
+        • <a
+          href="https://blog.aadit.cc/posts/building-a-food-court-menu/"
+          target="_blank"
+          rel="noopener noreferrer">How it was made</a
+        >
+      </p>
+    </footer>
+    <div class="theme">
+      <button type="button" id="theme-btn" class="btn btn-o btn-i">
+        <Fragment set:html={icon("sun", "t-sun")} />
+        <Fragment set:html={icon("moon", "t-moon")} />
+        <Fragment set:html={icon("monitor", "t-sys")} />
+        <span class="sr">Toggle theme</span>
+      </button>
+    </div>
+    <div id="offline" class="offline" role="status" aria-hidden="true">
+      <Fragment set:html={icon("wifiOff", "o-off")} />
+      <span class="o-off">You're offline. Showing cached data.</span>
+      <Fragment set:html={icon("wifi", "o-on")} />
+      <span class="o-on">Back online! Data synced.</span>
+    </div>
+        </>
+      )
+    }
+    <script>
+      import "../client/chrome";
+    </script>
+  </body>
+</html>
