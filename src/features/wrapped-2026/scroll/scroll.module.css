@@ -1,0 +1,21 @@
+.scroller {
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: none;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  outline: none;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.stop {
+  position: relative;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  contain: strict;
+  content-visibility: auto;
+}

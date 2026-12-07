@@ -15,7 +15,8 @@ Contributions focus on code improvements, UI enhancements, and feature developme
 - Fully responsive for mobile, tablets, and laptops
 
 ### Tech
-- [Astro](https://astro.build), static output, no UI framework at runtime
+- [Astro](https://astro.build), static output, no UI framework at runtime on the menu pages
+- React and three.js load only on the Wrapped 2026 and Plate Park pages, as Astro islands
 - TypeScript, plain CSS (OKLCH tokens, light/dark/system themes)
 - A few KB of vanilla client scripts; Geist Sans, self-hosted
 
@@ -57,9 +58,10 @@ The home page ships with the week that was current at build time. After first pa
 ---
 
 ## Project Structure
-- `src/pages/` — routes: `/`, `/weeks`, `/week/[id]`, `/week/[id]/full`, `/week/full?id=…`, `/contributing`
+- `src/pages/` — routes: `/`, `/weeks`, `/week/[id]`, `/week/[id]/full`, `/week/full?id=…`, `/contributing`, `/wrapped-2026/*`, `/plate-park`
 - `src/components/` — Astro components (menu view, full week view, filters)
 - `src/lib/` — data decoding, IST date logic, dietary filters, and the HTML renderers shared by the build and the browser
+- `src/features/` — the React islands: Wrapped 2026 decks and the Plate Park game
 - `src/client/` — browser scripts (inline IST boot, menu controls, theme/offline chrome)
 - `src/data/weeks/` — build-time readers for the static menu bundle
 - `scripts/build-menu-data.mjs` — fetches and writes the static menu bundle

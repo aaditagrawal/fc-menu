@@ -1,0 +1,5279 @@
+{
+ "note": "Jan 1 to Feb 1, 2026 menus recovered from the fc-tik-admin R2 bucket. These uploads predate item tags and /api/history, so non-veg tags here are inferred from dish names. One revision (menu-1767930339349) had every date one day late and was re-keyed by weekday name.",
+ "days": {
+  "2026-01-01": {
+   "day": "Thursday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Mallige Idli / Plain Idli",
+       "tags": []
+      },
+      {
+       "name": "Sambhar, Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Semiya Pulav",
+       "tags": []
+      },
+      {
+       "name": "Mix Raitha",
+       "tags": []
+      },
+      {
+       "name": "Egg Omelette/ Fresh Fruit",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Cornflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Sprouted Red Channa",
+       "tags": []
+      },
+      {
+       "name": "Butter & Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Plain Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Maharashtrian Kadi Pakoda",
+       "tags": []
+      },
+      {
+       "name": "Aloo Do Pyaz",
+       "tags": []
+      },
+      {
+       "name": "Masoor Dal Tadka",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice, Boiled Rice (Congee)",
+       "tags": []
+      },
+      {
+       "name": "Curd Rice",
+       "tags": []
+      },
+      {
+       "name": "Pepper Rasam",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Horsegram Chutney",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Veg Schezwan Noodles",
+       "tags": []
+      },
+      {
+       "name": "Tomato Sauce",
+       "tags": []
+      },
+      {
+       "name": "Hot Horlicks",
+       "tags": []
+      },
+      {
+       "name": "Ginger Tea, Coffee",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Ajwain Paratha",
+       "tags": []
+      },
+      {
+       "name": "Malvani Egg Curry",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Babycorn Hara Masala",
+       "tags": []
+      },
+      {
+       "name": "Lobia Dry Subzi",
+       "tags": []
+      },
+      {
+       "name": "Chickpea Pulao, Sliced Onion Raitha",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Dal Jeera Fry",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Ice Cream",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1767249335791.json"
+  },
+  "2026-01-02": {
+   "day": "Friday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Mix Veg Paratha With Grated Paneer",
+       "tags": []
+      },
+      {
+       "name": "Imli & Mint Chutney",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Vangi Bath",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Fresh Fruit",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Boiled Chickpea",
+       "tags": []
+      },
+      {
+       "name": "Pineapple Jam",
+       "tags": []
+      },
+      {
+       "name": "Butter & Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Bournvita",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Poori",
+       "tags": []
+      },
+      {
+       "name": "Punjabi Chole Masala",
+       "tags": []
+      },
+      {
+       "name": "Aloo Matar Gassi",
+       "tags": []
+      },
+      {
+       "name": "Gujarathi Mix Dal",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Gulla Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd",
+       "tags": []
+      },
+      {
+       "name": "Pickle",
+       "tags": []
+      },
+      {
+       "name": "Roasted Tomato Chutney",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Pav Bhaji (2 PC)",
+       "tags": []
+      },
+      {
+       "name": "Chopped Onion",
+       "tags": []
+      },
+      {
+       "name": "Lemon Wedges",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Coriander Roti",
+       "tags": []
+      },
+      {
+       "name": "Ginger Garlic Chicken Dry",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Paneer Manchurian Dry",
+       "tags": []
+      },
+      {
+       "name": "Manchurian Sauce",
+       "tags": []
+      },
+      {
+       "name": "Aloo Mooli Ki Subzi",
+       "tags": []
+      },
+      {
+       "name": "Burnt Garlic Rice",
+       "tags": []
+      },
+      {
+       "name": "Dal Tomato",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice, Lemon Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Chinese Accompaniments",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1767249335791.json"
+  },
+  "2026-01-03": {
+   "day": "Saturday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Plain Idli",
+       "tags": []
+      },
+      {
+       "name": "Medu Vada",
+       "tags": []
+      },
+      {
+       "name": "Sambhar, Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Bull's Eye / Fresh Fruit",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Cornflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Sweet Potato",
+       "tags": []
+      },
+      {
+       "name": "Butter & Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Plain Roti",
+       "tags": []
+      },
+      {
+       "name": "Egg Kolhapuri",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Goan Veg Curry",
+       "tags": []
+      },
+      {
+       "name": "Aloo Gobi Dry",
+       "tags": []
+      },
+      {
+       "name": "Dal Maharani",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice, Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Raw Mango Rasam",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Dahi Bhalla (2 PC)",
+       "tags": []
+      },
+      {
+       "name": "Sweet Chutney",
+       "tags": []
+      },
+      {
+       "name": "Mint Chutney",
+       "tags": []
+      },
+      {
+       "name": "Ribbon Slice Cake (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot & Cold Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Plain Paratha",
+       "tags": []
+      },
+      {
+       "name": "Corn Methi Chaman",
+       "tags": []
+      },
+      {
+       "name": "Roasted Baingan Bharta",
+       "tags": []
+      },
+      {
+       "name": "Dal Garlic Tadka",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd",
+       "tags": []
+      },
+      {
+       "name": "Pickle",
+       "tags": []
+      },
+      {
+       "name": "Herbal Tea",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1767249335791.json"
+  },
+  "2026-01-04": {
+   "day": "Sunday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Masala Dosa / Plain Dosa",
+       "tags": []
+      },
+      {
+       "name": "Sambhar, Coconut Chutney, Poha",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Fresh Fruit",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Cornflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Chocolate Bread",
+       "tags": []
+      },
+      {
+       "name": "Assorted Sprouts",
+       "tags": []
+      },
+      {
+       "name": "Peanut Butter",
+       "tags": []
+      },
+      {
+       "name": "Butter & Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Jeera Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Chicken Butter Masala",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Paneer Rogan Josh",
+       "tags": []
+      },
+      {
+       "name": "Cabbage n Kundru Dry Subzi",
+       "tags": []
+      },
+      {
+       "name": "Dal Panchmel",
+       "tags": []
+      },
+      {
+       "name": "Ghee Rice",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Curd, Pickle, Onion Cubes",
+       "tags": []
+      },
+      {
+       "name": "Gulab Jamoon",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Gulkand Bun [ 1 PC ]",
+       "tags": []
+      },
+      {
+       "name": "Lemon Sevai",
+       "tags": []
+      },
+      {
+       "name": "Mix Raitha",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Masala Roti",
+       "tags": []
+      },
+      {
+       "name": "Egg Kheema Masala",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Veg Hyderabadi",
+       "tags": []
+      },
+      {
+       "name": "Rajma Rice, Carrot Raitha",
+       "tags": []
+      },
+      {
+       "name": "White Vatana Dry Subzi",
+       "tags": []
+      },
+      {
+       "name": "Steam Rice",
+       "tags": []
+      },
+      {
+       "name": "Dal Palak",
+       "tags": []
+      },
+      {
+       "name": "Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Cucumber Slices",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1767249335791.json"
+  },
+  "2026-01-05": {
+   "day": "Monday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Coriander Topped Idli",
+       "tags": []
+      },
+      {
+       "name": "Sambhar, Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Tari Poha",
+       "tags": []
+      },
+      {
+       "name": "Egg Omelette / Watermelon",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Potato Bread",
+       "tags": []
+      },
+      {
+       "name": "Pineapple Jam",
+       "tags": []
+      },
+      {
+       "name": "Sprouted Moong",
+       "tags": []
+      },
+      {
+       "name": "Butter & Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Pudina Roti",
+       "tags": []
+      },
+      {
+       "name": "Rajma Masala",
+       "tags": []
+      },
+      {
+       "name": "Aloo Tamatar Dry",
+       "tags": []
+      },
+      {
+       "name": "Green Moong Dal",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice, Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Dal Palak Khichdi",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Jalebi",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Batata Vada (2 PC)",
+       "tags": []
+      },
+      {
+       "name": "Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Dates Slice Cake (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Masala Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Chicken Kolhapuri",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Malabar Paneer",
+       "tags": []
+      },
+      {
+       "name": "Red Channa Dry",
+       "tags": []
+      },
+      {
+       "name": "Jeera Dum Rice",
+       "tags": []
+      },
+      {
+       "name": "Burani Raitha",
+       "tags": []
+      },
+      {
+       "name": "Lasooni Dal Tadka",
+       "tags": []
+      },
+      {
+       "name": "Steam Rice, Pepper Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Onion Cubes",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1767930339349.json"
+  },
+  "2026-01-06": {
+   "day": "Tuesday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Aloo Gobi Stuffed Paratha",
+       "tags": []
+      },
+      {
+       "name": "Imli & Mint Chutney, Curd",
+       "tags": []
+      },
+      {
+       "name": "Lemon Rice, Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg Bhurji",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Papaya",
+       "tags": []
+      },
+      {
+       "name": "Cornflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Boiled Peanuts",
+       "tags": []
+      },
+      {
+       "name": "Butter & Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Plain Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Veg Kurma",
+       "tags": []
+      },
+      {
+       "name": "Soya Chunks Sukka",
+       "tags": []
+      },
+      {
+       "name": "Dal Palak",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Garlic Rasam",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Veg Mayo Salad",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Bread Masala (Veg)",
+       "tags": []
+      },
+      {
+       "name": "Tomato Ketchup",
+       "tags": []
+      },
+      {
+       "name": "Salted Popcorn",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Plain Paratha",
+       "tags": []
+      },
+      {
+       "name": "Lasooni Anda Masala",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Mushroom & Black Chickpea Rogan Josh",
+       "tags": []
+      },
+      {
+       "name": "Bengali Cabbage dryy",
+       "tags": []
+      },
+      {
+       "name": "Chilli Garlic Rice",
+       "tags": []
+      },
+      {
+       "name": "Dal Tomato",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Ice Cream",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1767930339349.json"
+  },
+  "2026-01-07": {
+   "day": "Wednesday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Poori",
+       "tags": []
+      },
+      {
+       "name": "Aloo Bhaji",
+       "tags": []
+      },
+      {
+       "name": "Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Pineapple Sheera",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Orange",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Boiled Black Eyed Peas",
+       "tags": []
+      },
+      {
+       "name": "Peanut Butter",
+       "tags": []
+      },
+      {
+       "name": "Butter & Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Boost",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Plain Roti",
+       "tags": []
+      },
+      {
+       "name": "White Bean Curry",
+       "tags": []
+      },
+      {
+       "name": "Achari Bhindi",
+       "tags": []
+      },
+      {
+       "name": "Dal Makhani",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Fryums",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Aloo Corn Cutlet (2 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tomato Ketchup",
+       "tags": []
+      },
+      {
+       "name": "Black Currant Muffins (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Curry Leaves Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Chicken Koliwada (2 PC)",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Paneer 65",
+       "tags": []
+      },
+      {
+       "name": "Green Peas Curry",
+       "tags": []
+      },
+      {
+       "name": "Tomato Rice",
+       "tags": []
+      },
+      {
+       "name": "Cucumber Raitha",
+       "tags": []
+      },
+      {
+       "name": "Dal Fry",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice, Lemon Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Spiced Onion Slices",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1767930339349.json"
+  },
+  "2026-01-08": {
+   "day": "Thursday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Crispy Rava Dosa",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Red Chutney",
+       "tags": []
+      },
+      {
+       "name": "Ghee Upma",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg/ Banana",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Cornflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Sprouted Red Channa",
+       "tags": []
+      },
+      {
+       "name": "Butter & Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Plain Chapathi",
+       "tags": []
+      },
+      {
+       "name": "White Vatana Usal",
+       "tags": []
+      },
+      {
+       "name": "Gobi Bhurji",
+       "tags": []
+      },
+      {
+       "name": "Dal Sultani",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Horsegram Rasam",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Sweet Boondi",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "TIK SPECIAL - SNACK SHACK",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Ajwain Paratha",
+       "tags": []
+      },
+      {
+       "name": "Hyderabadi Egg Korma",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Babycorn Hara Masala",
+       "tags": []
+      },
+      {
+       "name": "Aloo Baingan Dry",
+       "tags": []
+      },
+      {
+       "name": "Dal Garlic Tadka",
+       "tags": []
+      },
+      {
+       "name": "Spring Onion Rice",
+       "tags": []
+      },
+      {
+       "name": "Steam Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Green Salad",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1767930339349.json"
+  },
+  "2026-01-09": {
+   "day": "Friday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Mix Veg Paratha",
+       "tags": []
+      },
+      {
+       "name": "Imli & Mint Chutney",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Matar Seviya, Raitha",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Sweet Lemon",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Sweet Potato",
+       "tags": []
+      },
+      {
+       "name": "Pineapple Jam",
+       "tags": []
+      },
+      {
+       "name": "Butter & Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Horlicks",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Jeera Roti",
+       "tags": []
+      },
+      {
+       "name": "Gujarati Kadhi Pakoda",
+       "tags": []
+      },
+      {
+       "name": "Masaledar Aloo Jeera",
+       "tags": []
+      },
+      {
+       "name": "Dal Bukhara",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Creamy Coleslaw Salad",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Matki Usal Pav (2 PC)",
+       "tags": []
+      },
+      {
+       "name": "Chopped Onion",
+       "tags": []
+      },
+      {
+       "name": "Lemon Wedges",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Coriander Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Crispy Chicken",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Paneer Pepper Dry",
+       "tags": []
+      },
+      {
+       "name": "Manchurian Sauce",
+       "tags": []
+      },
+      {
+       "name": "Pepper Tossed Rice",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Dal Jeera",
+       "tags": []
+      },
+      {
+       "name": "Tomato Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Chinese Accompaniments",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1767930339349.json"
+  },
+  "2026-01-10": {
+   "day": "Saturday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Plain Idli / Ragi Idli",
+       "tags": []
+      },
+      {
+       "name": "Medu Vada",
+       "tags": []
+      },
+      {
+       "name": "Sambhar, Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Bull's Eye / Watermelon",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Cornflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Boiled Chickpea",
+       "tags": []
+      },
+      {
+       "name": "Butter & Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Poori",
+       "tags": []
+      },
+      {
+       "name": "Chole Amritsari",
+       "tags": []
+      },
+      {
+       "name": "Bengali Dum Aloo",
+       "tags": []
+      },
+      {
+       "name": "Buttered Dal Fry",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd",
+       "tags": []
+      },
+      {
+       "name": "Pickle",
+       "tags": []
+      },
+      {
+       "name": "Mix Veg Chutney",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Masala Macroni",
+       "tags": []
+      },
+      {
+       "name": "Tomato Sauce",
+       "tags": []
+      },
+      {
+       "name": "Pineapple Jam Roll (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee",
+       "tags": []
+      },
+      {
+       "name": "Hot & Cold Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Plain Paratha",
+       "tags": []
+      },
+      {
+       "name": "Kaju Capsicum Curry",
+       "tags": []
+      },
+      {
+       "name": "Carrot Peas Subzi",
+       "tags": []
+      },
+      {
+       "name": "Dal Kolhapuri",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd",
+       "tags": []
+      },
+      {
+       "name": "Pickle",
+       "tags": []
+      },
+      {
+       "name": "Hot Badam Milk",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1767930339349.json"
+  },
+  "2026-01-11": {
+   "day": "Sunday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Masala Dosa / Plain Dosa",
+       "tags": []
+      },
+      {
+       "name": "Sambhar, Coconut Chutney, Poha",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Banana",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Cornflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Focaccia Bread",
+       "tags": []
+      },
+      {
+       "name": "Assorted Sprouts",
+       "tags": []
+      },
+      {
+       "name": "Peanut Butter",
+       "tags": []
+      },
+      {
+       "name": "Butter & Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Fruit Punch,Jalebi with Rabdi, Chocolate Fantasy, Cone Ice Cream",
+       "tags": []
+      },
+      {
+       "name": "Ghee Mint Paratha",
+       "tags": []
+      },
+      {
+       "name": "Greek Salad",
+       "tags": []
+      },
+      {
+       "name": "Chicken Roast (1Pcs)",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Honey Chilli Paneer",
+       "tags": []
+      },
+      {
+       "name": "Malabar Chicken Curry",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Paneer Tikka Masala",
+       "tags": []
+      },
+      {
+       "name": "Veg Dum Biryani, Steam Rice",
+       "tags": []
+      },
+      {
+       "name": "Mix Raita, Curd, Mint Chutney",
+       "tags": []
+      },
+      {
+       "name": "Smoked Dal, Gulla Sambar",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Khara Bath",
+       "tags": []
+      },
+      {
+       "name": "Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Ragi Jaggery Cookies (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Masala Roti",
+       "tags": []
+      },
+      {
+       "name": "Tariwala Egg Curry",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Veg Diwani Handi",
+       "tags": []
+      },
+      {
+       "name": "Sprouts Tamatar Dry",
+       "tags": []
+      },
+      {
+       "name": "Capsicum Rice, Raitha",
+       "tags": []
+      },
+      {
+       "name": "Plain Dal",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Mix Julienne Salad",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1767930339349.json"
+  },
+  "2026-01-12": {
+   "day": "Monday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Carrot Topped Idli",
+       "tags": []
+      },
+      {
+       "name": "Sambhar, Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Maharastrian Poha",
+       "tags": []
+      },
+      {
+       "name": "Egg Omelette / Watermelon",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Pineapple Jam",
+       "tags": []
+      },
+      {
+       "name": "Corn Bread",
+       "tags": []
+      },
+      {
+       "name": "Boiled Peanuts",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Chocolate",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Jeera Roti",
+       "tags": []
+      },
+      {
+       "name": "Veg Kadai",
+       "tags": []
+      },
+      {
+       "name": "Chilli Soya Chunks",
+       "tags": []
+      },
+      {
+       "name": "Mint Dal Tadka",
+       "tags": []
+      },
+      {
+       "name": "Dal Palak Khichdi",
+       "tags": []
+      },
+      {
+       "name": "White Rice, Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Besan Burfi",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Sweet Potato Bajji",
+       "tags": []
+      },
+      {
+       "name": "Tomato Ketchup, Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Plum Slice Cake (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Ajwain Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Mackerel Fish Fry (1 PC)",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Paneer Tikki (1 PC) (Mint Chutney)",
+       "tags": []
+      },
+      {
+       "name": "Shorba Masala",
+       "tags": []
+      },
+      {
+       "name": "Biriyani Rice",
+       "tags": []
+      },
+      {
+       "name": "Slices Onion Raitha",
+       "tags": []
+      },
+      {
+       "name": "Dal Coriabder",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice, Garlic Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Onion Cubes",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1768533668244.json"
+  },
+  "2026-01-13": {
+   "day": "Tuesday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Poori",
+       "tags": []
+      },
+      {
+       "name": "Aloo Chole Gassi",
+       "tags": []
+      },
+      {
+       "name": "Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Banana Sheera",
+       "tags": []
+      },
+      {
+       "name": "Cornflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Papaya",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Sprouted Moong",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Coriander Roti",
+       "tags": []
+      },
+      {
+       "name": "Kashmiri Rajma Masala",
+       "tags": []
+      },
+      {
+       "name": "Aloo Jeera Dry",
+       "tags": []
+      },
+      {
+       "name": "Spinach Dal",
+       "tags": []
+      },
+      {
+       "name": "White Rice, Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Lemon Rasam",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd",
+       "tags": []
+      },
+      {
+       "name": "Garlic Pickle",
+       "tags": []
+      },
+      {
+       "name": "Papad",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Kacchi Dabeli (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tomato Sauce",
+       "tags": []
+      },
+      {
+       "name": "Masala Tea, Coffee",
+       "tags": []
+      },
+      {
+       "name": "Hot & Cold Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Palak Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Creamy Musturd Egg Curry",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Mushroom Masala",
+       "tags": []
+      },
+      {
+       "name": "Punjabi Lobia Dry",
+       "tags": []
+      },
+      {
+       "name": "Butter Dal Fry",
+       "tags": []
+      },
+      {
+       "name": "Burnt Garlic Rice",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Ice Cream",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1768533668244.json"
+  },
+  "2026-01-14": {
+   "day": "Wednesday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Aloo Methi Paratha",
+       "tags": []
+      },
+      {
+       "name": "Imli Chuney, Mint Chutney",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Bisibele Bath With Khara Boondi",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg Bhurji",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Mix Cut Fruits",
+       "tags": []
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Peanut Butter",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Horlicks",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Sankranti Menu",
+       "tags": []
+      },
+      {
+       "name": "Poori and Phulka",
+       "tags": []
+      },
+      {
+       "name": "Mixture Farsan",
+       "tags": []
+      },
+      {
+       "name": "Veg Kurma",
+       "tags": []
+      },
+      {
+       "name": "Aloo Channa Gassi",
+       "tags": []
+      },
+      {
+       "name": "Khara Pongal and Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Dal Palak",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Corainder Chutney",
+       "tags": []
+      },
+      {
+       "name": "Curd and Pickle",
+       "tags": []
+      },
+      {
+       "name": "Til Laddu",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Banana & Date Pancake (2 PC)",
+       "tags": []
+      },
+      {
+       "name": "Honey Topping",
+       "tags": []
+      },
+      {
+       "name": "Jam Swiss Roll (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Pudina Roti",
+       "tags": []
+      },
+      {
+       "name": "Peri Peri Chicken Dry (2 PC)",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Paneer Ghee Roast",
+       "tags": []
+      },
+      {
+       "name": "Aloo Chole Dry",
+       "tags": []
+      },
+      {
+       "name": "Mixed Sprouts Pulao",
+       "tags": []
+      },
+      {
+       "name": "Boondi Raitha",
+       "tags": []
+      },
+      {
+       "name": "Dal Tadka",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice, Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Onion Slices",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1768533668244.json"
+  },
+  "2026-01-15": {
+   "day": "Thursday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Tomato Omelette (Veg)",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Semiya Pulav, Mix Raitha",
+       "tags": []
+      },
+      {
+       "name": "Chocoflakes with Hot Milk",
+       "tags": []
+      },
+      {
+       "name": "Egg Omelette / Banana",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Sweet Potato",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Jeera Roti",
+       "tags": []
+      },
+      {
+       "name": "Soya Bean Curry",
+       "tags": []
+      },
+      {
+       "name": "Bhindi Do Pyaza",
+       "tags": []
+      },
+      {
+       "name": "Dal Panchamel",
+       "tags": []
+      },
+      {
+       "name": "Steam Rice, Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Garlic Pepper Rasam",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd",
+       "tags": []
+      },
+      {
+       "name": "Pickle",
+       "tags": []
+      },
+      {
+       "name": "Sweet Lassi",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Stuffed Roll (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tomato Ketchup",
+       "tags": []
+      },
+      {
+       "name": "Suji Halwa",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Boost",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Masala Roti",
+       "tags": []
+      },
+      {
+       "name": "Egg Angara",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Veg Kholapuri",
+       "tags": []
+      },
+      {
+       "name": "Cabbage Matar Dry",
+       "tags": []
+      },
+      {
+       "name": "Dum Peas Pulav, Raitha",
+       "tags": []
+      },
+      {
+       "name": "Dal Gujarathi",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Corn Salad",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1768533668244.json"
+  },
+  "2026-01-16": {
+   "day": "Friday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Plain Idli/ Ragi Idli",
+       "tags": []
+      },
+      {
+       "name": "Medu Vada",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Orange",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Pineapple Jam",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Hot Bournvita",
+       "tags": []
+      },
+      {
+       "name": "Ginger Tea, Coffee",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Gobi Hariyali Masala",
+       "tags": []
+      },
+      {
+       "name": "Beans Carrot Subxi",
+       "tags": []
+      },
+      {
+       "name": "Dal Fry",
+       "tags": []
+      },
+      {
+       "name": "Curd Rice",
+       "tags": []
+      },
+      {
+       "name": "Steam Rice, Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Rava Kheer",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Spinach Balls (2pcs)",
+       "tags": []
+      },
+      {
+       "name": "Tomato Sauce",
+       "tags": []
+      },
+      {
+       "name": "Chocolate Muffins (1 pcs)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Plain Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Hot Garlic Chicken",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Paneer Shanghai",
+       "tags": []
+      },
+      {
+       "name": "Manchurian Sauce",
+       "tags": []
+      },
+      {
+       "name": "Dal Kolhapuri",
+       "tags": []
+      },
+      {
+       "name": "Mix Pulses Dry",
+       "tags": []
+      },
+      {
+       "name": "Bell Pepper Rice",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice, Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Pickled Cucumber",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1768533668244.json"
+  },
+  "2026-01-17": {
+   "day": "Saturday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Corn Stuffed Paratha",
+       "tags": []
+      },
+      {
+       "name": "Imli & Mint Chutney, Curd",
+       "tags": []
+      },
+      {
+       "name": "Milk Upma With Sev Topping",
+       "tags": []
+      },
+      {
+       "name": "Cornflakes with Hot Milk",
+       "tags": []
+      },
+      {
+       "name": "Bull's Eye / Sweet Lemon",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Boiled Black Eyed Peas",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Ajwain Roti",
+       "tags": []
+      },
+      {
+       "name": "Corn Capsicum Curry",
+       "tags": []
+      },
+      {
+       "name": "Batate Batani Gassi",
+       "tags": []
+      },
+      {
+       "name": "Dal Tomato",
+       "tags": []
+      },
+      {
+       "name": "Steam Rice",
+       "tags": []
+      },
+      {
+       "name": "Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Roasted Tomato Chutney",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Assorted Pasta",
+       "tags": []
+      },
+      {
+       "name": "Alfredo Sauce",
+       "tags": []
+      },
+      {
+       "name": "Garlic Bread",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Badam",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Pudina Roti",
+       "tags": []
+      },
+      {
+       "name": "Papdiwal Curry",
+       "tags": []
+      },
+      {
+       "name": "Chatpata Aloo Dry",
+       "tags": []
+      },
+      {
+       "name": "Dal Lasooni",
+       "tags": []
+      },
+      {
+       "name": "Lemon Rasam",
+       "tags": []
+      },
+      {
+       "name": "Steam Rice",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd",
+       "tags": []
+      },
+      {
+       "name": "Pickle",
+       "tags": []
+      },
+      {
+       "name": "Fresh Fruit",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1768533668244.json"
+  },
+  "2026-01-18": {
+   "day": "Sunday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Mysore Masala Dosa / Plain Dosa",
+       "tags": []
+      },
+      {
+       "name": "Sambhar, Coconut Chutney, Poha",
+       "tags": []
+      },
+      {
+       "name": "Cornflakes with Hot Milk",
+       "tags": []
+      },
+      {
+       "name": "Whole Wheat Bread",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Banana",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Assorted Sprouts",
+       "tags": []
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Peanut Butter",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Plain Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Afghani Chicken Curry",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Paneer Hyderabadi",
+       "tags": []
+      },
+      {
+       "name": "Kundru Dry Subzi",
+       "tags": []
+      },
+      {
+       "name": "Mughlai Pulav, Mix Raitha",
+       "tags": []
+      },
+      {
+       "name": "Dal Triveti",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Pumpkin Koddel",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Angur Jamun (2 PC)",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Vermicelli Pulao",
+       "tags": []
+      },
+      {
+       "name": "Mix Raitha",
+       "tags": []
+      },
+      {
+       "name": "Thumb Print Cookies (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Roti",
+       "tags": []
+      },
+      {
+       "name": "Egg Kerala Curry",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Babycorn Methi Chaman",
+       "tags": []
+      },
+      {
+       "name": "White Peas Subzi",
+       "tags": []
+      },
+      {
+       "name": "Kushka Rice",
+       "tags": []
+      },
+      {
+       "name": "Dal Jeera Fry",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Cucumber & Carrot Slices",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1768533668244.json"
+  },
+  "2026-01-19": {
+   "day": "Monday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Hariyali Veggies Paratha",
+       "tags": []
+      },
+      {
+       "name": "Imli & Mint Chutney, Plain Curd",
+       "tags": []
+      },
+      {
+       "name": "Lemon Seviya",
+       "tags": []
+      },
+      {
+       "name": "Mix Raitha",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Watermelon",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Multigrain Bread, Pineapple Jam",
+       "tags": []
+      },
+      {
+       "name": "White Bread, Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Red Channa Sprouts",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Horlicks",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Plain Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Rajma Raseela",
+       "tags": []
+      },
+      {
+       "name": "Aloo Methi Dry",
+       "tags": []
+      },
+      {
+       "name": "Green Moong Dal",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice, Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Bisi Bele Bath With Khara Boondi",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Rose Jalebi",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Snacks",
+     "items": [
+      {
+       "name": "Aloo Corn Balls (2 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tomato Sauce",
+       "tags": []
+      },
+      {
+       "name": "Coffee Slice Cake (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Rice Rotti /Plain Roti",
+       "tags": []
+      },
+      {
+       "name": "Chicken Kolhapuri",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Paneer Diwani Handi",
+       "tags": []
+      },
+      {
+       "name": "Dal Coriander",
+       "tags": []
+      },
+      {
+       "name": "Mumbai Style Tawa Pulav",
+       "tags": []
+      },
+      {
+       "name": "Beetroot Raitha",
+       "tags": []
+      },
+      {
+       "name": "Cabbage & Matar Dry",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice, Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Masala Onion Slices",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1769134502352.json"
+  },
+  "2026-01-20": {
+   "day": "Tuesday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Plain Idli / Millet Idli",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Kanda Poha",
+       "tags": []
+      },
+      {
+       "name": "Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Egg Omelette / Papaya",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Cornflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "White Bread, Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Moong Bean Sprouts",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Daniya Roti",
+       "tags": []
+      },
+      {
+       "name": "Rajasthani Kadhi Pakoda",
+       "tags": []
+      },
+      {
+       "name": "Bhindi Kalimirch",
+       "tags": []
+      },
+      {
+       "name": "Palak Dal",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Jeera Rasam",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Raja Peanut Salad",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Snacks",
+     "items": [
+      {
+       "name": "Wheat Dosa (2 PC)",
+       "tags": []
+      },
+      {
+       "name": "Coconut Chutney, Mix Farsan",
+       "tags": []
+      },
+      {
+       "name": "Honey Almond Muffins (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Ajwain Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Egg Noodles",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Veg Noodles",
+       "tags": []
+      },
+      {
+       "name": "Papdiwal Spinach Curry",
+       "tags": []
+      },
+      {
+       "name": "Dal Gujarathi",
+       "tags": []
+      },
+      {
+       "name": "Steam Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd",
+       "tags": []
+      },
+      {
+       "name": "Pickle",
+       "tags": []
+      },
+      {
+       "name": "Chinese Accompaniments",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1769134502352.json"
+  },
+  "2026-01-21": {
+   "day": "Wednesday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Poori",
+       "tags": []
+      },
+      {
+       "name": "Aloo Bhaji",
+       "tags": []
+      },
+      {
+       "name": "Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Pineapple Sheera",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Orenge",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Peanut Butter",
+       "tags": []
+      },
+      {
+       "name": "White Bread, Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Boiled Peanuts",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Badam",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Jeera Roti",
+       "tags": []
+      },
+      {
+       "name": "Kashmiri Gobi Roganjosh",
+       "tags": []
+      },
+      {
+       "name": "Aloo Palak Dry",
+       "tags": []
+      },
+      {
+       "name": "Dal Lasooni",
+       "tags": []
+      },
+      {
+       "name": "Dal Khichdi",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice, Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Kumbala Saaru (Pumpkin)",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Papad",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Snacks",
+     "items": [
+      {
+       "name": "Veg Puff (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tomato Ketchup",
+       "tags": []
+      },
+      {
+       "name": "Masala Popcorn",
+       "tags": []
+      },
+      {
+       "name": "Tea /Jaggery Ginger Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Mint Roti",
+       "tags": []
+      },
+      {
+       "name": "Chicken Garlic Kabab (2 PC)",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Oven Roasted Paneer",
+       "tags": []
+      },
+      {
+       "name": "Sprouts Curry",
+       "tags": []
+      },
+      {
+       "name": "Dal Jeera Fry",
+       "tags": []
+      },
+      {
+       "name": "Cilantro Lime Rice",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Garlic Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Ice Cream",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1769134502352.json"
+  },
+  "2026-01-22": {
+   "day": "Thursday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Onion Uttapam",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Red Chutney",
+       "tags": []
+      },
+      {
+       "name": "Mix Veg Upma",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Banana",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Chocoflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "White Bread, Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Sweet Potato",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Poori | Phulka",
+       "tags": []
+      },
+      {
+       "name": "Punjabi Chole Masala",
+       "tags": []
+      },
+      {
+       "name": "Kashmiri Dum Aloo",
+       "tags": []
+      },
+      {
+       "name": "Dal Jeera Tadka",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd",
+       "tags": []
+      },
+      {
+       "name": "Pickle",
+       "tags": []
+      },
+      {
+       "name": "Pumpkin Chutney",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Snacks",
+     "items": [
+      {
+       "name": "Cabbage Spinach Pakoda",
+       "tags": []
+      },
+      {
+       "name": "Coconut Chutney, Tomato Sauce",
+       "tags": []
+      },
+      {
+       "name": "Blueberry Slice Cake (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Boost",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Plain Roti",
+       "tags": []
+      },
+      {
+       "name": "Andra Style Egg Curry",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Mushroom Kaalan",
+       "tags": []
+      },
+      {
+       "name": "Aloo Jeera Dry",
+       "tags": []
+      },
+      {
+       "name": "Dal Tadka",
+       "tags": []
+      },
+      {
+       "name": "Tehri Pulav, Carrot Raitha",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Rawa Coconut Burfi",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1769134502352.json"
+  },
+  "2026-01-23": {
+   "day": "Friday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Mix Veg Paratha",
+       "tags": []
+      },
+      {
+       "name": "Imli & Mint Chutney, Plain Curd",
+       "tags": []
+      },
+      {
+       "name": "Puliyogare",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Sweet Lemon",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "White Bread",
+       "tags": []
+      },
+      {
+       "name": "Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Pineapple Jam",
+       "tags": []
+      },
+      {
+       "name": "Boiled Black Eyed Peas",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Chocolate",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Methi Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Veg Kolhapuri",
+       "tags": []
+      },
+      {
+       "name": "Aloo Do Pyaza",
+       "tags": []
+      },
+      {
+       "name": "Dal Makhani",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Kokkam Rasam",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Creamy Coleslaw Salad",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Snacks",
+     "items": [
+      {
+       "name": "Pav Bhaji (2 PC)",
+       "tags": []
+      },
+      {
+       "name": "Chopped Onion",
+       "tags": []
+      },
+      {
+       "name": "Lemon Wedges",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Ajwain Roti",
+       "tags": []
+      },
+      {
+       "name": "Chicken Rara Masala",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Adraki Dhaniya Paneer",
+       "tags": []
+      },
+      {
+       "name": "Dal Bhukara",
+       "tags": []
+      },
+      {
+       "name": "Roasted Baingan Bharta",
+       "tags": []
+      },
+      {
+       "name": "Veg Herb Rice",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Spicy Cucumber Salad",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1769134502352.json"
+  },
+  "2026-01-24": {
+   "day": "Saturday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Tadka Idli",
+       "tags": []
+      },
+      {
+       "name": "Biscuit Ambade",
+       "tags": []
+      },
+      {
+       "name": "Sambhar, Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Cornflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "Bull's Eye / Pineapple",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "White Bread",
+       "tags": []
+      },
+      {
+       "name": "Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Chickpea Sprouts",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Plain Roti",
+       "tags": []
+      },
+      {
+       "name": "Soya Chunks Curry",
+       "tags": []
+      },
+      {
+       "name": "Capsicum with Potatoes",
+       "tags": []
+      },
+      {
+       "name": "Dal Panchmel",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Gulla Sambhar",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "ButterMilk",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Snacks",
+     "items": [
+      {
+       "name": "Masala Puri (Live Chat)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee",
+       "tags": []
+      },
+      {
+       "name": "Hot & Cold Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Plain Paratha",
+       "tags": []
+      },
+      {
+       "name": "Veg Kheema Masala",
+       "tags": []
+      },
+      {
+       "name": "Red Channa Dry",
+       "tags": []
+      },
+      {
+       "name": "Dal Davedar",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd",
+       "tags": []
+      },
+      {
+       "name": "Pickle",
+       "tags": []
+      },
+      {
+       "name": "Honey Lemon Tea",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1769134502352.json"
+  },
+  "2026-01-25": {
+   "day": "Sunday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Masala Dosa / Plain Dosa",
+       "tags": []
+      },
+      {
+       "name": "Sambhar, Coconut Chutney, Poha",
+       "tags": []
+      },
+      {
+       "name": "Chocoflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Banana",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "White Bread, Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Peanut Butter",
+       "tags": []
+      },
+      {
+       "name": "Milk Bread",
+       "tags": []
+      },
+      {
+       "name": "Assorted Sprouts",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Plain Roti",
+       "tags": []
+      },
+      {
+       "name": "Chicken Biriyani",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Paneer Biriyani",
+       "tags": []
+      },
+      {
+       "name": "Shorba Masala",
+       "tags": []
+      },
+      {
+       "name": "Cucumber Raitha",
+       "tags": []
+      },
+      {
+       "name": "Steam Rice",
+       "tags": []
+      },
+      {
+       "name": "Dal Coriander",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Sip - Up",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Snacks",
+     "items": [
+      {
+       "name": "Ghee Tomato Upma",
+       "tags": []
+      },
+      {
+       "name": "Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Marble Cookies (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Bournvita",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Egg Butter Masala",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Babycorn Kadai",
+       "tags": []
+      },
+      {
+       "name": "Lobia Dry Subzi",
+       "tags": []
+      },
+      {
+       "name": "Jeera Rice",
+       "tags": []
+      },
+      {
+       "name": "Dal Tomato",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Onion Cubes",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1769134502352.json"
+  },
+  "2026-01-26": {
+   "day": "Monday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Cucumber Dosa / Sada Dosa",
+       "tags": []
+      },
+      {
+       "name": "Sambhar, Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Hariyali Poha",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Watermelon",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Pineapple Jam",
+       "tags": []
+      },
+      {
+       "name": "Red Channa Sprouted",
+       "tags": []
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Multigrain Bread",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Badam",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Poori / Phulka",
+       "tags": []
+      },
+      {
+       "name": "Chole Masala",
+       "tags": []
+      },
+      {
+       "name": "Aloo Pathal Bhaji",
+       "tags": []
+      },
+      {
+       "name": "Tawa Pulao, Raitha",
+       "tags": []
+      },
+      {
+       "name": "Dal Tomato",
+       "tags": []
+      },
+      {
+       "name": "White Rice",
+       "tags": []
+      },
+      {
+       "name": "Gulla Sambar",
+       "tags": []
+      },
+      {
+       "name": "Beetroot Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Semiya Carrot Kheer",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Mumbai Masala Sandwich (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tomato Sauce",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee",
+       "tags": []
+      },
+      {
+       "name": "Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Coriander Roti",
+       "tags": []
+      },
+      {
+       "name": "Chicken Tikka Masala",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Paneer Rara Masala",
+       "tags": []
+      },
+      {
+       "name": "Aloo Palak Dry",
+       "tags": []
+      },
+      {
+       "name": "Dal Jeera Tadka",
+       "tags": []
+      },
+      {
+       "name": "Jeera Dum Pulao, Boondi Raitha",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Pepper Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Onion Cubes",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1769658238695.json"
+  },
+  "2026-01-27": {
+   "day": "Tuesday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Aloo Paneer Paratha",
+       "tags": []
+      },
+      {
+       "name": "Imli & Mint Chutney, Curd",
+       "tags": []
+      },
+      {
+       "name": "Matar Upma",
+       "tags": []
+      },
+      {
+       "name": "Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Chocoflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Sweet Lemon",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Boiled Peanuts",
+       "tags": []
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Jeera Roti",
+       "tags": []
+      },
+      {
+       "name": "Sindhi kadhi",
+       "tags": []
+      },
+      {
+       "name": "Gobi Capsicum Dry",
+       "tags": []
+      },
+      {
+       "name": "Gujrati Dal",
+       "tags": []
+      },
+      {
+       "name": "White Rice, Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Curd Rice",
+       "tags": []
+      },
+      {
+       "name": "Horsegram Rasam",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Mix Julienne Cut Salad",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Banana Pancake (2 PC)",
+       "tags": []
+      },
+      {
+       "name": "Honey Syrup",
+       "tags": []
+      },
+      {
+       "name": "Millet Cookies (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Horlicks",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Mint Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Garlic Egg Curry",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Babycorn Kadai",
+       "tags": []
+      },
+      {
+       "name": "White Vatana Subzi",
+       "tags": []
+      },
+      {
+       "name": "Spring Onion Rice",
+       "tags": []
+      },
+      {
+       "name": "Dal Fry",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Ice Cream",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1769658238695.json"
+  },
+  "2026-01-28": {
+   "day": "Wednesday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Poori",
+       "tags": []
+      },
+      {
+       "name": "Aloo Sukka Bhaji",
+       "tags": []
+      },
+      {
+       "name": "Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Chikku Sheera",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg/ Papaya",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Sprouted Moong",
+       "tags": []
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Peanut Butter",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Chocolate",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Ajwain Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Malvani Chicken Curry",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Paneer Angara",
+       "tags": []
+      },
+      {
+       "name": "Mix Veg Pulav",
+       "tags": []
+      },
+      {
+       "name": "Sliced Onion Raitha",
+       "tags": []
+      },
+      {
+       "name": "Steam Rice",
+       "tags": []
+      },
+      {
+       "name": "Coriander Dal",
+       "tags": []
+      },
+      {
+       "name": "Udupi Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Fryums",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Masala Macroni",
+       "tags": []
+      },
+      {
+       "name": "Tomato Sauce",
+       "tags": []
+      },
+      {
+       "name": "Hot Milk, Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Plain Roti",
+       "tags": []
+      },
+      {
+       "name": "Junglee Veg Curry",
+       "tags": []
+      },
+      {
+       "name": "Red Channa Dry",
+       "tags": []
+      },
+      {
+       "name": "Lasooni Dal",
+       "tags": []
+      },
+      {
+       "name": "White Rice",
+       "tags": []
+      },
+      {
+       "name": "Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd",
+       "tags": []
+      },
+      {
+       "name": "Pickle",
+       "tags": []
+      },
+      {
+       "name": "Carrot Coriander Salad",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1769658238695.json"
+  },
+  "2026-01-29": {
+   "day": "Thursday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Coriander Topped Idli",
+       "tags": []
+      },
+      {
+       "name": "Sambhar, Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Matar Vermicelli",
+       "tags": []
+      },
+      {
+       "name": "Mix Raitha",
+       "tags": []
+      },
+      {
+       "name": "Cornflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "Boiled Black Eyed Peas",
+       "tags": []
+      },
+      {
+       "name": "Bull's Eye / Mix Cut Fruits",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Plain Roti",
+       "tags": []
+      },
+      {
+       "name": "Kashmiri Rajma Masala",
+       "tags": []
+      },
+      {
+       "name": "Bhindi Do Pyaza",
+       "tags": []
+      },
+      {
+       "name": "Dal Palak",
+       "tags": []
+      },
+      {
+       "name": "Tomato Rasam",
+       "tags": []
+      },
+      {
+       "name": "White Rice",
+       "tags": []
+      },
+      {
+       "name": "Brown Rice (Congee)",
+       "tags": []
+      },
+      {
+       "name": "Beans Upkari",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Roasted Tomato Chutney",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Bread Masala (Veg)",
+       "tags": []
+      },
+      {
+       "name": "Tomato Ketchup",
+       "tags": []
+      },
+      {
+       "name": "Potato Chips",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Boost",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Pudina Paratha",
+       "tags": []
+      },
+      {
+       "name": "Egg Manchurian",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Gobi Manchurian",
+       "tags": []
+      },
+      {
+       "name": "Manchurian Sauce",
+       "tags": []
+      },
+      {
+       "name": "Aloo Tamatar Dry",
+       "tags": []
+      },
+      {
+       "name": "Pepper Tossed Rice",
+       "tags": []
+      },
+      {
+       "name": "Dal Garlic Tadka",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice, Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Chineese Accompaniments",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1769658238695.json"
+  },
+  "2026-01-30": {
+   "day": "Friday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Veg Paratha",
+       "tags": []
+      },
+      {
+       "name": "Imli & Mint Chutney, Curd",
+       "tags": []
+      },
+      {
+       "name": "Buttermilk Upma",
+       "tags": []
+      },
+      {
+       "name": "Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg / Orange",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Sprouted Chickpea",
+       "tags": []
+      },
+      {
+       "name": "Pineapple Jam",
+       "tags": []
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Bournvita",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Chapathi",
+       "tags": []
+      },
+      {
+       "name": "Soya Methi Curry",
+       "tags": []
+      },
+      {
+       "name": "Masaledar Aloo Gobi",
+       "tags": []
+      },
+      {
+       "name": "Dal Makhani",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Peanut Thecha",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Mix Veg Pakoda",
+       "tags": []
+      },
+      {
+       "name": "Green Chutney",
+       "tags": []
+      },
+      {
+       "name": "Choco Mini Cream Bun (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Mint Paratha",
+       "tags": []
+      },
+      {
+       "name": "Fried Chicken (2 PC)",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Shami Veg Kabab (2 PC)",
+       "tags": []
+      },
+      {
+       "name": "Methi Mutter Malai",
+       "tags": []
+      },
+      {
+       "name": "Butter Garlic Rice",
+       "tags": []
+      },
+      {
+       "name": "Dal Tadka",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice, Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Onion Cubes",
+       "tags": []
+      },
+      {
+       "name": "Balushahi",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1769658238695.json"
+  },
+  "2026-01-31": {
+   "day": "Saturday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Plain Idli / Millet Idli",
+       "tags": []
+      },
+      {
+       "name": "Medu Vada",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Red Chutney",
+       "tags": []
+      },
+      {
+       "name": "Cornflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "Sweet Potato",
+       "tags": []
+      },
+      {
+       "name": "Double Omelette / Pineapple",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Methi Roti",
+       "tags": []
+      },
+      {
+       "name": "Egg do Pyaza",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Malabar Veg Curry",
+       "tags": []
+      },
+      {
+       "name": "Kerala Dal",
+       "tags": []
+      },
+      {
+       "name": "Rasam",
+       "tags": []
+      },
+      {
+       "name": "White Rice",
+       "tags": []
+      },
+      {
+       "name": "Brown Rice",
+       "tags": []
+      },
+      {
+       "name": "South Subzi",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Veg Mayo Salad",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Dahi Bhalla (2 PC)",
+       "tags": []
+      },
+      {
+       "name": "Sweet & Green Chutney",
+       "tags": []
+      },
+      {
+       "name": "Peanut Butter Cookies (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Cold Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Plain Paratha",
+       "tags": []
+      },
+      {
+       "name": "Cabbage Kofta Curry",
+       "tags": []
+      },
+      {
+       "name": "Papdiwal Dry Subzi",
+       "tags": []
+      },
+      {
+       "name": "Dal Kholapuri",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd",
+       "tags": []
+      },
+      {
+       "name": "Pickle",
+       "tags": []
+      },
+      {
+       "name": "Hot n Sour Soup",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1769658238695.json"
+  },
+  "2026-02-01": {
+   "day": "Sunday",
+   "meals": {
+    "breakfast": {
+     "name": "Happy Morning Breakfast",
+     "items": [
+      {
+       "name": "Masala Dosa/ Plain Dosa",
+       "tags": []
+      },
+      {
+       "name": "Sambhar, Coconut Chutney, Poha",
+       "tags": []
+      },
+      {
+       "name": "Cornflakes with Cold Milk",
+       "tags": []
+      },
+      {
+       "name": "Boiled Egg/ Banana",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Make Your Own Sandwich",
+       "tags": []
+      },
+      {
+       "name": "Assorted Sprouts",
+       "tags": []
+      },
+      {
+       "name": "White n Brown Bread",
+       "tags": []
+      },
+      {
+       "name": "Peanut Butter",
+       "tags": []
+      },
+      {
+       "name": "Butter n Mix Jam",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot Milk",
+       "tags": []
+      }
+     ]
+    },
+    "lunch": {
+     "name": "Wholesome Lunch",
+     "items": [
+      {
+       "name": "Plain Paratha",
+       "tags": []
+      },
+      {
+       "name": "Bengali Chicken Curry",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Paneer Kurchan",
+       "tags": []
+      },
+      {
+       "name": "Lobia Dry Subzi",
+       "tags": []
+      },
+      {
+       "name": "Dal Triveti",
+       "tags": []
+      },
+      {
+       "name": "Sambhar",
+       "tags": []
+      },
+      {
+       "name": "Yakni Pulav, Carrot Raitha",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Moti Chur Laddu",
+       "tags": []
+      }
+     ]
+    },
+    "snacks": {
+     "name": "Refreshing Hi Tea",
+     "items": [
+      {
+       "name": "Khara Bath",
+       "tags": []
+      },
+      {
+       "name": "Coconut Chutney",
+       "tags": []
+      },
+      {
+       "name": "Strawberry Muffins (1 PC)",
+       "tags": []
+      },
+      {
+       "name": "Tea, Coffee, Hot n Cold Milk",
+       "tags": []
+      }
+     ]
+    },
+    "dinner": {
+     "name": "Delicious Dinner",
+     "items": [
+      {
+       "name": "Plain Roti",
+       "tags": []
+      },
+      {
+       "name": "Chettinad Egg Curry",
+       "tags": [
+        "non-veg"
+       ]
+      },
+      {
+       "name": "Mushroom Butter Masala",
+       "tags": []
+      },
+      {
+       "name": "North Style Ivy Gourd Subzi",
+       "tags": []
+      },
+      {
+       "name": "Spinach Dal",
+       "tags": []
+      },
+      {
+       "name": "Lemon Rice",
+       "tags": []
+      },
+      {
+       "name": "Plain Rice",
+       "tags": []
+      },
+      {
+       "name": "Rasam",
+       "tags": []
+      },
+      {
+       "name": "Plain Curd, Pickle",
+       "tags": []
+      },
+      {
+       "name": "Salad",
+       "tags": []
+      }
+     ]
+    }
+   },
+   "source": "menu-1769658238695.json"
+  }
+ }
+}

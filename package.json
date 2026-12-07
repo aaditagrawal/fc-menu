@@ -13,14 +13,20 @@
     "test": "bun test",
     "lint": "oxlint .",
     "lint:fix": "oxlint . --fix",
-    "format": "oxfmt --write \"**/*.{js,mjs,cjs,ts}\" \"!tools/oxlint/anti-slop/**\" --ignore-path .gitignore --no-error-on-unmatched-pattern",
-    "format:check": "oxfmt --check \"**/*.{js,mjs,cjs,ts}\" \"!tools/oxlint/anti-slop/**\" --ignore-path .gitignore --no-error-on-unmatched-pattern",
+    "format": "oxfmt --write \"**/*.{js,mjs,cjs,ts,tsx}\" \"!tools/oxlint/anti-slop/**\" --ignore-path .gitignore --no-error-on-unmatched-pattern",
+    "format:check": "oxfmt --check \"**/*.{js,mjs,cjs,ts,tsx}\" \"!tools/oxlint/anti-slop/**\" --ignore-path .gitignore --no-error-on-unmatched-pattern",
     "typecheck": "bunx --bun tsrs --noEmit"
   },
   "devDependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "@oxlint/plugins": "^1.94.0",
     "@types/node": "^26.6.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "0.171.0",
     "astro": "^7.4.14",
     "esbuild": "^0.28.2",
     "oxfmt": "^0.79.0",
@@ -29,5 +35,11 @@
     "tsrs": "7.1.0-beta.tsrs4",
     "typescript": "7.0.2"
   },
-  "packageManager": "bun@1.4.4"
+  "packageManager": "bun@1.4.4",
+  "dependencies": {
+    "lucide-react": "1.77.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.171.0"
+  }
 }

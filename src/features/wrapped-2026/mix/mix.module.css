@@ -1,0 +1,726 @@
+/* The poster language shared by both shells: flat pastel fields, ink outlines, halftone dots.
+   Every poster is a scene positioned by one number, --p (the deck position). Scrolling sets it
+   in /wrapped-2026; a short tween sets it in /wrapped-2026/mix. Nothing here keeps state of its
+   own, so every transition can stop, scrub or reverse at any point. */
+.root {
+  --ink: oklch(0.16 0.01 350);
+  --paper: oklch(0.97 0.008 90);
+  --pastel-rose: oklch(0.87 0.085 350);
+  --pastel-yellow: oklch(0.94 0.1 96);
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-dm-sans), system-ui, sans-serif;
+  /* The content column: a tall poster on phones, a wide two-up spread on landscape screens. */
+  --col: min(100%, 60dvh, 34rem);
+  --gutter: 1.5rem;
+  font-family: var(--font-sans);
+  background: var(--paper);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+@media (min-aspect-ratio: 5/4) {
+  .root {
+    --col: min(100%, 74rem);
+    --gutter: clamp(1.5rem, 4vw, 3.5rem);
+  }
+}
+
+.scene,
+.chrome {
+  --w-paper: var(--paper);
+  --w-ink: var(--ink);
+}
+
+.scene[data-tone="ink"],
+.chrome[data-tone="ink"] {
+  --w-paper: var(--ink);
+  --w-ink: var(--paper);
+  --w-rose: oklch(0.7 0.22 350);
+  --w-yellow: oklch(0.86 0.17 92);
+  --w-mute: oklch(0.74 0.01 90);
+}
+.scene[data-tone="paper"],
+.chrome[data-tone="paper"] {
+  --w-paper: var(--paper);
+  --w-ink: var(--ink);
+  --w-rose: oklch(0.62 0.24 350);
+  --w-yellow: oklch(0.8 0.17 85);
+  --w-mute: oklch(0.45 0.01 90);
+}
+.scene[data-tone="rose"],
+.chrome[data-tone="rose"] {
+  --w-paper: var(--pastel-rose);
+  --w-ink: var(--ink);
+  --w-rose: oklch(0.54 0.24 350);
+  --w-yellow: oklch(0.99 0.03 95);
+  --w-mute: oklch(0.38 0.08 350);
+}
+.scene[data-tone="yellow"],
+.chrome[data-tone="yellow"] {
+  --w-paper: var(--pastel-yellow);
+  --w-ink: var(--ink);
+  --w-rose: oklch(0.58 0.25 350);
+  --w-yellow: oklch(0.62 0.15 70);
+  --w-mute: oklch(0.4 0.06 90);
+}
+
+/* ---------- the scene clock ----------
+   --t runs from 1 (a full stop below, not yet arrived) through 0 (on stage) to -1 (gone above).
+   --a is arrival (0 to 1) and --l is leaving (0 to 1); at most one of them is moving at a time. */
+.scene {
+  --t: calc(var(--i) - var(--p));
+  --a: clamp(0, 1 - var(--t), 1);
+  --l: clamp(0, var(--t) * -1, 1);
+  /* The dome of colour: up to full height by 80% of the arrival, eased at both ends. */
+  --du: clamp(0, var(--a) / 0.8, 1);
+  --dome: calc(var(--du) * var(--du) * (3 - 2 * var(--du)));
+  --g: clamp(0, var(--a) * 5, 1);
+  position: absolute;
+  inset: 0;
+  z-index: var(--i);
+  pointer-events: none;
+}
+
+.scene[data-current="true"] {
+  pointer-events: auto;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  background: var(--w-paper);
+  color: var(--w-ink);
+  clip-path: ellipse(140% calc(var(--dome) * 116%) at 50% 100%);
+}
+
+/* The dome's leading edge prints in halftone: three rings of the incoming colour on one dot
+   lattice, dots growing towards the solid sheet, like the colour front on the 3D props. */
+.fringe,
+.fringe::before,
+.fringe::after {
+  --cell: 11px;
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, var(--w-paper) var(--dot), transparent calc(var(--dot) + 0.8px)),
+    radial-gradient(circle, var(--w-paper) var(--dot), transparent calc(var(--dot) + 0.8px));
+  background-size: var(--cell) var(--cell);
+  background-position:
+    0 0,
+    calc(var(--cell) / 2) calc(var(--cell) / 2);
+  clip-path: ellipse(140% calc(var(--dome) * 116% + var(--ring) * var(--g)) at 50% 100%);
+}
+
+.fringe {
+  --dot: 1.3px;
+  --ring: 4.2rem;
+}
+
+.fringe::before {
+  --dot: 2.5px;
+  --ring: 2.8rem;
+  content: "";
+}
+
+.fringe::after {
+  --dot: 3.7px;
+  --ring: 1.4rem;
+  content: "";
+}
+
+/* ---------- layout ---------- */
+.column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(0.75rem, 3dvh, 2rem);
+  width: var(--col);
+  height: 100%;
+  padding: max(3.25rem, calc(env(safe-area-inset-top) + 2.25rem))
+    max(var(--gutter), env(safe-area-inset-right))
+    max(2.25rem, calc(env(safe-area-inset-bottom) + 1.25rem))
+    max(var(--gutter), env(safe-area-inset-left));
+}
+
+.visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  margin-inline: calc(var(--gutter) * -1);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 2.4dvh, 1.5rem);
+  flex: 0 0 auto;
+  container-type: inline-size;
+}
+
+@media (min-aspect-ratio: 5/4) {
+  .column {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(1.5rem, 5vw, 5rem);
+    padding-top: max(3.75rem, calc(env(safe-area-inset-top) + 2.5rem));
+  }
+
+  .visual {
+    height: 100%;
+    margin-inline: 0;
+  }
+
+  .copy {
+    align-self: end;
+    padding-bottom: clamp(0rem, 6dvh, 4rem);
+  }
+}
+
+/* The 3D stage: a slot per prop for layout, and one canvas over all of them. */
+.stages {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.stages canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stage3d {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* A second, smaller prop that sits over the year board below it. */
+.stageSmall {
+  flex: 0.95 1 0;
+
+}
+
+/* ---------- motion: model ----------
+   The model rises with the dome and lands with a slight turn; it leaves slowly and shrinks, so
+   it parts ways with the words, which travel much further. */
+.visual {
+  --mu: clamp(0, var(--a) / 0.85, 1);
+  --me: calc(1 - (1 - var(--mu)) * (1 - var(--mu)) * (1 - var(--mu)));
+  transform: translateY(calc((1 - var(--me)) * 22dvh - var(--l) * 14dvh))
+    scale(calc(1 - var(--l) * 0.16)) rotate(calc((1 - var(--me)) * -4deg + var(--l) * 3deg));
+  will-change: transform;
+}
+
+/* ---------- motion: words ----------
+   Each line has a start (--s), a rise (--d) and a leaving speed (--up). It lands with a small
+   overshoot, as if dropped into place. */
+.words > *,
+.drift {
+  --ru: clamp(0, (var(--a) - var(--s)) / (1 - var(--s)), 1);
+  --rv: calc(var(--ru) - 1);
+  --re: calc(1 + 2.3 * var(--rv) * var(--rv) * var(--rv) + 1.3 * var(--rv) * var(--rv));
+  transform: translateY(calc((1 - var(--re)) * var(--d) - var(--l) * var(--up)));
+  opacity: calc(clamp(0, (var(--a) - var(--s)) * 6, 1) * clamp(0, 1 - var(--l) * 2.6, 1));
+}
+
+.words > :nth-child(1) {
+  --s: 0.24;
+  --d: 26dvh;
+  --up: 30dvh;
+}
+.words > :nth-child(2) {
+  --s: 0.32;
+  --d: 32dvh;
+  --up: 40dvh;
+}
+.words > :nth-child(3) {
+  --s: 0.38;
+  --d: 36dvh;
+  --up: 46dvh;
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  /* The odometer's progress: digits spin as the number rises and stop as it lands. */
+  --rollu: clamp(0, (var(--a) - 0.28) / 0.72, 1);
+  --roll: calc(
+    1 - (1 - var(--rollu)) * (1 - var(--rollu)) * (1 - var(--rollu)) * (1 - var(--rollu))
+  );
+}
+
+/* ---------- type ---------- */
+.sub {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--w-mute);
+}
+
+.subPlain {
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.number {
+  margin-left: -0.04em;
+  font-size: clamp(4rem, min(33cqw, 30dvh), 11.5rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.numberLong {
+  font-size: clamp(3.5rem, min(25cqw, 24dvh), 9rem);
+}
+
+.caption {
+  margin-top: 0.5rem;
+  font-size: clamp(1.25rem, min(6.4cqw, 4dvh), 1.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.accent {
+  color: var(--w-rose);
+}
+.accentTwo {
+  color: var(--w-yellow);
+}
+.dim {
+  font-weight: 600;
+  opacity: 0.4;
+}
+
+/* Two intact title lines, sized against the poster's copy column. */
+.lockup {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: min(12cqw, 12dvh, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+  color: #ff369d;
+  text-shadow: 0 0 0.22em rgb(255 32 145 / 22%);
+}
+
+.lockup > span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* ---------- supporting bits ---------- */
+/* Drifting rows of dish names: pastel sticker chips with an ink edge, sliding in from the side. */
+.drift {
+  --s: 0.16;
+  --d: 6dvh;
+  --up: 36dvh;
+  --xu: clamp(0, (var(--a) - 0.14) / 0.8, 1);
+  margin-inline: calc(var(--gutter) * -1);
+  padding-block: 0.4rem;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  translate: calc((1 - (1 - (1 - var(--xu)) * (1 - var(--xu)) * (1 - var(--xu)))) * 55%) 0;
+}
+
+.driftRow {
+  display: flex;
+  gap: 0.45rem;
+  width: max-content;
+  animation: drift 38s linear infinite;
+}
+
+.driftRow span {
+  padding: 0.38rem 0.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.driftRow span:nth-child(3n + 1) {
+  background: var(--pastel-yellow);
+  rotate: -2deg;
+}
+
+.driftRow span:nth-child(4n + 2) {
+  background: oklch(0.9 0.07 350);
+  rotate: 1.5deg;
+}
+
+.scene[data-tone="ink"] .driftRow span {
+  box-shadow: 2px 2px 0 var(--paper);
+}
+
+.scene[data-tone="rose"] .driftRow span:nth-child(4n + 2) {
+  background: var(--paper);
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Passport stamps thump down one after another. */
+.stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  transform: translateY(calc(var(--l) * -36dvh));
+  opacity: clamp(0, 1 - var(--l) * 2.6, 1);
+}
+
+.stamps span {
+  --su: clamp(0, (var(--a) - 0.48 - var(--k) * 0.065) / 0.15, 1);
+  padding: 0.25rem 0.55rem;
+  border: 1.5px dashed var(--w-rose);
+  border-radius: 0.35rem;
+  color: var(--w-rose);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: scale(calc(1 + (1 - var(--su)) * 1.3));
+  opacity: clamp(0, var(--su) * 3, 1);
+}
+
+.stamps span:nth-child(1) {
+  --k: 0;
+  rotate: 2deg;
+}
+.stamps span:nth-child(2) {
+  --k: 1;
+  rotate: -2deg;
+}
+.stamps span:nth-child(3) {
+  --k: 2;
+  rotate: 1.5deg;
+}
+.stamps span:nth-child(4) {
+  --k: 3;
+}
+.stamps span:nth-child(5) {
+  --k: 4;
+  rotate: -1.5deg;
+}
+.stamps span:nth-child(6) {
+  --k: 5;
+  rotate: 2deg;
+}
+
+.stamps b {
+  font-weight: 700;
+}
+
+/* The chapathi shades, painted in band by band. */
+.stripe {
+  display: flex;
+  flex: 0 0 auto;
+  height: 1.5rem;
+  margin-top: 0.5rem;
+  border: 1.5px solid var(--w-ink);
+  border-radius: 999px;
+  overflow: hidden;
+  transform: translateY(calc(var(--l) * -36dvh));
+  opacity: clamp(0, 1 - var(--l) * 2.6, 1);
+}
+
+.stripe span {
+  --su: clamp(0, (var(--a) - 0.36 - var(--k, 0) * 0.05) / 0.22, 1);
+  transform: scaleX(calc(1 - (1 - var(--su)) * (1 - var(--su))));
+  transform-origin: left;
+}
+
+.stripe span:nth-child(2) {
+  --k: 1;
+}
+.stripe span:nth-child(3) {
+  --k: 2;
+}
+.stripe span:nth-child(4) {
+  --k: 3;
+}
+.stripe span:nth-child(5) {
+  --k: 4;
+}
+.stripe span:nth-child(6) {
+  --k: 5;
+}
+.stripe span:nth-child(n + 7) {
+  --k: 6;
+}
+
+/* The "(1 PC)" ration stamp lands on the cookie once it has drawn in. */
+.rationStamp {
+  --su: clamp(0, (var(--a) - 0.66) / 0.16, 1);
+  position: absolute;
+  right: max(var(--gutter), 6%);
+  bottom: 16%;
+  padding: 0.3rem 0.7rem;
+  border: 2.5px solid var(--w-rose);
+  border-radius: 0.4rem;
+  color: var(--w-rose);
+  font-size: clamp(1.25rem, 6vmin, 1.75rem);
+  font-weight: 700;
+  rotate: -12deg;
+  transform: scale(calc(1 + (1 - var(--su)) * 1.4));
+  opacity: clamp(0, var(--su) * 3, 1);
+}
+
+/* The closing card shares one typeface across the farewell and its controls. */
+.closing {
+  grid-column: 1 / -1;
+  margin: auto;
+  max-width: 34rem;
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+.closing h2 {
+  font: inherit;
+  font-size: clamp(2.65rem, 8vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.closing p {
+  margin: 1rem auto 0;
+  max-width: 28ch;
+  color: var(--w-mute);
+  text-wrap: balance;
+  line-height: 1.5;
+}
+.closingLinks {
+  display: grid;
+  justify-items: center;
+  gap: .75rem;
+  margin-top: clamp(1.75rem, 5dvh, 3rem);
+}
+.closingLinks a, .closingLinks button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+}
+.ride {
+  padding: 0 1.15rem;
+  gap: .65rem;
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.secondaryLinks {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  color: var(--w-mute);
+  font-size: .9rem;
+}
+.secondaryLinks :is(button, a):hover { text-decoration: underline; }
+.closingLinks :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* ---------- chrome: the progress bar ---------- */
+.chrome {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 100;
+  width: var(--col);
+  margin-inline: auto;
+  padding: max(0.75rem, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) 0
+    max(var(--gutter), env(safe-area-inset-left));
+  color: var(--w-ink);
+  pointer-events: none;
+  transition:
+    color 280ms ease,
+    opacity 240ms ease;
+}
+
+.segments {
+  display: flex;
+  gap: 3px;
+}
+
+.segment {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in oklab, currentColor 22%, transparent);
+  overflow: hidden;
+}
+
+.segment > i {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transform-origin: left;
+  /* Scrubbed: a segment fills as the deck travels into its poster. */
+  transform: scaleX(clamp(0, var(--p) - var(--k) + 1, 1));
+}
+
+.segment > i[data-state="done"] {
+  transform: none;
+}
+.segment > i[data-state="todo"] {
+  transform: scaleX(0);
+}
+.segment > i[data-state="now"] {
+  animation: timer 6.5s linear forwards;
+}
+
+@keyframes timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- reduced motion: posters cross-fade and everything sits at rest ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    --a: 1;
+    --l: 0;
+    --g: 0;
+    opacity: clamp(0, 1 - var(--t), 1);
+  }
+
+  .sheet {
+    clip-path: none;
+  }
+
+  .fringe {
+    display: none;
+  }
+
+  .visual,
+  .driftRow {
+    animation: none;
+    will-change: auto;
+  }
+
+  .segment > i[data-state="now"] {
+    animation: none;
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- the tap shell ---------- */
+.deck {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper);
+  transition: scale 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Holding pauses the story: the poster gives a little under the finger and the bar steps back. */
+.root[data-held="true"] .deck {
+  scale: 0.975;
+}
+
+.root[data-held="true"] .segment > i[data-state="now"] {
+  animation-play-state: paused;
+}
+
+.chrome[data-hidden="true"] {
+  opacity: 0.25;
+}
+
+.coverStill {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+}
+.coverStill img { width: 100%; height: 100%; object-fit: contain; }
+.stages canvas[data-painted] ~ .coverStill { display:none; }
+
+/* The scroll edition moves whole posters on the browser's native scrolling layer. */
+.scene[data-native] {
+  --p: var(--i);
+}
+.scene[data-native] .sheet { clip-path: none; }
+.scene[data-native] .fringe { display: none; }
+.scene[data-native] .visual { transform: none; will-change: auto; }
+.scene[data-native][data-current="false"] * { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .scene[data-native][data-current="true"] :is(.words, .closing) {
+    animation: copy-arrival 360ms cubic-bezier(.2,.75,.25,1) both;
+  }
+
+
+  @keyframes copy-arrival {
+    from { opacity: .65; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-current="true"] .lockup > span {
+    overflow: clip;
+    padding-block: .09em;
+    margin-block: -.09em;
+  }
+
+  .scene[data-current="true"] .lockup > span > span {
+    display: block;
+    transform-origin: left bottom;
+    animation: title-reveal 760ms cubic-bezier(.17,.85,.22,1) both;
+  }
+
+  .scene[data-current="true"] .lockup > span:nth-child(2) > span {
+    animation-delay: 105ms;
+  }
+
+  @keyframes title-reveal {
+    from { transform: translateY(115%) skewY(4deg); color: #ffb8e8; }
+    to { transform: none; color: inherit; }
+  }
+}
+
+.turnModel {
+  position: absolute;
+  inset: 12% 20%;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.turnModel:active { cursor: grabbing; }
+.turnModel:focus-visible { outline: 2px solid var(--w-ink); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-native] [data-stage]:not([data-failed]) .coverStill {
+    display: none;
+  }
+}

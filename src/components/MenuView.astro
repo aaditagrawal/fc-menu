@@ -134,6 +134,7 @@ const courtOptions = courts.map((value) => ({ value, label: value }));
       >
     </div>
   </div>
+  <slot />
   <div><Fragment set:html={resetButton(" btn-sm muted")} /></div>
 </div>
 <script>

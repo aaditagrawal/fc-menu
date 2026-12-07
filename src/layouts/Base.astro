@@ -8,6 +8,10 @@ interface Props {
   title?: string;
   description?: string;
   path?: string;
+  /** Exact document title, without the site suffix. */
+  absoluteTitle?: string;
+  /** Full-screen experiences (Wrapped, Plate Park) draw their own chrome. */
+  bare?: boolean;
 }
 
 const SITE = "https://tikmit.com";
@@ -15,8 +19,8 @@ const DEFAULT_TITLE = "Food Court Menus - The Indian Kitchen";
 const DEFAULT_DESCRIPTION =
   "A fast, friendly viewer for weekly menus with time-aware highlighting (IST).";
 
-const { title, description = DEFAULT_DESCRIPTION, path } = Astro.props;
-const fullTitle = title ? `${title} - The Indian Kitchen` : DEFAULT_TITLE;
+const { title, description = DEFAULT_DESCRIPTION, path, absoluteTitle, bare = false } = Astro.props;
+const fullTitle = absoluteTitle ?? (title ? `${title} - The Indian Kitchen` : DEFAULT_TITLE);
 const ogTitle = DEFAULT_TITLE;
 
 // Only the Latin subset of the variable font is ever requested; the fallback
@@ -61,6 +65,9 @@ const fontFaces = `@font-face{font-family:Geist;font-style:normal;font-weight:10
   </head>
   <body>
     <main><slot /></main>
+    {
+      !bare && (
+        <>
     <footer class="foot">
       <a
         class="foot-cta"
@@ -99,6 +106,9 @@ const fontFaces = `@font-face{font-family:Geist;font-style:normal;font-weight:10
       <Fragment set:html={icon("wifi", "o-on")} />
       <span class="o-on">Back online! Data synced.</span>
     </div>
+        </>
+      )
+    }
     <script>
       import "../client/chrome";
     </script>

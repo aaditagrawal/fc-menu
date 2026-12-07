@@ -1,3 +1,4 @@
+import react from "@astrojs/react";
 import { defineConfig } from "astro/config";
 
 /**
@@ -39,6 +40,8 @@ export default defineConfig({
   },
   compressHTML: true,
   devToolbar: { enabled: false },
+  // React is only for the Wrapped 2026 and Plate Park islands; menu pages ship none.
+  integrations: [react()],
   vite: {
     define: {
       "import.meta.env.PUBLIC_MENU_API_URL": JSON.stringify(resolvedMenuApiUrl),
