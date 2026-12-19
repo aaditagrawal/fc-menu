@@ -41,20 +41,38 @@ export interface StaticMenuCurrentIndex {
   jain: { weeks: CurrentWeekEntry[] };
 }
 
+interface WeekBounds {
+  startDate: string;
+  endDate: string;
+}
+
+export function coversDate(week: WeekBounds | null, dateKey: string): boolean {
+  return week !== null && week.startDate <= dateKey && dateKey <= week.endDate;
+}
+
+/** Compare across sources with the same precedence as within each one.
+ * A longer upload for the same start can fill out a partial week. */
+export function isBetterWeek(
+  candidate: WeekBounds,
+  target: WeekBounds | null,
+  today: string,
+): boolean {
+  if (!target) return true;
+  if (candidate.startDate === target.startDate) return candidate.endDate > target.endDate;
+  return selectEffectiveWeek([target, candidate], today) === candidate;
+}
+
 /**
  * The bundle is baked at deploy time, so it can only be as fresh as the last
  * build. When no baked week covers today, the bundle is behind the live API
  * (a menu was uploaded after the build) — callers use this to fall back to the
  * API instead of waiting for a redeploy.
  */
-export function weeksCoverToday(
-  weeks: Array<{ startDate: string; endDate: string }>,
-  todayIST = formatDateKey(getISTNow()),
-) {
-  return weeks.some((week) => week.startDate <= todayIST && todayIST <= week.endDate);
+export function weeksCoverToday(weeks: WeekBounds[], todayIST = formatDateKey(getISTNow())) {
+  return weeks.some((week) => coversDate(week, todayIST));
 }
 
-export function selectEffectiveWeek<T extends { startDate: string; endDate: string }>(
+export function selectEffectiveWeek<T extends WeekBounds>(
   weeks: T[],
   todayIST = formatDateKey(getISTNow()),
 ): T | null {

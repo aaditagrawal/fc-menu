@@ -11,7 +11,9 @@ import type { DietaryFilter } from "../lib/filters";
 import { SPINNER_SVG } from "../lib/icons";
 import {
   type CurrentWeekEntry,
+  coversDate,
   fetchCurrentIndex,
+  isBetterWeek,
   selectEffectiveWeek,
   weeksCoverToday,
 } from "../lib/currentWeek";
@@ -30,24 +32,9 @@ interface CourtWeek {
   foodCourt: string;
 }
 
-interface WeekBounds {
-  startDate: string;
-  endDate: string;
-}
-
 function forCourt<T extends CourtWeek>(weeks: T[], court: string): T[] {
   const matching = weeks.filter((week) => week.foodCourt === court);
   return matching.length > 0 ? matching : weeks;
-}
-
-function coversDate(week: WeekBounds | null, dateKey: string): boolean {
-  return week !== null && week.startDate <= dateKey && dateKey <= week.endDate;
-}
-
-function isLiveBetter(live: WeekBounds, target: WeekBounds | null): boolean {
-  if (!target) return true;
-  if (live.startDate !== target.startDate) return live.startDate > target.startDate;
-  return live.endDate > target.endDate;
 }
 
 let loader: Promise<Loader> | null = null;
@@ -74,7 +61,6 @@ interface LoadLatestResult {
    * or `undefined` when no index could be reached.
    */
   jainEntry: CurrentWeekEntry | null | undefined;
-  preferLiveJain: boolean;
 }
 
 function initMenu(app: HTMLElement, viewApi: MenuViewApi) {
@@ -99,6 +85,7 @@ function initMenu(app: HTMLElement, viewApi: MenuViewApi) {
   let currentJainPath: string | null | undefined;
   let currentJainStart: string | null = null;
   let jainRequest = 0;
+  let normalRequest = 0;
   let lastCheck = 0;
   let lastISTDate = viewApi.formatDateKey(viewApi.getISTNow());
   let boundaryTimer: ReturnType<typeof setTimeout> | undefined;
@@ -127,7 +114,8 @@ function initMenu(app: HTMLElement, viewApi: MenuViewApi) {
     dayMenuEl.innerHTML = m.dayOptionsHtml(week, "");
   }
 
-  function renderNormal(m: Loader, week: WeekMenu, path: string) {
+  function renderNormal(request: number, m: Loader, week: WeekMenu, path: string) {
+    if (request !== normalRequest) return;
     normalSnapshot = null;
     jainRequest += 1;
     currentJainPath = undefined;
@@ -158,7 +146,7 @@ function initMenu(app: HTMLElement, viewApi: MenuViewApi) {
     normalSnapshot = null;
   }
 
-  async function showJain(options?: { jainEntry?: CurrentWeekEntry | null; preferLive?: boolean }) {
+  async function showJain(jainEntry?: CurrentWeekEntry | null) {
     const start = app.dataset.start ?? "";
     const request = ++jainRequest;
     html.classList.remove("jl", "jf");
@@ -170,10 +158,10 @@ function initMenu(app: HTMLElement, viewApi: MenuViewApi) {
     try {
       m = await load();
       const fetchOpts =
-        options?.preferLive === true
+        app.dataset.path === "live"
           ? { preferLive: true }
-          : options && "jainEntry" in options
-            ? { staticEntry: options.jainEntry ?? null }
+          : jainEntry !== undefined
+            ? { staticEntry: jainEntry }
             : undefined;
       const loaded = await m.fetchWeekMenuWithSource(start, "jain", fetchOpts);
       week = loaded.week;
@@ -224,7 +212,7 @@ function initMenu(app: HTMLElement, viewApi: MenuViewApi) {
    * partial week has expanded. Week pages: the same week, if revised.
    * When the baked week is still right — the usual case — nothing else loads.
    */
-  async function loadLatest(force = false): Promise<LoadLatestResult> {
+  async function loadLatest(request: number, force: boolean): Promise<LoadLatestResult> {
     lastCheck = Date.now();
     const today = viewApi.formatDateKey(viewApi.getISTNow());
     const court = app.dataset.court ?? "";
@@ -249,36 +237,37 @@ function initMenu(app: HTMLElement, viewApi: MenuViewApi) {
           const m = await load();
           const manifest = await m.fetchStaticManifest({ force });
           const manifestNormal = forCourt(manifest.normal.weeks, court);
-          const manifestJain = forCourt(manifest.jain.weeks, court);
           reachedManifest = true;
           const manifestTarget = selectEffectiveWeek(manifestNormal, today);
-          if (manifestTarget && (!target || coversDate(manifestTarget, today))) {
+          if (manifestTarget && isBetterWeek(manifestTarget, target, today)) {
             target = manifestTarget;
-            normalWeeks = manifestNormal;
-            jainWeeks = manifestJain;
+            // The current index can withdraw Jain independently of the regular upload.
+            if (!normalWeeks.some((week) => week.startDate === manifestTarget.startDate)) {
+              jainWeeks = forCourt(manifest.jain.weeks, court);
+            }
           }
         } catch {}
       }
 
-      if (!coversDate(target, today)) {
+      const displayedLive =
+        app.dataset.path === "live" && app.dataset.start && hasWeek()
+          ? { startDate: app.dataset.start, endDate: normalEndDate }
+          : null;
+      // Covering today doesn't mean a new bundle has caught up to the live week.
+      const keepLive = displayedLive && isBetterWeek(displayedLive, target, today);
+      if (!coversDate(target, today) || (force && keepLive)) {
         try {
           const m = await load();
           const history = await m.fetchLiveHistory();
           const live = selectEffectiveWeek(forCourt(history.weeks, court), today);
-          if (live && isLiveBetter(live, target)) {
-            const alreadyShowingLive =
-              !force &&
-              app.dataset.path === "live" &&
-              app.dataset.start === live.startDate &&
-              normalEndDate >= live.endDate &&
-              hasWeek();
-            if (alreadyShowingLive) {
-              return { updated: false, jainEntry: undefined, preferLiveJain: true };
-            }
+          const best = keepLive ? displayedLive : target;
+          // A manual refresh can discover a correction that shortens this week.
+          const refreshLive = force && keepLive && live?.startDate === displayedLive.startDate;
+          if (live && (refreshLive || isBetterWeek(live, best, today))) {
             // Bypass the static bundle so an expanded partial week doesn't
             // re-read the old partial static file.
-            renderNormal(m, await m.fetchLiveWeekMenu(live.startDate, "normal"), "live");
-            return { updated: true, jainEntry: null, preferLiveJain: true };
+            renderNormal(request, m, await m.fetchLiveWeekMenu(live.startDate, "normal"), "live");
+            return { updated: true, jainEntry: undefined };
           }
         } catch (error) {
           if (force || (!reachedIndex && !reachedManifest)) {
@@ -286,6 +275,7 @@ function initMenu(app: HTMLElement, viewApi: MenuViewApi) {
           }
         }
       }
+      if (keepLive) return { updated: false, jainEntry: undefined };
     } else {
       const requestedStart = app.dataset.start ?? "";
       target = normalWeeks.find((week) => week.startDate === requestedStart) ?? null;
@@ -300,15 +290,14 @@ function initMenu(app: HTMLElement, viewApi: MenuViewApi) {
             manifestNormal.find((week) => week.startDate === requestedStart) ?? null;
           if (manifestTarget) {
             target = manifestTarget;
-            normalWeeks = manifestNormal;
             jainWeeks = manifestJain;
           }
         } catch {}
       }
       if (!target && !hasWeek() && requestedStart) {
         const m = await load();
-        renderNormal(m, await m.fetchLiveWeekMenu(requestedStart, "normal"), "live");
-        return { updated: true, jainEntry: null, preferLiveJain: true };
+        renderNormal(request, m, await m.fetchLiveWeekMenu(requestedStart, "normal"), "live");
+        return { updated: true, jainEntry: undefined };
       }
       if (!target && !reachedIndex && !reachedManifest) {
         throw new Error("Menu index unreachable");
@@ -323,56 +312,53 @@ function initMenu(app: HTMLElement, viewApi: MenuViewApi) {
 
     if (!target || (target.path === app.dataset.path && hasWeek())) {
       if (!hasWeek()) throw new Error("No menu available");
-      return { updated: false, jainEntry, preferLiveJain: false };
+      return { updated: false, jainEntry };
     }
     const m = await load();
     const week = await m.loadStaticWeek(target);
     if (!week) throw new Error("Unusable menu week");
-    renderNormal(m, week, target.path);
-    return { updated: true, jainEntry, preferLiveJain: false };
+    renderNormal(request, m, week, target.path);
+    return { updated: true, jainEntry };
   }
 
   async function syncJainAfterCheck(result: LoadLatestResult, force: boolean) {
     if (currentFilter() !== "jain") return;
     const activeStart = app.dataset.start ?? "";
-    const expectedPath = result.preferLiveJain
-      ? "live"
-      : result.jainEntry === undefined
-        ? currentJainPath
-        : (result.jainEntry?.path ?? null);
+    const expectedPath =
+      app.dataset.path === "live"
+        ? "live"
+        : result.jainEntry === undefined
+          ? currentJainPath
+          : (result.jainEntry?.path ?? null);
     const jainChanged =
       force ||
       result.updated ||
       currentJainStart !== activeStart ||
       (expectedPath !== undefined && expectedPath !== currentJainPath);
     if (!jainChanged) return;
-    await showJain(
-      result.preferLiveJain
-        ? { preferLive: true }
-        : result.jainEntry !== undefined
-          ? { jainEntry: result.jainEntry }
-          : undefined,
-    );
+    await showJain(result.jainEntry);
   }
 
-  async function showError(message: string) {
+  async function showError(request: number, message: string) {
     const errorBox = app.querySelector<HTMLElement>("#menu-error");
     if (!errorBox) return;
-    try {
-      errorBox.innerHTML = (await load()).errorState(message);
-    } catch {
-      errorBox.textContent = message;
-    }
+    const m = await load().catch(() => null);
+    if (request !== normalRequest) return;
+    if (m) errorBox.innerHTML = m.errorState(message);
+    else errorBox.textContent = message;
     errorBox.hidden = false;
     app.classList.remove("empty");
   }
 
   async function checkInBackground() {
+    const request = ++normalRequest;
     try {
-      const result = await loadLatest(false);
+      const result = await loadLatest(request, false);
+      if (request !== normalRequest) return;
       await syncJainAfterCheck(result, false);
     } catch {
-      if (!hasWeek()) await showError("Failed to load menu data");
+      if (request === normalRequest && !hasWeek())
+        await showError(request, "Failed to load menu data");
     }
   }
 
@@ -474,6 +460,7 @@ function initMenu(app: HTMLElement, viewApi: MenuViewApi) {
       return;
     }
     refreshing = true;
+    const request = ++normalRequest;
     const label = refreshButton.innerHTML;
     refreshButton.disabled = true;
     refreshButton.setAttribute("aria-busy", "true");
@@ -483,11 +470,14 @@ function initMenu(app: HTMLElement, viewApi: MenuViewApi) {
       // Refresh in place without deleting cached offline responses first.
       clearLegacyQueryCache();
       if (loader) (await load()).invalidateStaticManifestCache();
-      const result = await loadLatest(true);
+      const result = await loadLatest(request, true);
+      if (request !== normalRequest) return;
       await syncJainAfterCheck(result, true);
+      if (request !== normalRequest) return;
       refreshView("always");
       say(result.updated ? "Menu data updated" : "Menu is up to date", "ok");
     } catch {
+      if (request !== normalRequest) return;
       refreshView("always");
       say(
         navigator.onLine
@@ -551,7 +541,10 @@ function initMenu(app: HTMLElement, viewApi: MenuViewApi) {
     void checkInBackground();
   } else {
     // Never in the way of first paint: the baked week is already on screen.
-    const idle = () => setTimeout(() => void checkInBackground(), 0);
+    const idle = () =>
+      setTimeout(() => {
+        if (!refreshing && !lastCheck) void checkInBackground();
+      }, 0);
     if (document.readyState === "complete") idle();
     else window.addEventListener("load", idle, { once: true });
   }

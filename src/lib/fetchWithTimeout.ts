@@ -7,16 +7,11 @@
  */
 const FETCH_TIMEOUT_MS = 15_000;
 
-// Feature detection by presence: both statics landed well after AbortSignal
-// itself, so an engine either exposes them or does not have them at all.
-const hasSignalTimeout = "AbortSignal" in globalThis && "timeout" in AbortSignal;
-const hasSignalAny = "AbortSignal" in globalThis && "any" in AbortSignal;
-
 export async function fetchWithTimeout(input: string | URL, init?: RequestInit) {
   let deadline: AbortSignal;
   let cancel: (() => void) | null = null;
 
-  if (hasSignalTimeout) {
+  if ("AbortSignal" in globalThis && "timeout" in AbortSignal) {
     deadline = AbortSignal.timeout(FETCH_TIMEOUT_MS);
   } else {
     // Older engines (Safari <16, Chrome <103) throw on AbortSignal.timeout.
@@ -30,7 +25,7 @@ export async function fetchWithTimeout(input: string | URL, init?: RequestInit) 
   // can; where it can't, the caller's abort wins over the deadline.
   const callerSignal = init?.signal;
   const signal = callerSignal
-    ? hasSignalAny
+    ? "AbortSignal" in globalThis && "any" in AbortSignal
       ? AbortSignal.any([callerSignal, deadline])
       : callerSignal
     : deadline;

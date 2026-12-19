@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  findCurrentOrUpcomingMeal,
   formatDateKey,
   getISTNow,
   getMondayDateKeyContainingIST,
@@ -28,6 +29,37 @@ describe("IST date math", () => {
     assert.equal(formatDateKey(afterMidnight), "2026-03-09");
     assert.equal(getTimeOfDayMinutes(afterMidnight), 0);
     assert.equal(getMondayDateKeyContainingIST(afterMidnight), "2026-03-09");
+  });
+
+  it("skips empty days before the next meal and when wrapping a past week", () => {
+    const week: WeekMenu = {
+      foodCourt: "Food Court 2",
+      week: "Partial week",
+      menu: {
+        "2026-10-07": {
+          day: "Wednesday",
+          meals: {
+            lunch: {
+              name: "Lunch",
+              startTime: "12:00",
+              endTime: "14:00",
+              items: [{ name: "Rice", tags: [] }],
+            },
+          },
+        },
+        "2026-10-05": { day: "Monday", meals: {} },
+        "2026-10-06": { day: "Tuesday", meals: {} },
+      },
+    };
+    for (const date of ["2026-10-05", "2026-10-08"]) {
+      assert.deepEqual(findCurrentOrUpcomingMeal(week, new Date(`${date}T11:59:00Z`)), {
+        dateKey: "2026-10-07",
+        mealKey: "lunch",
+        isOngoing: false,
+      });
+    }
+    week.menu["2026-10-07"].meals = {};
+    assert.equal(findCurrentOrUpcomingMeal(week, new Date("2026-10-05T11:59:00Z")), null);
   });
 
   it("aligns the next timer wake-up to the upcoming meal boundary or IST midnight", () => {

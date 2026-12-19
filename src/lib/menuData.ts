@@ -112,7 +112,7 @@ export async function fetchLiveWeekMenu(
 }
 
 export interface FetchWeekOptions {
-  /** Skip the static bundle and fetch straight from the live API. */
+  /** Try live first. A Jain menu can still use the bundle on a service failure. */
   preferLive?: boolean;
   /** Pre-resolved static entry (or explicit `null` when known absent from the static index). */
   staticEntry?: CurrentWeekEntry | null;
@@ -131,22 +131,29 @@ export async function fetchWeekMenuWithSource(
 ): Promise<WeekMenuResult> {
   const startDate = normalizeWeekIdToStartDate(weekId);
 
-  if (!options?.preferLive) {
+  async function fromBundle() {
     const entry =
       options && "staticEntry" in options
         ? (options.staticEntry ?? null)
         : await findStaticEntry(startDate, menuType);
-    if (entry) {
-      try {
-        const staticWeek = await loadStaticWeek(entry);
-        if (staticWeek) return { week: staticWeek, sourcePath: entry.path };
-      } catch {
-        // Fall through to the live API.
-      }
-    }
+    if (!entry) return null;
+    const week = await loadStaticWeek(entry);
+    return week && { week, sourcePath: entry.path };
   }
 
-  return { week: await fetchLiveWeekMenu(weekId, menuType), sourcePath: "live" };
+  if (!options?.preferLive) {
+    const bundled = await fromBundle().catch(() => null);
+    if (bundled) return bundled;
+  }
+  try {
+    return { week: await fetchLiveWeekMenu(weekId, menuType), sourcePath: "live" };
+  } catch (error) {
+    // A confirmed absence must not resurrect an older Jain upload.
+    if (!options?.preferLive || menuType !== "jain" || error instanceof EmptyWeekError) throw error;
+    const bundled = await fromBundle();
+    if (!bundled) throw error;
+    return bundled;
+  }
 }
 
 export async function fetchWeekMenu(

@@ -56,6 +56,27 @@ describe("effective week selection", () => {
 });
 
 describe("static request sharing", () => {
+  it("retries a failed manifest without forgetting an in-flight week", async () => {
+    const week = Promise.withResolvers<void>();
+    let requests = 0;
+    globalThis.fetch = async (url) => {
+      if (url === entry.path) {
+        await week.promise;
+        return Response.json({ ready: true });
+      }
+      requests += 1;
+      return requests === 1 ? new Response(null, { status: 503 }) : Response.json({ version: "2" });
+    };
+    const manifest = fetchStaticManifest();
+    const first = fetchStaticWeek(entry);
+    await assert.rejects(manifest, /Failed to fetch static menu manifest/);
+    const second = fetchStaticWeek(entry);
+    week.resolve();
+    await Promise.all([first, second]);
+    assert.equal(second, first);
+    assert.equal((await fetchStaticManifest()).version, "2");
+  });
+
   it("shares overlapping week requests, then allows the next refresh", async () => {
     const responses: Array<(response: Response) => void> = [];
     let requests = 0;
