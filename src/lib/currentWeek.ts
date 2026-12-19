@@ -41,6 +41,21 @@ export interface StaticMenuCurrentIndex {
   jain: { weeks: CurrentWeekEntry[] };
 }
 
+interface WeekBounds {
+  startDate: string;
+  endDate: string;
+}
+
+export function coversDate(week: WeekBounds | null, dateKey: string): boolean {
+  return week !== null && week.startDate <= dateKey && dateKey <= week.endDate;
+}
+
+export function isLiveBetter(live: WeekBounds, target: WeekBounds | null): boolean {
+  if (!target) return true;
+  if (live.startDate !== target.startDate) return live.startDate > target.startDate;
+  return live.endDate > target.endDate;
+}
+
 /**
  * The bundle is baked at deploy time, so it can only be as fresh as the last
  * build. When no baked week covers today, the bundle is behind the live API

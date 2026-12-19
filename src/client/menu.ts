@@ -11,7 +11,9 @@ import type { DietaryFilter } from "../lib/filters";
 import { SPINNER_SVG } from "../lib/icons";
 import {
   type CurrentWeekEntry,
+  coversDate,
   fetchCurrentIndex,
+  isLiveBetter,
   selectEffectiveWeek,
   weeksCoverToday,
 } from "../lib/currentWeek";
@@ -30,24 +32,9 @@ interface CourtWeek {
   foodCourt: string;
 }
 
-interface WeekBounds {
-  startDate: string;
-  endDate: string;
-}
-
 function forCourt<T extends CourtWeek>(weeks: T[], court: string): T[] {
   const matching = weeks.filter((week) => week.foodCourt === court);
   return matching.length > 0 ? matching : weeks;
-}
-
-function coversDate(week: WeekBounds | null, dateKey: string): boolean {
-  return week !== null && week.startDate <= dateKey && dateKey <= week.endDate;
-}
-
-function isLiveBetter(live: WeekBounds, target: WeekBounds | null): boolean {
-  if (!target) return true;
-  if (live.startDate !== target.startDate) return live.startDate > target.startDate;
-  return live.endDate > target.endDate;
 }
 
 let loader: Promise<Loader> | null = null;
