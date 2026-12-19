@@ -17,7 +17,8 @@ export function finishRefresh(ok: boolean) {
 export function finishBackground(ok: boolean) {
   if (!backgroundPending) return;
   backgroundPending = false;
-  if (ok) shown = "background";
+  // With two requests, the idle check still owns normalRequest only until clickRefresh.
+  if (ok && refresh === "idle") shown = "background";
 }
 
 export const successfulRefreshSticks = () => refresh !== "succeeded" || shown === "refreshed";

@@ -21,8 +21,6 @@ export function settleWeek() {
 export function settleManifest(ok: boolean) {
   if (manifest !== "pending") return;
   manifest = ok ? "cached" : "idle";
-  // fetchStaticManifest's catch calls invalidateStaticManifestCache.
-  if (!ok) shared = false;
 }
 
 // A manual reset explicitly ends the sharing obligation for this generation.

@@ -66,9 +66,8 @@ export async function fetchStaticManifest(options?: {
     });
     manifestPromise = promise;
     promise.catch(() => {
-      if (manifestPromise === promise) {
-        invalidateStaticManifestCache();
-      }
+      // Retry the manifest without discarding unrelated in-flight week files.
+      if (manifestPromise === promise) manifestPromise = null;
     });
   }
   return manifestPromise;

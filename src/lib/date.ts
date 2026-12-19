@@ -64,17 +64,16 @@ export function findCurrentOrUpcomingMeal(
     }
   }
 
-  // Find the next available day after today
-  const nextDayKey = dateKeys.find((k) => k > todayKey) ?? dateKeys[0];
-  const nextDay = week.menu[nextDayKey];
-  if (!nextDay) return null;
-
-  for (const mk of orderedMeals) {
-    if (nextDay.meals[mk]) {
-      return { dateKey: nextDayKey, mealKey: mk, isOngoing: false };
-    }
+  // Skip blank days. When the week is over, wrap to its first available meal.
+  let first: CurrentMealPointer | null = null;
+  for (const dateKey of dateKeys) {
+    const mealKey = orderedMeals.find((key) => week.menu[dateKey].meals[key]);
+    if (!mealKey) continue;
+    const pointer = { dateKey, mealKey, isOngoing: false };
+    if (dateKey > todayKey) return pointer;
+    first ??= pointer;
   }
-  return null;
+  return first;
 }
 
 export function pickHighlightMealForDay(

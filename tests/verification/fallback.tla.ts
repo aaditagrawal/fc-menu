@@ -1,4 +1,4 @@
-import { coversDate, isLiveBetter, selectEffectiveWeek } from "../../src/lib/currentWeek";
+import { isBetterWeek, selectEffectiveWeek } from "../../src/lib/currentWeek";
 
 const today = "2026-10-08";
 const candidates = {
@@ -25,7 +25,7 @@ export function historyRespectsWeekOrder() {
   const priority = { current: 1, partial: 2, past: 3, future: 4, later: 5 };
   const target = candidates[index];
   const candidate = candidates[live];
-  const chosen = isLiveBetter(candidate, target) ? candidate : target;
+  const chosen = isBetterWeek(candidate, target, today) ? candidate : target;
   return chosen === (priority[live] < priority[index] ? candidate : target);
 }
 
@@ -34,6 +34,6 @@ export function historyRespectsWeekOrder() {
 export function manifestPreservesBakedChoice() {
   const target = candidates[index];
   const baked = selectEffectiveWeek([candidates.past, target], today);
-  const chosen = baked && coversDate(baked, today) ? baked : target;
+  const chosen = baked && isBetterWeek(baked, target, today) ? baked : target;
   return chosen === baked;
 }

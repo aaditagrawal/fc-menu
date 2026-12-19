@@ -50,10 +50,16 @@ export function coversDate(week: WeekBounds | null, dateKey: string): boolean {
   return week !== null && week.startDate <= dateKey && dateKey <= week.endDate;
 }
 
-export function isLiveBetter(live: WeekBounds, target: WeekBounds | null): boolean {
+/** Compare across sources with the same precedence as within each one.
+ * A longer upload for the same start can fill out a partial week. */
+export function isBetterWeek(
+  candidate: WeekBounds,
+  target: WeekBounds | null,
+  today: string,
+): boolean {
   if (!target) return true;
-  if (live.startDate !== target.startDate) return live.startDate > target.startDate;
-  return live.endDate > target.endDate;
+  if (candidate.startDate === target.startDate) return candidate.endDate > target.endDate;
+  return selectEffectiveWeek([target, candidate], today) === candidate;
 }
 
 /**
@@ -62,14 +68,11 @@ export function isLiveBetter(live: WeekBounds, target: WeekBounds | null): boole
  * (a menu was uploaded after the build) — callers use this to fall back to the
  * API instead of waiting for a redeploy.
  */
-export function weeksCoverToday(
-  weeks: Array<{ startDate: string; endDate: string }>,
-  todayIST = formatDateKey(getISTNow()),
-) {
-  return weeks.some((week) => week.startDate <= todayIST && todayIST <= week.endDate);
+export function weeksCoverToday(weeks: WeekBounds[], todayIST = formatDateKey(getISTNow())) {
+  return weeks.some((week) => coversDate(week, todayIST));
 }
 
-export function selectEffectiveWeek<T extends { startDate: string; endDate: string }>(
+export function selectEffectiveWeek<T extends WeekBounds>(
   weeks: T[],
   todayIST = formatDateKey(getISTNow()),
 ): T | null {
