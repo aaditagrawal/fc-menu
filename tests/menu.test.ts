@@ -211,3 +211,77 @@ test("enabling Jain after live expansion skips the partial static file", async (
   app.click(new Control({ f: "jain" }));
   assert.match(app.days.innerHTML, /Normal live/);
 });
+
+test("a covering upload replaces a live expansion only once it catches up", async () => {
+  let bundled = partial;
+  const app = openMenu(partial, (url) => {
+    if (url.includes(".json")) return index([bundled]);
+    if (url.includes("/api/history")) return Response.json({ weeks: [current] });
+    if (url.includes("/api/menu")) return menu(current, "Expanded");
+    return menu(bundled, "Bundled");
+  });
+  await settle();
+  assert.equal(app.dataset.path, "live");
+  bundled = { ...current, endDate: "2026-10-09", path: "/friday" };
+  app.resume();
+  await settle();
+  assert.equal(app.dataset.path, "live");
+  bundled = current;
+  app.resume();
+  await settle();
+  assert.equal(app.dataset.path, current.path);
+  assert.match(app.days.innerHTML, /Bundled/);
+});
+
+test("manual refresh accepts a corrected live week ending a day earlier", async () => {
+  let published = current;
+  const app = openMenu(partial, (url) => {
+    if (url.includes(".json")) return index([partial]);
+    if (url.includes("/api/history")) return Response.json({ weeks: [published] });
+    return menu(published, published === current ? "Original" : "Corrected");
+  });
+  await settle();
+  assert.match(app.days.innerHTML, /Original/);
+  published = { ...current, endDate: "2026-10-10" };
+  app.click(new Control({ act: "refresh" }));
+  await settle();
+  assert.match(app.days.innerHTML, /Corrected/);
+  assert.doesNotMatch(app.days.innerHTML, /2026-10-11/);
+});
+
+test("choosing a longer manifest week cannot restore a withdrawn Jain file", async () => {
+  const longer = { ...partial, endDate: "2026-10-07", path: "/wednesday" };
+  const requested: string[] = [];
+  const app = openMenu(partial, (url) => {
+    requested.push(url);
+    if (url.includes("current.json")) return index([partial]);
+    if (url.includes("manifest.json")) return index([longer], [{ ...longer, path: "/withdrawn" }]);
+    if (url.includes("/api/history")) return new Response(null, { status: 503 });
+    if (url.includes("/api/jain-menu")) return new Response(null, { status: 404 });
+    return menu(longer, url === "/withdrawn" ? "Withdrawn" : "Regular");
+  });
+  app.click(new Control({ f: "jain" }));
+  await settle();
+  assert.equal(app.dataset.path, longer.path);
+  assert.ok(!requested.includes("/withdrawn"));
+  assert.match(app.days.innerHTML, /Regular/);
+});
+
+for (const status of [503, 404]) {
+  test(`live Jain ${status} ${status === 503 ? "allows" : "prevents"} a bundled fallback`, async () => {
+    const requested: string[] = [];
+    const app = openMenu(partial, (url) => {
+      requested.push(url);
+      if (url.includes(".json")) return index([partial], [{ ...current, path: "/jain" }]);
+      if (url.includes("/api/history")) return Response.json({ weeks: [current] });
+      if (url.includes("/api/jain-menu")) return new Response(null, { status });
+      return menu(current, url === "/jain" ? "Bundled Jain" : "Live regular");
+    });
+    await settle();
+    app.click(new Control({ f: "jain" }));
+    await settle();
+    assert.equal(requested.filter((url) => url.includes("/api/jain-menu")).length, 1);
+    assert.equal(requested.includes("/jain"), status === 503);
+    assert.match(app.days.innerHTML, status === 503 ? /Bundled Jain/ : /Live regular/);
+  });
+}

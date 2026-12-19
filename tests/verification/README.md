@@ -13,7 +13,7 @@ bun run test
 The checkpoint moves the original week predicates unchanged into `currentWeek.ts`
 and defers `AbortSignal` detection until a request. This lets TLA-ts import the
 selectors without a browser. Expect exit 12 (21 traces across seven invariants)
-and nine failing tests before, then exit 0 and 119 passing tests after. To replay
+and nine failing tests before, then exit 0 and 124 passing tests after. To replay
 the regressions without even the import changes, run this in another clean checkout:
 
 ```sh
@@ -47,6 +47,13 @@ the transitions to match the fixes, keeping the safety requirements and input
 domains. Run the client and cache regressions too: the models alone cannot
 detect drift from the implementation. The client tests bundle `menu.ts` and its
 lazy loader with esbuild and control the clock, DOM and fetch completions.
+
+Five additional client cases in `tests/menu.test.ts` go beyond the `live` model.
+They check a shorter bundle that covers today, a live correction on manual
+refresh, a withdrawn Jain entry in the current index and Jain responses of
+503 (allow a bundled fallback) versus 404 (honor the absence). To replay them
+on the first fix, restore just that test file from the PR head onto `db59de7`
+and run `bun test tests/menu.test.ts`. Four fail there; the 404 control passes.
 
 Assume valid ISO dates, one court, distinct revisions, matching history and
 payload dates, and a successful live Jain response in the expansion scenario.

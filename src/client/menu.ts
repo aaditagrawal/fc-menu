@@ -237,33 +237,32 @@ function initMenu(app: HTMLElement, viewApi: MenuViewApi) {
           const m = await load();
           const manifest = await m.fetchStaticManifest({ force });
           const manifestNormal = forCourt(manifest.normal.weeks, court);
-          const manifestJain = forCourt(manifest.jain.weeks, court);
           reachedManifest = true;
           const manifestTarget = selectEffectiveWeek(manifestNormal, today);
           if (manifestTarget && isBetterWeek(manifestTarget, target, today)) {
             target = manifestTarget;
-            jainWeeks = manifestJain;
+            // The current index can withdraw Jain independently of the regular upload.
+            if (!normalWeeks.some((week) => week.startDate === manifestTarget.startDate)) {
+              jainWeeks = forCourt(manifest.jain.weeks, court);
+            }
           }
         } catch {}
       }
 
-      if (!coversDate(target, today)) {
-        const displayedLive =
-          app.dataset.path === "live" && app.dataset.start && hasWeek()
-            ? { startDate: app.dataset.start, endDate: normalEndDate }
-            : null;
-        // Keep a live expansion as a candidate even if the API is now offline.
-        const keepLive = displayedLive && isBetterWeek(displayedLive, target, today);
-        const best = keepLive ? displayedLive : target;
+      const displayedLive =
+        app.dataset.path === "live" && app.dataset.start && hasWeek()
+          ? { startDate: app.dataset.start, endDate: normalEndDate }
+          : null;
+      // Covering today doesn't mean a new bundle has caught up to the live week.
+      const keepLive = displayedLive && isBetterWeek(displayedLive, target, today);
+      if (!coversDate(target, today) || (force && keepLive)) {
         try {
           const m = await load();
           const history = await m.fetchLiveHistory();
           const live = selectEffectiveWeek(forCourt(history.weeks, court), today);
-          const refreshLive =
-            force &&
-            keepLive &&
-            live?.startDate === displayedLive.startDate &&
-            live.endDate === displayedLive.endDate;
+          const best = keepLive ? displayedLive : target;
+          // A manual refresh can discover a correction that shortens this week.
+          const refreshLive = force && keepLive && live?.startDate === displayedLive.startDate;
           if (live && (refreshLive || isBetterWeek(live, best, today))) {
             // Bypass the static bundle so an expanded partial week doesn't
             // re-read the old partial static file.
@@ -275,8 +274,8 @@ function initMenu(app: HTMLElement, viewApi: MenuViewApi) {
             throw error instanceof Error ? error : new Error("Menu data unreachable");
           }
         }
-        if (keepLive) return { updated: false, jainEntry: undefined };
       }
+      if (keepLive) return { updated: false, jainEntry: undefined };
     } else {
       const requestedStart = app.dataset.start ?? "";
       target = normalWeeks.find((week) => week.startDate === requestedStart) ?? null;
